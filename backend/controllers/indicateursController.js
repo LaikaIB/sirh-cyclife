@@ -32,6 +32,33 @@ const SQL_EFFECTIF = `
   SELECT COUNT(*)::int AS n FROM employes
   WHERE date_entree <= $2 AND (date_sortie IS NULL OR date_sortie >= $1) AND (actif OR date_sortie IS NOT NULL)`;
 
+// Absences hors temps de travail : congés, RTT, absences autorisées, arrêts
+const ABSENCES_NON_TRAVAILLEES = ['CP', 'RTT', 'EVT', 'MAL'];
+
+// Jours ouvrés d'absence validés, ventilés par mois et par service (une absence peut couvrir plusieurs mois)
+const ventilerAbsences = async (debut, fin, types) => {
+  const rows = (await db.query(
+    `SELECT a.debut, a.fin, a.demi_journee, COALESCE(s.nom, 'Sans service') AS service
+     FROM absences a JOIN employes e ON e.id = a.employe_id LEFT JOIN services s ON s.id = e.service_id
+     WHERE a.statut = 'validee' AND a.type = ANY($3) AND a.debut <= $2 AND a.fin >= $1`,
+    [debut, fin, types]
+  )).rows;
+  const parMois = {};
+  const parService = {};
+  rows.forEach((a) => {
+    const d0 = a.debut < debut ? debut : a.debut;
+    const d1 = a.fin > fin ? fin : a.fin;
+    for (let d = d0; d <= d1; d = ajouterJours(d, 1)) {
+      if (estOuvre(d)) {
+        const n = a.demi_journee ? 0.5 : 1;
+        parMois[d.slice(0, 7)] = (parMois[d.slice(0, 7)] || 0) + n;
+        parService[a.service] = (parService[a.service] || 0) + n;
+      }
+    }
+  });
+  return { parMois, parService };
+};
+
 // --- FORMATION
 const indicateursFormation = async (annee, effectifActuel, alerteJours) => {
   const today = toIso(new Date());
@@ -126,38 +153,49 @@ const indicateursBudgets = async (annee) => {
   });
 };
 
-// --- HEURES (mensuel et cumul)
+// --- HEURES TRAVAILLÉES (mensuel et cumul)
+// Travaillé : heures des feuilles de temps soumises ou validées (les absences n'y figurent pas ; la formation
+// est du temps de travail). Attendu : jours ouvrés de présence (hors congés et absences validés) × heures par jour.
 const indicateursHeures = async (annee, mois, effectifs, heuresJour) => {
   const debut = `${annee}-01-01`;
   const fin = finDeMois(mois[mois.length - 1]);
-  // Chaque ligne de la feuille porte 5 jours : on ramène chaque heure à sa date réelle
-  const rows = (await db.query(
-    `SELECT to_char(j.jour, 'YYYY-MM') AS mois, e.id, e.prenom, e.nom, s.nom AS service, SUM(j.h)::float AS heures
-     FROM feuilles_temps f
-     JOIN lignes_temps l ON l.feuille_id = f.id
-     JOIN employes e ON e.id = f.employe_id
-     LEFT JOIN services s ON s.id = e.service_id
-     CROSS JOIN LATERAL (VALUES (f.semaine, l.lun), (f.semaine + 1, l.mar), (f.semaine + 2, l.mer),
-                                (f.semaine + 3, l.jeu), (f.semaine + 4, l.ven)) AS j(jour, h)
-     WHERE f.statut IN ('soumise', 'validee') AND j.jour BETWEEN $1 AND $2 AND j.h > 0
-     GROUP BY 1, 2, 3, 4, 5`,
-    [debut, fin]
-  )).rows;
+  const [rows, absences] = await Promise.all([
+    // Chaque ligne de la feuille porte 5 jours : on ramène chaque heure à sa date réelle
+    db.query(
+      `SELECT to_char(j.jour, 'YYYY-MM') AS mois, e.id, e.prenom, e.nom, s.nom AS service, SUM(j.h)::float AS heures
+       FROM feuilles_temps f
+       JOIN lignes_temps l ON l.feuille_id = f.id
+       JOIN employes e ON e.id = f.employe_id
+       LEFT JOIN services s ON s.id = e.service_id
+       CROSS JOIN LATERAL (VALUES (f.semaine, l.lun), (f.semaine + 1, l.mar), (f.semaine + 2, l.mer),
+                                  (f.semaine + 3, l.jeu), (f.semaine + 4, l.ven)) AS j(jour, h)
+       WHERE f.statut IN ('soumise', 'validee') AND j.jour BETWEEN $1 AND $2 AND j.h > 0
+       GROUP BY 1, 2, 3, 4, 5`,
+      [debut, fin]
+    ).then((r) => r.rows),
+    // L'attendu du mois en cours s'arrête à la date du jour
+    ventilerAbsences(debut, finTheorique(mois[mois.length - 1]), ABSENCES_NON_TRAVAILLEES),
+  ]);
 
   let cumul = 0;
-  let cumulTheorique = 0;
+  let cumulAttendu = 0;
   const parMois = mois.map((m, i) => {
     const heures = rows.filter((r) => r.mois === m).reduce((s, r) => s + r.heures, 0);
-    const theoriques = joursOuvres(`${m}-01`, finTheorique(m)) * heuresJour * effectifs[i];
+    const joursAbsence = absences.parMois[m] || 0;
+    const joursPresence = Math.max(0, joursOuvres(`${m}-01`, finTheorique(m)) * effectifs[i] - joursAbsence);
+    const attendues = joursPresence * heuresJour;
     cumul += heures;
-    cumulTheorique += theoriques;
+    cumulAttendu += attendues;
     return {
       mois: m,
       heures: arrondi(heures),
-      theoriques: arrondi(theoriques),
+      attendues: arrondi(attendues),
+      jours_absence: joursAbsence,
       cumul: arrondi(cumul),
-      cumul_theorique: arrondi(cumulTheorique),
+      cumul_attendu: arrondi(cumulAttendu),
       par_salarie: effectifs[i] ? arrondi(heures / effectifs[i]) : 0,
+      // Travaillé / attendu : révèle les feuilles manquantes ou les heures supplémentaires
+      taux: attendues ? arrondi((heures / attendues) * 100) : null,
     };
   });
 
@@ -179,27 +217,8 @@ const indicateursHeures = async (annee, mois, effectifs, heuresJour) => {
 const indicateursAbsenteisme = async (annee, mois, effectifs, params) => {
   const debut = `${annee}-01-01`;
   const fin = finDeMois(mois[mois.length - 1]);
-  const rows = (await db.query(
-    `SELECT a.debut, a.fin, a.demi_journee, COALESCE(s.nom, 'Sans service') AS service
-     FROM absences a JOIN employes e ON e.id = a.employe_id LEFT JOIN services s ON s.id = e.service_id
-     WHERE a.statut = 'validee' AND a.type = ANY($3) AND a.debut <= $2 AND a.fin >= $1`,
-    [debut, fin, params.types_absenteisme]
-  )).rows;
-
-  // Ventilation jour par jour sur les mois de la période (une absence peut couvrir plusieurs mois)
-  const joursParMois = Object.fromEntries(mois.map((m) => [m, 0]));
-  const joursParService = {};
-  rows.forEach((a) => {
-    const d0 = a.debut < debut ? debut : a.debut;
-    const d1 = a.fin > fin ? fin : a.fin;
-    for (let d = d0; d <= d1; d = ajouterJours(d, 1)) {
-      if (estOuvre(d)) {
-        const n = a.demi_journee ? 0.5 : 1;
-        joursParMois[d.slice(0, 7)] += n;
-        joursParService[a.service] = (joursParService[a.service] || 0) + n;
-      }
-    }
-  });
+  const { parMois: absParMois, parService: joursParService } = await ventilerAbsences(debut, fin, params.types_absenteisme);
+  const joursParMois = Object.fromEntries(mois.map((m) => [m, absParMois[m] || 0]));
 
   // Effectif moyen de la période : moyenne des effectifs mensuels
   const effectifMoyen = effectifs.reduce((s, n) => s + n, 0) / (effectifs.length || 1);

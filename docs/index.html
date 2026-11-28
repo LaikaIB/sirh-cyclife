@@ -914,6 +914,7 @@ V.secemp=()=>head('Salariés · vue sécurité','Accès limité à ce qui sert l
 
 /* ---------- Indicateurs RH ---------- */
 // Historique janvier → novembre : données fictives générées pour la démonstration
+const IND_CONG=[1.5,2,1,2.5,3,1.5,4,9.5,1,2.5,1.5]; // congés, RTT et absences autorisées par salarié et par mois
 const IND_ABS=[0.5,0.62,0.31,0.24,0.16,0.12,0.04,0.08,0.42,0.6,0.35]; // jours d'arrêt par salarié et par mois
 const indHash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))%997,7);
 const finTheo=m=>{const f=monthEnd(m);return f>TODAY?TODAY:f};
@@ -921,7 +922,8 @@ function indData(){
   const all=S.emps,eff=all.length,mois=Array.from({length:+TODAY.slice(5,7)},(_,i)=>`2026-${String(i+1).padStart(2,'0')}`);
   const cible=S.indCible||4,hj=7;
   let cum=0,cumT=0;
-  const heures=mois.map((m,i)=>{const j=workDays(m+'-01',finTheo(m));const parSal=all.map(e=>({e,h:Math.round(j*hj*(0.93+(indHash(e.id+m)%9)/100)*2)/2}));const h=parSal.reduce((a,x)=>a+x.h,0),t=j*hj*eff;cum+=h;cumT+=t;return {mois:m,h,t,cum,cumT,ps:h/eff,parSal}});
+  // Par salarié : jours de présence = jours ouvrés − congés et absences ; travaillé ≈ présence × 7 h (± heures sup., feuilles en retard)
+  const heures=mois.map((m,i)=>{const j=workDays(m+'-01',finTheo(m));const parSal=all.map(e=>{const ab=Math.min(j,Math.round((IND_CONG[i]+IND_ABS[i])*(0.5+(indHash(m+e.id)%11)/10)*2)/2),pres=j-ab;return {e,ab,pres,h:Math.round(pres*hj*(0.97+(indHash(e.id+m)%8)/100)*2)/2}});const h=parSal.reduce((a,x)=>a+x.h,0),t=parSal.reduce((a,x)=>a+x.pres,0)*hj,ab=parSal.reduce((a,x)=>a+x.ab,0);cum+=h;cumT+=t;return {mois:m,h,t,ab,cum,cumT,ps:h/eff,parSal}});
   let ca=0;
   const abs=mois.map((m,i)=>{const j=Math.round(IND_ABS[i]*eff*2)/2;ca+=j;return {mois:m,j,cps:ca/eff,cib:cible*(i+1)/12}});
   const jt=mois.reduce((a,m)=>a+workDays(m+'-01',finTheo(m))*eff,0);
@@ -946,7 +948,7 @@ function indChart(kind,pts,unite,lab){ // kind: 'bars' {v,ref} | 'line' {v,ref}
   if(kind==='bars'){const bw=Math.min(28,step*.6);g+=pts.map((p,i)=>{const x0=x(i)-bw/2,hh=Math.max(0,y(0)-y(p.v)),r=Math.min(4,hh/2);return `<g class="bk"><title>${esc(p.tip)}</title><rect x="${x(i)-step/2}" y="${M.t}" width="${step}" height="${h}" fill="transparent"/><path class="bv" d="M${x0},${y(0)} v${-(hh-r)} q0,${-r} ${r},${-r} h${bw-2*r} q${r},0 ${r},${r} v${hh-r} z"/>${p.ref!=null?`<line class="rf" x1="${x0-4}" x2="${x0+bw+4}" y1="${y(p.ref)}" y2="${y(p.ref)}"/>`:''}<text class="ax" x="${x(i)}" y="${H-8}" text-anchor="middle">${mc(p.m)}</text></g>`}).join('')}
   else{const path=k=>pts.map((p,i)=>`${i?'L':'M'}${x(i)},${y(p[k])}`).join(' '),last=pts.at(-1),al=lab.alertAbove?last.v>last.ref:last.v<last.ref;
     g+=`<path class="ln rf2" d="${path('ref')}"/><path class="ln" d="${path('v')}"/>`+pts.map((p,i)=>`<g><title>${esc(p.tip)}</title><rect x="${x(i)-step/2}" y="${M.t}" width="${step}" height="${h}" fill="transparent"/><circle class="pt${i===pts.length-1&&al?' al':''}" cx="${x(i)}" cy="${y(p.v)}" r="${i===pts.length-1?5:3.5}"/><text class="ax" x="${x(i)}" y="${H-8}" text-anchor="middle">${mc(p.m)}</text></g>`).join('')}
-  return `<figure class="ich"><figcaption>${lab.t}</figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(lab.t)}">${g}</svg><div class="ileg">${kind==='bars'?'<i class="pb"></i> Réalisé':'<i class="pl"></i> '+lab.reel}<i class="pr"></i> ${lab.ref}</div></figure>`;
+  return `<figure class="ich"><figcaption>${lab.t}</figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(lab.t)}">${g}</svg><div class="ileg">${kind==='bars'?'<i class="pb"></i> '+(lab.reel||'Réalisé'):'<i class="pl"></i> '+lab.reel}<i class="pr"></i> ${lab.ref}</div></figure>`;
 }
 const jauge=(r,e,t,rep)=>`<div class="jg"><i class="jr" style="width:${Math.min(100,t?r/t*100:0)}%"></i>${e>0?`<i class="je" style="width:${Math.min(100,t?e/t*100:0)}%"></i>`:''}${rep!=null?`<i class="jp" style="left:${rep}%"></i>`:''}</div>`;
 const stat=(n,t)=>`<span class="st st-${n}">${t}</span>`;
@@ -959,7 +961,7 @@ V.rhind=()=>{
   `<div class="grid">
    <div class="card kpi"><div class="l">Salariés formés en 2026</div><div class="v">${fr1(D.formes/D.eff*100)} %</div><div class="d">${D.formes} sur ${D.eff} · habilitations à jour : ${fr1(D.concernes?D.ajour/D.concernes*100:0)} %</div></div>
    <div class="card kpi"><div class="l">Budgets consommés</div><div class="v">${fr1(tc/tb*100)} %</div><div class="d">${eur(tc)} sur ${eur(tb)} (réalisé + engagé)</div></div>
-   <div class="card kpi"><div class="l">Heures déclarées (cumul)</div><div class="v">${Math.round(last.cum).toLocaleString('fr-FR')} h</div><div class="d">${fmtM(last.mois)} : ${Math.round(last.h).toLocaleString('fr-FR')} h · ${fr1(last.ps)} h/salarié</div></div>
+   <div class="card kpi"><div class="l">Heures travaillées (cumul)</div><div class="v">${Math.round(last.cum).toLocaleString('fr-FR')} h</div><div class="d">${fr1(last.cum/last.cumT*100)} % des heures attendues · ${fmtM(last.mois)} : ${Math.round(last.h).toLocaleString('fr-FR')} h</div></div>
    <div class="card kpi ik-${niv}"><div class="l">Absentéisme</div><div class="v">${fr1(D.ps,2)} j<small> / salarié</small></div><div class="d">Cible Cyclife ${fr1(D.cible)} j/an · ${stat(niv,lib)}</div></div>
   </div>
   <section class="card isec"><div class="ititle"><h2>Absentéisme</h2><span class="hint">Jours ouvrés d’absence validés · types comptés : Arrêt maladie</span></div>
@@ -967,9 +969,10 @@ V.rhind=()=>{
    <div class="i32">${indChart('line',D.abs.map(a=>({m:a.mois,v:a.cps,ref:a.cib,tip:`${mc(a.mois)} · réalisé ${fr1(a.cps,2)} j · cible ${fr1(a.cib,2)} j`})),'j',{t:'Jours d’absence par salarié, cumul depuis janvier',reel:'Réalisé',ref:`Trajectoire cible (${fr1(D.cible)} j/an)`,alertAbove:true})}
    <div><h3>Par service</h3>${tbl(['Service','#Effectif','#Jours','#J / salarié','Cible'],D.parSvc.map(s=>[esc(s.s),s.n,fr1(s.j),fr1(s.ps,2),s.ps>D.cibDate?stat('wait','Au-dessus'):stat('ok','Conforme')]),{cls:''})}<p class="hint">Comparé à la trajectoire de la cible à date. Aucun détail nominatif n’est affiché.</p></div></div>
   </section>
-  <section class="card isec"><div class="ititle"><h2>Heures des salariés</h2><div class="row">${[['mensuel','Mensuel'],['cumul','Cumul']].map(([k,l])=>`<button class="btn s ${(U.indH||'mensuel')===k?'p':'g'}" data-a="indH" data-k="${k}" aria-pressed="${(U.indH||'mensuel')===k}">${l}</button>`).join('')}</div></div>
-   ${(U.indH||'mensuel')==='mensuel'?indChart('bars',D.heures.map(m=>({m:m.mois,v:m.h,ref:m.t,tip:`${fmtM(m.mois)} · déclaré ${Math.round(m.h).toLocaleString('fr-FR')} h · théorique ${Math.round(m.t).toLocaleString('fr-FR')} h`})),'h',{W:1100,t:'Heures déclarées par mois (feuilles soumises et validées)',ref:'Théorique (jours ouvrés × effectif)'}):indChart('line',D.heures.map(m=>({m:m.mois,v:m.cum,ref:m.cumT,tip:`${mc(m.mois)} · déclaré ${Math.round(m.cum).toLocaleString('fr-FR')} h · théorique ${Math.round(m.cumT).toLocaleString('fr-FR')} h`})),'h',{W:1100,t:'Heures cumulées depuis janvier',reel:'Déclaré',ref:'Théorique',alertAbove:false})}
-   <div class="row idet"><h3>Détail par salarié</h3><select aria-label="Mois affiché" data-ch="indM" style="width:auto">${D.mois.map(m=>`<option value="${m}"${m===mDet?' selected':''}>${fmtM(m)}</option>`).join('')}</select><button class="btn s g" data-a="indCsv">${dlLabel()} l’export CSV</button></div>
+  <section class="card isec"><div class="ititle"><h2>Heures travaillées</h2><div class="row">${[['mensuel','Mensuel'],['cumul','Cumul']].map(([k,l])=>`<button class="btn s ${(U.indH||'mensuel')===k?'p':'g'}" data-a="indH" data-k="${k}" aria-pressed="${(U.indH||'mensuel')===k}">${l}</button>`).join('')}</div></div>
+   ${(U.indH||'mensuel')==='mensuel'?indChart('bars',D.heures.map(m=>({m:m.mois,v:m.h,ref:m.t,tip:`${fmtM(m.mois)} · travaillé ${Math.round(m.h).toLocaleString('fr-FR')} h · attendu ${Math.round(m.t).toLocaleString('fr-FR')} h (${fr1(m.ab)} j de congés et absences déduits)`})),'h',{W:1100,t:'Heures travaillées par mois',reel:'Travaillé',ref:'Attendu (jours de présence × 7 h)'}):indChart('line',D.heures.map(m=>({m:m.mois,v:m.cum,ref:m.cumT,tip:`${mc(m.mois)} · travaillé ${Math.round(m.cum).toLocaleString('fr-FR')} h · attendu ${Math.round(m.cumT).toLocaleString('fr-FR')} h`})),'h',{W:1100,t:'Heures travaillées, cumul depuis janvier',reel:'Travaillé',ref:'Attendu',alertAbove:false})}
+   <p class="hint" style="margin:0">Travaillé : heures des feuilles de temps soumises ou validées, formation comprise. Attendu : jours ouvrés hors congés, RTT, absences autorisées et arrêts validés, × 7 h.</p>
+   <div class="row idet"><h3>Heures travaillées par salarié</h3><select aria-label="Mois affiché" data-ch="indM" style="width:auto">${D.mois.map(m=>`<option value="${m}"${m===mDet?' selected':''}>${fmtM(m)}</option>`).join('')}</select><button class="btn s g" data-a="indCsv">${dlLabel()} l’export CSV</button></div>
    ${tbl(['Salarié','Service',`#${mc(mDet)} (h)`,'#Cumul 2026 (h)'],S.emps.map(e=>[esc(e.nom+' '+e.prenom),esc(e.service),fr1(hDet.parSal.find(x=>x.e===e).h),Math.round(cumSal(e)).toLocaleString('fr-FR')]))}
   </section>
   <div class="two">
@@ -985,7 +988,7 @@ V.rhind=()=>{
    </section>
   </div>
   <section class="card isec"><div class="ititle"><h2>Paramètres des indicateurs</h2></div>
-   <div class="form"><div><label for="indCible">Cible d’absentéisme (jours / salarié / an)</label><input id="indCible" type="number" min="0.5" step="0.5" value="${D.cible}" data-ch="indCible"></div><div><label>Heures théoriques par jour ouvré</label><input type="number" value="7" disabled></div><div><label>Absences comptées</label><input value="Arrêt maladie" disabled></div></div>
+   <div class="form"><div><label for="indCible">Cible d’absentéisme (jours / salarié / an)</label><input id="indCible" type="number" min="0.5" step="0.5" value="${D.cible}" data-ch="indCible"></div><div><label>Heures attendues par jour de présence</label><input type="number" value="7" disabled></div><div><label>Absences comptées</label><input value="Arrêt maladie" disabled></div></div>
   </section>`;
 };
 
@@ -1014,7 +1017,7 @@ const A={
   budEdit:()=>{U.budEdit=1;render()},
   budCancel:()=>{U.budEdit=0;render()},
   budSave:()=>{const v=[0,1].map(i=>+$('#bud'+i).value);if(v.some(x=>!(x>=0)))return toast('Montants invalides');S.budgets={Formation:v[0],'Frais de déplacement':v[1]};U.budEdit=0;render();toast('Budgets enregistrés')},
-  indCsv:()=>{const D=indData(),rows=[['Nom','Prénom','Service',...D.mois.map(fmtM),'Cumul'],...S.emps.map(e=>{const h=D.heures.map(m=>m.parSal.find(x=>x.e===e).h);return [e.nom,e.prenom,e.service,...h.map(x=>fr1(x,2)),fr1(h.reduce((a,b)=>a+b,0),2)]})];saveBlob('heures-2026.csv',new Blob(['\ufeff'+rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(';')).join('\n')],{type:'text/csv;charset=utf-8'}))},
+  indCsv:()=>{const D=indData(),rows=[['Nom','Prénom','Service',...D.mois.map(fmtM),'Cumul'],...S.emps.map(e=>{const h=D.heures.map(m=>m.parSal.find(x=>x.e===e).h);return [e.nom,e.prenom,e.service,...h.map(x=>fr1(x,2)),fr1(h.reduce((a,b)=>a+b,0),2)]})];saveBlob('heures-travaillees-2026.csv',new Blob(['\ufeff'+rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(';')).join('\n')],{type:'text/csv;charset=utf-8'}))},
   close:()=>{U.forceLock=0;closeModal()},
   reset:()=>{S=seed();U.tsNew=null;U.lvDraft=U.exDraft=U.err=null;closeModal();render();toast('Démo réinitialisée')},
   role:d=>{U.role=d.r;closeModal();go(DEFV[d.r])},

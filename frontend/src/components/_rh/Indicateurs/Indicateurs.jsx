@@ -88,6 +88,7 @@ const Indicateurs = () => {
   const totalBudget = budgets.reduce((s, b) => s + b.budget, 0);
   const totalConsomme = budgets.reduce((s, b) => s + b.realise + b.engage, 0);
   const heuresCumul = heures.par_mois[heures.par_mois.length - 1];
+  const tauxCumul = heuresCumul?.cumul_attendu ? (heuresCumul.cumul / heuresCumul.cumul_attendu) * 100 : 0;
   const libelleStatut = {
     ok: 'Dans la trajectoire',
     vigilance: 'Au-dessus de la trajectoire',
@@ -136,11 +137,11 @@ const Indicateurs = () => {
           </p>
         </div>
         <div className="card">
-          <p className="kpi-label">Heures déclarées (cumul)</p>
+          <p className="kpi-label">Heures travaillées (cumul)</p>
           <p className="kpi-value">{nombre(Math.round(heuresCumul?.cumul || 0))} h</p>
           <p className="hint">
-            {fmtMois(dernierMois)} : {nombre(Math.round(heuresCumul?.heures || 0))} h ·{' '}
-            {fr(heuresCumul?.par_salarie)} h/salarié
+            {fr(tauxCumul)} % des heures attendues · {fmtMois(dernierMois)} :{' '}
+            {nombre(Math.round(heuresCumul?.heures || 0))} h
           </p>
         </div>
         <div className={`card ind-kpi--${absenteisme.niveau}`}>
@@ -238,7 +239,7 @@ const Indicateurs = () => {
       {/* --- Heures */}
       <section className="card indicateurs__section">
         <div className="indicateurs__titre">
-          <h2>Heures des salariés</h2>
+          <h2>Heures travaillées</h2>
           <div className="indicateurs__onglets" role="tablist">
             {[
               ['mensuel', 'Mensuel'],
@@ -259,41 +260,48 @@ const Indicateurs = () => {
         </div>
         {vueHeures === 'mensuel' ? (
           <BarresMensuelles
-            titre="Heures déclarées par mois (feuilles soumises et validées)"
+            titre="Heures travaillées par mois"
+            libelleValeur="Travaillé"
             largeur={1100}
             unite="h"
             repere
-            libelleRepere="Théorique (jours ouvrés × effectif)"
+            libelleRepere="Attendu (jours de présence × heures par jour)"
             donnees={heures.par_mois.map((m) => ({
               mois: m.mois,
               valeur: m.heures,
-              repere: m.theoriques,
+              repere: m.attendues,
               libelle: fmtMois(m.mois),
               infos: [
-                `Déclaré : ${nombre(m.heures)} h`,
-                `Théorique : ${nombre(m.theoriques)} h`,
+                `Travaillé : ${nombre(m.heures)} h`,
+                `Attendu : ${nombre(m.attendues)} h (${fr(m.jours_absence)} j de congés et absences déduits)`,
                 `${fr(m.par_salarie)} h par salarié`,
               ],
             }))}
           />
         ) : (
           <CourbeCumul
-            titre="Heures cumulées depuis janvier"
+            titre="Heures travaillées, cumul depuis janvier"
             largeur={1100}
             unite="h"
-            libelleReel="Déclaré"
-            libelleReference="Théorique"
+            libelleReel="Travaillé"
+            libelleReference="Attendu"
             alerteAuDessus={false}
             donnees={heures.par_mois.map((m) => ({
               mois: m.mois,
               reel: m.cumul,
-              reference: m.cumul_theorique,
+              reference: m.cumul_attendu,
             }))}
           />
         )}
 
+        <p className="hint">
+          Travaillé : heures des feuilles de temps soumises ou validées, formation comprise. Attendu : jours
+          ouvrés hors congés, RTT, absences autorisées et arrêts validés, × {fr(parametres.data?.heures_jour)}{' '}
+          h.
+        </p>
+
         <div className="indicateurs__detail">
-          <h3>Détail par salarié</h3>
+          <h3>Heures travaillées par salarié</h3>
           <select
             aria-label="Mois affiché"
             value={moisDetail}
@@ -310,7 +318,7 @@ const Indicateurs = () => {
             className="btn btn--small btn--ghost"
             onClick={() =>
               exporterCsv(
-                `heures-${annee}.csv`,
+                `heures-travaillees-${annee}.csv`,
                 ['Nom', 'Prénom', 'Service', ...moisCouverts.map(fmtMois), 'Cumul'],
                 heures.par_salarie.map((s) => [
                   s.nom,
@@ -512,7 +520,7 @@ const Indicateurs = () => {
               />
             </div>
             <div>
-              <label htmlFor="par-heures">Heures théoriques par jour ouvré</label>
+              <label htmlFor="par-heures">Heures attendues par jour de présence</label>
               <input
                 id="par-heures"
                 type="number"
@@ -557,7 +565,7 @@ const Indicateurs = () => {
             <p>
               Cible d’absentéisme :{' '}
               <strong>{fr(parametres.data.cible_absenteisme_jours)} j / salarié / an</strong> · heures
-              théoriques : <strong>{fr(parametres.data.heures_jour)} h / jour</strong> · absences comptées :{' '}
+              attendues : <strong>{fr(parametres.data.heures_jour)} h / jour</strong> · absences comptées :{' '}
               <strong>
                 {parametres.data.types_absenteisme.map((t) => TYPES_ABSENCE[t] || t).join(', ')}
               </strong>

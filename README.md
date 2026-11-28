@@ -91,7 +91,7 @@ Ouvrir le dossier racine : les extensions conseillées (ESLint, Prettier…) son
 ## Indicateurs RH
 - **Formation** : part des salariés formés dans l'année, habilitations à jour (date la plus restrictive), échéances proches, heures déclarées sur l'affaire `FOR`.
 - **Budgets** : budget annuel saisi par les RH (formation, frais de déplacement) ; engagé = demandes de formation acceptées et notes validées par le manager ; réalisé = formations réalisées et notes contrôlées par les RH.
-- **Heures** : heures des feuilles soumises ou validées, par mois et en cumul, comparées au théorique (jours ouvrés × heures par jour × effectif).
+- **Heures travaillées** : heures des feuilles de temps soumises ou validées (formation comprise), par mois et en cumul, comparées aux heures attendues : jours ouvrés hors congés, RTT, absences autorisées et arrêts validés × heures par jour. L'écart révèle les feuilles manquantes ou les heures supplémentaires.
 - **Absentéisme** : jours ouvrés d'arrêt maladie validés par salarié, comparés à la cible Cyclife de 4 j/salarié/an (modifiable, comme les types d'absence comptés). Le détail est agrégé par service, sans données nominatives.
 
 ## Sécurité : points à traiter avant la mise en production

@@ -71,6 +71,7 @@ export const BarresMensuelles = ({
   unite = '',
   repere = false,
   libelleRepere = '',
+  libelleValeur = 'Réalisé',
   largeur: L = 640,
 }) => {
   const largeurUtile = L - M.gauche - M.droite;
@@ -135,7 +136,7 @@ export const BarresMensuelles = ({
       </div>
       {repere && (
         <div className="graph__legende">
-          <span className="graph__puce graph__puce--barre" /> Réalisé
+          <span className="graph__puce graph__puce--barre" /> {libelleValeur}
           <span className="graph__puce graph__puce--repere" /> {libelleRepere}
         </div>
       )}
