@@ -39,7 +39,12 @@ const Actualites = () => {
       ) : (
         <div className="grille">
           {articles.map((a) => (
-            <button type="button" key={a.id} className={`carte carte--${a.categorie === 'Sécurité' ? 'secu' : 'std'}`} onClick={() => ouvrir(a)}>
+            <button
+              type="button"
+              key={a.id}
+              className={`carte carte--${a.categorie === 'Sécurité' ? 'secu' : 'std'}`}
+              onClick={() => ouvrir(a)}
+            >
               <span className="cat">
                 {a.categorie} · {fmtDate(a.date_publication)}
               </span>
@@ -48,7 +53,9 @@ const Actualites = () => {
                 {a.titre}
               </h3>
               <p className="hint">{a.chapeau}</p>
-              {a.accuse_requis && !a.accuse_le && <span className="badge badge--error">Accusé de lecture demandé</span>}
+              {a.accuse_requis && !a.accuse_le && (
+                <span className="badge badge--error">Accusé de lecture demandé</span>
+              )}
             </button>
           ))}
         </div>

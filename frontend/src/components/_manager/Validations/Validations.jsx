@@ -33,10 +33,18 @@ const Validations = () => {
 
   const boutons = (url, rechargement, libelle = 'Valider') => (
     <div className="actions">
-      <button type="button" className="btn btn--small btn--primary" onClick={() => decider(url, 'valider', rechargement)}>
+      <button
+        type="button"
+        className="btn btn--small btn--primary"
+        onClick={() => decider(url, 'valider', rechargement)}
+      >
         {libelle}
       </button>
-      <button type="button" className="btn btn--small btn--ghost" onClick={() => decider(url, 'refuser', rechargement)}>
+      <button
+        type="button"
+        className="btn btn--small btn--ghost"
+        onClick={() => decider(url, 'refuser', rechargement)}
+      >
         Refuser
       </button>
     </div>
@@ -47,7 +55,11 @@ const Validations = () => {
       <div className="page-head">
         <div>
           <h1>{rh ? 'Validations et contrôles' : 'Validations'}</h1>
-          <p>{rh ? 'Contrôle des frais validés et validation par délégation.' : 'Les demandes de votre équipe directe.'}</p>
+          <p>
+            {rh
+              ? 'Contrôle des frais validés et validation par délégation.'
+              : 'Les demandes de votre équipe directe.'}
+          </p>
         </div>
       </div>
       {erreur && <p className="message message--error">{erreur}</p>}
@@ -77,8 +89,12 @@ const Validations = () => {
                     <td>{fmtDate(f.semaine)}</td>
                     <td className="num">{nombre(f.controles.total)}</td>
                     <td>
-                      {f.controles.alertes.length > 0 && <span className="badge badge--warning">{f.controles.alertes.length} alerte(s)</span>}{' '}
-                      {f.controles.heures_sup > 0 && <span className="badge badge--mute">{nombre(f.controles.heures_sup)} h sup.</span>}
+                      {f.controles.alertes.length > 0 && (
+                        <span className="badge badge--warning">{f.controles.alertes.length} alerte(s)</span>
+                      )}{' '}
+                      {f.controles.heures_sup > 0 && (
+                        <span className="badge badge--mute">{nombre(f.controles.heures_sup)} h sup.</span>
+                      )}
                     </td>
                     <td>{boutons(`/api/temps/${f.id}/decision`, feuilles.reload)}</td>
                   </tr>
@@ -160,7 +176,9 @@ const Validations = () => {
                     <td>
                       <StatutBadge statut={n.statut} />
                     </td>
-                    <td>{boutons(`/api/frais/${n.id}/decision`, frais.reload, rh ? 'Contrôler' : 'Valider')}</td>
+                    <td>
+                      {boutons(`/api/frais/${n.id}/decision`, frais.reload, rh ? 'Contrôler' : 'Valider')}
+                    </td>
                   </tr>
                 ))}
               </tbody>

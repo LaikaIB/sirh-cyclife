@@ -1,4 +1,17 @@
-const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const MOIS = [
+  'janvier',
+  'février',
+  'mars',
+  'avril',
+  'mai',
+  'juin',
+  'juillet',
+  'août',
+  'septembre',
+  'octobre',
+  'novembre',
+  'décembre',
+];
 
 // AAAA-MM-JJ -> JJ/MM/AAAA
 export const fmtDate = (iso) => (iso ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}` : '—');
@@ -6,8 +19,7 @@ export const fmtDate = (iso) => (iso ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}/$
 // AAAA-MM -> « novembre 2026 »
 export const fmtMois = (mois) => `${MOIS[Number(mois.slice(5, 7)) - 1]} ${mois.slice(0, 4)}`;
 
-export const eur = (n) =>
-  Number(n || 0).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
+export const eur = (n) => Number(n || 0).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
 
 export const nombre = (n) => Number(n || 0).toLocaleString('fr-FR');
 

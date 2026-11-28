@@ -32,7 +32,11 @@ const Absences = () => {
       .catch((err) => setErreurs(err.response?.data?.erreurs || [messageErreur(err)]));
   };
 
-  const annuler = (id) => axios.put(`/api/absences/${id}/annuler`).then(reload).catch((err) => setErreurs([messageErreur(err)]));
+  const annuler = (id) =>
+    axios
+      .put(`/api/absences/${id}/annuler`)
+      .then(reload)
+      .catch((err) => setErreurs([messageErreur(err)]));
 
   if (loading && !data) return <p>Chargement…</p>;
   if (error) return <p className="message message--error">{error}</p>;
@@ -54,8 +58,8 @@ const Absences = () => {
             <p className="kpi-value">{nombre(compteurs[t].solde)} j</p>
             <p className="hint">
               Acquis {nombre(compteurs[t].acquis)}
-              {compteurs[t].report ? ` + report ${nombre(compteurs[t].report)}` : ''} · pris {nombre(compteurs[t].pris)} · à
-              venir {nombre(compteurs[t].a_venir)}
+              {compteurs[t].report ? ` + report ${nombre(compteurs[t].report)}` : ''} · pris{' '}
+              {nombre(compteurs[t].pris)} · à venir {nombre(compteurs[t].a_venir)}
             </p>
           </div>
         ))}
@@ -142,7 +146,11 @@ const Absences = () => {
                     </td>
                     <td>
                       {['attente', 'validee'].includes(a.statut) && (
-                        <button type="button" className="btn btn--small btn--ghost" onClick={() => annuler(a.id)}>
+                        <button
+                          type="button"
+                          className="btn btn--small btn--ghost"
+                          onClick={() => annuler(a.id)}
+                        >
                           Annuler
                         </button>
                       )}

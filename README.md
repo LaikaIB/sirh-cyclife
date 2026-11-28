@@ -80,12 +80,19 @@ Ouvrir le dossier racine : les extensions conseillées (ESLint, Prettier…) son
 | Fiches d'exposition | `GET /api/fiches-exposition/etat`, `GET/POST /api/fiches-exposition`, `PUT /api/fiches-exposition/:id`, `POST /api/fiches-exposition/:id/envoyer`, `POST /api/fiches-exposition/:id/correction` |
 | Actualités | `GET /api/actualites`, `POST /api/actualites/:id/lecture`, `GET /api/actualites/admin`, `POST/PUT/DELETE /api/actualites/...` |
 | Paramètres | `GET /api/parametres/referentiels`, `GET/PUT /api/parametres/ssr` |
+| Indicateurs RH | `GET /api/indicateurs?annee=AAAA`, `PUT /api/indicateurs/budgets`, `GET/PUT /api/indicateurs/parametres` |
 
 ## Avancement
 
-Écrans branchés sur l'API : connexion, accueil, actualités (lecture et accusé), feuilles de temps, congés et absences, mes documents (signature par code SMS), mes formations, validations manager / RH, liste et fiche salarié (RH), état des fiches d'exposition.
+Écrans branchés sur l'API : connexion, accueil, actualités (lecture et accusé), feuilles de temps, congés et absences, mes documents (signature par code SMS), mes formations, validations manager / RH, indicateurs RH (formation, budgets, heures, absentéisme), liste et fiche salarié (RH), état des fiches d'exposition.
 
 À développer (comportement décrit dans `docs/index.html` et le cahier des charges) : planning, notes de frais (écran), dossier personnel, entretiens annuels, préparation de la paie, communication interne (administration), formulaire détaillé de la fiche d'exposition, imports d'attestations et d'aptitudes, TIH / carnet d'accès, paramètres SSR, génération PDF / Word des documents.
+
+## Indicateurs RH
+- **Formation** : part des salariés formés dans l'année, habilitations à jour (date la plus restrictive), échéances proches, heures déclarées sur l'affaire `FOR`.
+- **Budgets** : budget annuel saisi par les RH (formation, frais de déplacement) ; engagé = demandes de formation acceptées et notes validées par le manager ; réalisé = formations réalisées et notes contrôlées par les RH.
+- **Heures** : heures des feuilles soumises ou validées, par mois et en cumul, comparées au théorique (jours ouvrés × heures par jour × effectif).
+- **Absentéisme** : jours ouvrés d'arrêt maladie validés par salarié, comparés à la cible Cyclife de 4 j/salarié/an (modifiable, comme les types d'absence comptés). Le détail est agrégé par service, sans données nominatives.
 
 ## Sécurité : points à traiter avant la mise en production
 - **Signature électronique** : le code SMS est simulé (`controllers/documentsController.js`, codes en mémoire, renvoyés par l'API hors production). Brancher un prestataire certifié eIDAS.

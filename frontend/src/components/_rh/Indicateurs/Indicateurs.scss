@@ -1,0 +1,212 @@
+@use '../../../styles/variables' as v;
+
+.indicateurs {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+
+  &__annee {
+    min-width: 120px;
+  }
+
+  .kpi-value small {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: v.$mute;
+  }
+
+  // Carte de synthèse : liseré selon le niveau (doublé d'un libellé)
+  .ind-kpi--ok {
+    border-left: 4px solid v.$success;
+  }
+  .ind-kpi--vigilance {
+    border-left: 4px solid v.$warning;
+  }
+  .ind-kpi--alerte {
+    border-left: 4px solid v.$error;
+  }
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+  }
+
+  &__titre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    h2 {
+      margin: 0;
+    }
+  }
+
+  &__onglets {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  &__chiffres {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+    div {
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      background: v.$panel;
+    }
+    span {
+      display: block;
+      font-size: 0.8rem;
+      color: v.$mute;
+    }
+    strong {
+      font-size: 1.25rem;
+      color: v.$dark-blue;
+    }
+  }
+
+  &__graphes {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 1.5rem;
+    @media (max-width: 1000px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__deux {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+    gap: 1.25rem;
+  }
+
+  &__detail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    h3 {
+      margin: 0 auto 0 0;
+    }
+    select {
+      width: auto;
+    }
+  }
+
+  // Une ligne par formation : code, jauge, taux, détail
+  &__formations {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    li {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr) 52px 150px;
+      gap: 0.6rem;
+      align-items: center;
+      padding: 0.3rem 0;
+      border-bottom: 1px solid v.$line;
+      &:last-child {
+        border: 0;
+      }
+    }
+    small {
+      display: block;
+      font-size: 0.7rem;
+      color: v.$mute;
+    }
+    .hint {
+      font-size: 0.75rem;
+    }
+    .jauge {
+      height: 8px;
+    }
+  }
+
+  &__budgets {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    li > div:first-child {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+    .hint {
+      margin: 0.25rem 0 0;
+    }
+  }
+
+  &__valeur {
+    margin-left: auto;
+    font-weight: 700;
+    color: v.$dark-blue;
+  }
+
+  &__puce-engage {
+    height: 10px;
+    border-radius: 2px;
+    background: v.$light-blue;
+  }
+  &__puce-prorata {
+    width: 2px !important;
+    height: 14px;
+    background: v.$dark-orange;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+  }
+
+  fieldset {
+    border: 1px solid v.$line;
+    border-radius: 8px;
+    padding: 0.6rem 0.8rem;
+    legend {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0 0.3rem;
+    }
+  }
+
+  &__case {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0.2rem 1.2rem 0.2rem 0;
+    font-weight: 400;
+  }
+}
+
+// Pastille de statut : couleur + libellé
+.ind-statut {
+  display: inline-block;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  &--ok {
+    background: #e6f2e2;
+    color: v.$success;
+  }
+  &--vigilance {
+    background: #fbeee2;
+    color: v.$warning;
+  }
+  &--alerte {
+    background: #fbe5e8;
+    color: v.$error;
+  }
+}

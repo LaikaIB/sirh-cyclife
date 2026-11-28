@@ -9,20 +9,42 @@ import './FicheSalarie.scss';
 
 // Champs du formulaire, regroupés comme dans la maquette
 const SECTIONS = [
-  ['Informations personnelles', [
-    ['civilite', 'Civilité', 'select', ['Mme', 'M.']], ['prenom', 'Prénom', 'text', null, true], ['nom', 'Nom', 'text', null, true],
-    ['date_naissance', 'Date de naissance', 'date'], ['nationalite', 'Nationalité'], ['telephone', 'Téléphone personnel', 'tel'],
-    ['email_perso', 'E-mail personnel', 'email'], ['adresse', 'Adresse', 'text', null, false, true], ['contact_urgence', "Contact d'urgence", 'text', null, false, true],
-  ]],
-  ['Banque et sécurité sociale', [
-    ['iban', 'IBAN'], ['bic', 'BIC'], ['nir', 'N° de sécurité sociale (avec la clé)'],
-  ]],
-  ['Informations professionnelles', [
-    ['nni', 'NNI', 'text', null, true], ['fonction', 'Fonction'], ['contrat', 'Contrat', 'select', ['CDI', 'CDD', 'Alternance', 'Stage', 'Intérim']],
-    ['date_entree', "Date d'entrée", 'date', null, true], ['fin_cdd', 'Fin de CDD', 'date'],
-    ['temps_travail', 'Temps de travail', 'select', ['Forfait jours', '35 h', '37 h 30']], ['salaire_annuel', 'Salaire brut annuel (€)', 'number'],
-    ['email', 'E-mail professionnel', 'email'], ['role', 'Profil SIRH', 'select', ['salarie', 'manager', 'rh', 'securite']],
-  ]],
+  [
+    'Informations personnelles',
+    [
+      ['civilite', 'Civilité', 'select', ['Mme', 'M.']],
+      ['prenom', 'Prénom', 'text', null, true],
+      ['nom', 'Nom', 'text', null, true],
+      ['date_naissance', 'Date de naissance', 'date'],
+      ['nationalite', 'Nationalité'],
+      ['telephone', 'Téléphone personnel', 'tel'],
+      ['email_perso', 'E-mail personnel', 'email'],
+      ['adresse', 'Adresse', 'text', null, false, true],
+      ['contact_urgence', "Contact d'urgence", 'text', null, false, true],
+    ],
+  ],
+  [
+    'Banque et sécurité sociale',
+    [
+      ['iban', 'IBAN'],
+      ['bic', 'BIC'],
+      ['nir', 'N° de sécurité sociale (avec la clé)'],
+    ],
+  ],
+  [
+    'Informations professionnelles',
+    [
+      ['nni', 'NNI', 'text', null, true],
+      ['fonction', 'Fonction'],
+      ['contrat', 'Contrat', 'select', ['CDI', 'CDD', 'Alternance', 'Stage', 'Intérim']],
+      ['date_entree', "Date d'entrée", 'date', null, true],
+      ['fin_cdd', 'Fin de CDD', 'date'],
+      ['temps_travail', 'Temps de travail', 'select', ['Forfait jours', '35 h', '37 h 30']],
+      ['salaire_annuel', 'Salaire brut annuel (€)', 'number'],
+      ['email', 'E-mail professionnel', 'email'],
+      ['role', 'Profil SIRH', 'select', ['salarie', 'manager', 'rh', 'securite']],
+    ],
+  ],
 ];
 
 const FicheSalarie = () => {
@@ -32,7 +54,12 @@ const FicheSalarie = () => {
   const fiche = useApi(nouveau ? null : `/api/employes/${id}`);
   const referentiels = useApi('/api/parametres/referentiels', { services: [], sites: [] });
   const salaries = useApi('/api/employes', []);
-  const [form, setForm] = useState({ civilite: 'M.', contrat: 'CDI', temps_travail: 'Forfait jours', role: 'salarie' });
+  const [form, setForm] = useState({
+    civilite: 'M.',
+    contrat: 'CDI',
+    temps_travail: 'Forfait jours',
+    role: 'salarie',
+  });
   const [erreurs, setErreurs] = useState([]);
   const [succes, setSucces] = useState('');
 
@@ -50,7 +77,9 @@ const FicheSalarie = () => {
     // Champs en lecture seule renvoyés par l'API : on ne les renvoie pas
     // eslint-disable-next-line @typescript-eslint/no-unused-vars
     const { historique, service, site, manager, photo, created_at: c, updated_at: u, ...donnees } = form;
-    const requete = nouveau ? axios.post('/api/employes', donnees) : axios.put(`/api/employes/${id}`, donnees);
+    const requete = nouveau
+      ? axios.post('/api/employes', donnees)
+      : axios.put(`/api/employes/${id}`, donnees);
     requete
       .then((response) => {
         if (nouveau) navigate(`/rh/salaries/${response.data.id}`);
@@ -75,7 +104,14 @@ const FicheSalarie = () => {
           ))}
         </select>
       ) : (
-        <input id={`f-${nom}`} name={nom} type={type} value={form[nom] ?? ''} onChange={changer} required={requis} />
+        <input
+          id={`f-${nom}`}
+          name={nom}
+          type={type}
+          value={form[nom] ?? ''}
+          onChange={changer}
+          required={requis}
+        />
       )}
     </div>
   );
@@ -123,7 +159,12 @@ const FicheSalarie = () => {
                 <>
                   {liste('service_id', 'Service', referentiels.data.services)}
                   {liste('site_id', 'Site', referentiels.data.sites)}
-                  {liste('manager_id', 'Manager', salaries.data.filter((s) => String(s.id) !== String(id)), 'personne')}
+                  {liste(
+                    'manager_id',
+                    'Manager',
+                    salaries.data.filter((s) => String(s.id) !== String(id)),
+                    'personne'
+                  )}
                 </>
               )}
             </div>

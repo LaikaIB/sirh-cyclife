@@ -45,7 +45,14 @@ const Connexion = () => {
         <h1>Se connecter</h1>
         <form onSubmit={handleSubmit}>
           <label htmlFor="nni">NNI</label>
-          <input id="nni" name="nni" value={form.nni} onChange={handleChange} autoComplete="username" required />
+          <input
+            id="nni"
+            name="nni"
+            value={form.nni}
+            onChange={handleChange}
+            autoComplete="username"
+            required
+          />
           <label htmlFor="password">Mot de passe</label>
           <input
             id="password"

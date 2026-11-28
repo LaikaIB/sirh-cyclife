@@ -25,6 +25,7 @@ const aptitudesRouter = require('./routes/aptitudes');
 const fichesExpositionRouter = require('./routes/fichesExposition');
 const actualitesRouter = require('./routes/actualites');
 const parametresRouter = require('./routes/parametres');
+const indicateursRouter = require('./routes/indicateurs');
 
 // ---------------------------------------------------------------- //
 //                      UTILISATION DES ROUTES                      //
@@ -42,6 +43,7 @@ app.use('/api/aptitudes', aptitudesRouter);
 app.use('/api/fiches-exposition', fichesExpositionRouter);
 app.use('/api/actualites', actualitesRouter);
 app.use('/api/parametres', parametresRouter);
+app.use('/api/indicateurs', indicateursRouter);
 
 // ---------------------------------------------------------------- //
 //                      GESTION DES ERREURS                         //

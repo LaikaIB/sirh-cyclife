@@ -33,6 +33,12 @@ INSERT INTO parametres_ssr (cle, valeur) VALUES
   ('revision_fie_mois', '12'),
   ('reference_fie', '"CENG-SMI-M2-016 Indice 06"');
 
+-- Paramètres des indicateurs RH
+INSERT INTO parametres_rh (cle, valeur) VALUES
+  ('cible_absenteisme_jours', '4'),          -- cible Cyclife : 4 jours d'absence par salarié et par an
+  ('types_absenteisme', '["MAL"]'),          -- types d'absence comptés dans l'absentéisme
+  ('heures_jour', '7');                      -- heures théoriques par jour ouvré
+
 -- Projets / affaires de démonstration
 INSERT INTO projets (code, libelle) VALUES
   ('INT', 'Interne : réunions, management'),

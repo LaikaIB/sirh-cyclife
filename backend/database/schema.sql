@@ -3,7 +3,7 @@
 --  Le script peut être relancé, mais IL EFFACE LES DONNÉES EXISTANTES.
 -- =====================================================================
 
-DROP TABLE IF EXISTS journal_acces, parametres_ssr, fiches_exposition, titres, aptitudes,
+DROP TABLE IF EXISTS journal_acces, parametres_rh, budgets, parametres_ssr, fiches_exposition, titres, aptitudes,
   formations_salaries, formations_catalogue, actualites_lectures, actualites, demandes_formation,
   entretiens, signatures, documents, primes, periodes_paie, notes_frais, compteurs, absences,
   lignes_temps, feuilles_temps, projets, historique_employes, employes, sites, services, roles CASCADE;
@@ -57,6 +57,7 @@ CREATE TABLE employes (
   salaire_annuel NUMERIC(10, 2),
   email VARCHAR(255) UNIQUE,
   competences JSONB NOT NULL DEFAULT '[]',     -- [{ "nom": "...", "niveau": 1..4 }]
+  date_sortie DATE,                           -- renseignée au départ : sert au calcul des effectifs
   actif BOOLEAN NOT NULL DEFAULT TRUE,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -207,7 +208,8 @@ CREATE TABLE demandes_formation (
   cout NUMERIC(10, 2) NOT NULL DEFAULT 0,
   objectif TEXT,
   origine VARCHAR(30) NOT NULL DEFAULT 'Demande',
-  statut VARCHAR(20) NOT NULL DEFAULT 'demandee' CHECK (statut IN ('demandee', 'favorable', 'defavorable', 'acceptee', 'refusee')),
+  statut VARCHAR(20) NOT NULL DEFAULT 'demandee' CHECK (statut IN ('demandee', 'favorable', 'defavorable', 'acceptee', 'refusee', 'realisee')),
+  annee_budget INT NOT NULL DEFAULT EXTRACT(YEAR FROM CURRENT_DATE),  -- exercice sur lequel le coût est imputé
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -310,6 +312,21 @@ CREATE TABLE fiches_exposition (
 );
 
 CREATE TABLE parametres_ssr (
+  cle VARCHAR(50) PRIMARY KEY,
+  valeur JSONB NOT NULL
+);
+
+-- ------------------------------------------------------------------ INDICATEURS RH
+-- Budgets annuels : le consommé est calculé (demandes de formation, notes de frais)
+CREATE TABLE budgets (
+  annee INT NOT NULL,
+  poste VARCHAR(30) NOT NULL CHECK (poste IN ('Formation', 'Frais de déplacement')),
+  montant NUMERIC(12, 2) NOT NULL DEFAULT 0 CHECK (montant >= 0),
+  PRIMARY KEY (annee, poste)
+);
+
+-- Paramètres des indicateurs (cible d'absentéisme, heures théoriques...)
+CREATE TABLE parametres_rh (
   cle VARCHAR(50) PRIMARY KEY,
   valeur JSONB NOT NULL
 );

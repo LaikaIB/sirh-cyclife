@@ -25,7 +25,10 @@ const MesDocuments = () => {
       .get(`/api/documents/${d.id}/fichier`, { responseType: 'blob' })
       .then((response) => {
         const url = URL.createObjectURL(response.data);
-        const a = Object.assign(window.document.createElement('a'), { href: url, download: d.fichier_nom_origine || d.nom });
+        const a = Object.assign(window.document.createElement('a'), {
+          href: url,
+          download: d.fichier_nom_origine || d.nom,
+        });
         a.click();
         URL.revokeObjectURL(url);
       })
@@ -39,12 +42,18 @@ const MesDocuments = () => {
       <div className="page-head">
         <div>
           <h1>Mes documents</h1>
-          <p>Bulletins de paie, contrats, attestations, aptitudes, TIH, carnet d’accès, fiches d’exposition.</p>
+          <p>
+            Bulletins de paie, contrats, attestations, aptitudes, TIH, carnet d’accès, fiches d’exposition.
+          </p>
         </div>
       </div>
 
       <div className="filtres">
-        <button type="button" className={`btn btn--small ${categorie ? 'btn--ghost' : 'btn--primary'}`} onClick={() => setCategorie('')}>
+        <button
+          type="button"
+          className={`btn btn--small ${categorie ? 'btn--ghost' : 'btn--primary'}`}
+          onClick={() => setCategorie('')}
+        >
           Tous ({documents.length})
         </button>
         {categories.map((c) => (
@@ -90,12 +99,20 @@ const MesDocuments = () => {
                   </td>
                   <td className="actions">
                     {d.fichier && (
-                      <button type="button" className="btn btn--small btn--ghost" onClick={() => telecharger(d)}>
+                      <button
+                        type="button"
+                        className="btn btn--small btn--ghost"
+                        onClick={() => telecharger(d)}
+                      >
                         Télécharger
                       </button>
                     )}
                     {d.a_signer && (
-                      <button type="button" className="btn btn--small btn--action" onClick={() => setASigner(d)}>
+                      <button
+                        type="button"
+                        className="btn btn--small btn--action"
+                        onClick={() => setASigner(d)}
+                      >
                         Signer
                       </button>
                     )}

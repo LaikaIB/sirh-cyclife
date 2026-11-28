@@ -1,0 +1,141 @@
+@use '../../../styles/variables' as v;
+
+// Graphiques : marques fines, grille discrète, texte dans les encres de texte
+.graph {
+  margin: 0;
+  figcaption {
+    font-weight: 700;
+    color: v.$dark-blue;
+    margin-bottom: 0.4rem;
+  }
+  &__zone {
+    position: relative;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  &__axes {
+    line {
+      stroke: v.$line;
+      stroke-width: 1;
+    }
+    text {
+      fill: v.$mute;
+      font-size: 11px;
+    }
+  }
+  &__mois {
+    fill: v.$mute;
+    font-size: 11px;
+  }
+  // Zone de survol plus large que la marque
+  &__cible {
+    fill: transparent;
+  }
+  &__barre {
+    path {
+      fill: v.$dark-blue;
+    }
+    &:hover path {
+      fill: v.$light-blue;
+    }
+  }
+  &__repere {
+    stroke: v.$dark-orange;
+    stroke-width: 2;
+    stroke-dasharray: 4 3;
+  }
+  &__ligne {
+    fill: none;
+    stroke: v.$dark-blue;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    &--reference {
+      stroke: v.$dark-orange;
+      stroke-dasharray: 6 4;
+    }
+  }
+  &__point {
+    fill: v.$dark-blue;
+    stroke: v.$bg;
+    stroke-width: 2;
+    &--alerte {
+      fill: v.$error;
+    }
+  }
+  &__curseur {
+    stroke: v.$mute;
+    stroke-width: 1;
+    stroke-dasharray: 2 3;
+  }
+  &__tooltip {
+    position: absolute;
+    transform: translate(-50%, calc(-100% - 10px));
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0.4rem 0.6rem;
+    border-radius: 6px;
+    background: v.$font-color;
+    color: #fff;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 2;
+  }
+  &__legende {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.3rem;
+    font-size: 0.85rem;
+    color: v.$mute;
+  }
+  &__puce {
+    display: inline-block;
+    width: 16px;
+    margin-left: 0.6rem;
+    &:first-child {
+      margin-left: 0;
+    }
+    &--barre {
+      height: 10px;
+      border-radius: 2px;
+      background: v.$dark-blue;
+    }
+    &--ligne {
+      border-top: 2px solid v.$dark-blue;
+    }
+    &--repere,
+    &--reference {
+      border-top: 2px dashed v.$dark-orange;
+    }
+  }
+}
+
+// Jauge : réalisé (plein), engagé (clair), repère vertical (prorata)
+.jauge {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  height: 12px;
+  border-radius: 6px;
+  background: v.$panel;
+  &__realise {
+    background: v.$dark-blue;
+    border-radius: 6px 0 0 6px;
+  }
+  &__engage {
+    background: v.$light-blue;
+  }
+  &__repere {
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    width: 2px;
+    background: v.$dark-orange;
+  }
+}

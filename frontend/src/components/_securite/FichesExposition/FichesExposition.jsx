@@ -31,7 +31,10 @@ const FichesExposition = () => {
     axios
       .post('/api/fiches-exposition', { employe_id: employeId })
       .then(() => {
-        setMessage({ type: 'success', texte: 'Brouillon créé. Le formulaire de saisie détaillé est à développer (voir la maquette).' });
+        setMessage({
+          type: 'success',
+          texte: 'Brouillon créé. Le formulaire de saisie détaillé est à développer (voir la maquette).',
+        });
         reload();
       })
       .catch((err) => setMessage({ type: 'error', texte: messageErreur(err) }));
@@ -40,7 +43,10 @@ const FichesExposition = () => {
     axios
       .post(`/api/fiches-exposition/${ficheId}/envoyer`)
       .then(() => {
-        setMessage({ type: 'success', texte: 'Fiche envoyée au salarié puis à son manager pour vérification et signature.' });
+        setMessage({
+          type: 'success',
+          texte: 'Fiche envoyée au salarié puis à son manager pour vérification et signature.',
+        });
         reload();
       })
       .catch((err) => setMessage({ type: 'error', texte: messageErreur(err) }));
@@ -98,7 +104,11 @@ const FichesExposition = () => {
                 <td>{l.fonction}</td>
                 <td>{l.categorie ? CATEGORIES_DOSI[l.categorie] : '—'}</td>
                 <td className="num">{l.contrainte_dose ? dose(l.contrainte_dose) : '—'}</td>
-                <td>{l.version_en_cours || l.version_signee ? `v${l.version_en_cours || l.version_signee}` : '—'}</td>
+                <td>
+                  {l.version_en_cours || l.version_signee
+                    ? `v${l.version_en_cours || l.version_signee}`
+                    : '—'}
+                </td>
                 <td>
                   <StatutBadge statut={l.statut} />
                   {l.correction_demandee && <div className="hint">Correction : {l.correction_demandee}</div>}
@@ -106,12 +116,20 @@ const FichesExposition = () => {
                 <td>{fmtDate(l.prochaine_revision)}</td>
                 <td className="actions">
                   {secu && !l.fiche_en_cours_id && (
-                    <button type="button" className="btn btn--small btn--action" onClick={() => creer(l.employe_id)}>
+                    <button
+                      type="button"
+                      className="btn btn--small btn--action"
+                      onClick={() => creer(l.employe_id)}
+                    >
                       {l.fiche_signee_id ? 'Mettre à jour' : 'Créer'}
                     </button>
                   )}
                   {secu && l.statut === 'brouillon' && (
-                    <button type="button" className="btn btn--small btn--action" onClick={() => envoyer(l.fiche_en_cours_id)}>
+                    <button
+                      type="button"
+                      className="btn btn--small btn--action"
+                      onClick={() => envoyer(l.fiche_en_cours_id)}
+                    >
                       Envoyer
                     </button>
                   )}

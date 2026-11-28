@@ -13,6 +13,7 @@ const MENUS = {
   [ROLES.RH]: {
     titre: 'Administration RH',
     liens: [
+      ['/rh/indicateurs', 'Indicateurs'],
       ['/rh/salaries', 'Salariés'],
       ['/validations', 'Validations et contrôles'],
       ['/rh/paie', 'Préparation paie'],

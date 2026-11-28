@@ -9,8 +9,8 @@ const EnConstruction = ({ titre }) => (
       </div>
     </div>
     <p className="empty">
-      Écran à développer. Le comportement attendu est décrit dans la maquette (<code>docs/index.html</code>) et dans le cahier des
-      charges.
+      Écran à développer. Le comportement attendu est décrit dans la maquette (<code>docs/index.html</code>)
+      et dans le cahier des charges.
     </p>
   </div>
 );

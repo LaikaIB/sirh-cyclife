@@ -11,7 +11,9 @@ const Salaries = () => {
   const [recherche, setRecherche] = useState('');
 
   const q = recherche.trim().toLowerCase();
-  const liste = salaries.filter((e) => !q || `${e.prenom} ${e.nom} ${e.nni} ${e.fonction || ''}`.toLowerCase().includes(q));
+  const liste = salaries.filter(
+    (e) => !q || `${e.prenom} ${e.nom} ${e.nni} ${e.fonction || ''}`.toLowerCase().includes(q)
+  );
 
   if (loading && !salaries.length) return <p>Chargement…</p>;
   if (error) return <p className="message message--error">{error}</p>;

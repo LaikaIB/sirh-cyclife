@@ -43,10 +43,15 @@ const FeuillesTemps = () => {
     axios
       .put('/api/temps/semaine', { semaine, lignes, soumettre })
       .then(() => {
-        setMessage({ type: 'success', texte: soumettre ? 'Feuille soumise à votre manager.' : 'Brouillon enregistré.' });
+        setMessage({
+          type: 'success',
+          texte: soumettre ? 'Feuille soumise à votre manager.' : 'Brouillon enregistré.',
+        });
         reload();
       })
-      .catch((err) => setMessage({ type: 'error', texte: messageErreur(err), controles: err.response?.data?.controles }));
+      .catch((err) =>
+        setMessage({ type: 'error', texte: messageErreur(err), controles: err.response?.data?.controles })
+      );
   };
 
   if (error) return <p className="message message--error">{error}</p>;
@@ -61,11 +66,21 @@ const FeuillesTemps = () => {
       </div>
 
       <div className="semaine-nav">
-        <button type="button" className="btn btn--ghost" onClick={() => setSemaine(ajouterJours(semaine, -7))} aria-label="Semaine précédente">
+        <button
+          type="button"
+          className="btn btn--ghost"
+          onClick={() => setSemaine(ajouterJours(semaine, -7))}
+          aria-label="Semaine précédente"
+        >
           ←
         </button>
         <h2>Semaine du {fmtDate(semaine)}</h2>
-        <button type="button" className="btn btn--ghost" onClick={() => setSemaine(ajouterJours(semaine, 7))} aria-label="Semaine suivante">
+        <button
+          type="button"
+          className="btn btn--ghost"
+          onClick={() => setSemaine(ajouterJours(semaine, 7))}
+          aria-label="Semaine suivante"
+        >
           →
         </button>
         {data && <StatutBadge statut={data.statut} />}
@@ -95,7 +110,12 @@ const FeuillesTemps = () => {
                   // eslint-disable-next-line react/no-array-index-key
                   <tr key={i}>
                     <td>
-                      <select value={l.projet_id || ''} disabled={!modifiable} onChange={(e) => changer(i, 'projet_id', e.target.value)} aria-label="Projet">
+                      <select
+                        value={l.projet_id || ''}
+                        disabled={!modifiable}
+                        onChange={(e) => changer(i, 'projet_id', e.target.value)}
+                        aria-label="Projet"
+                      >
                         <option value="">Choisir…</option>
                         {projets.data.map((p) => (
                           <option key={p.id} value={p.id}>
@@ -105,7 +125,12 @@ const FeuillesTemps = () => {
                       </select>
                     </td>
                     <td>
-                      <select value={l.activite} disabled={!modifiable} onChange={(e) => changer(i, 'activite', e.target.value)} aria-label="Activité">
+                      <select
+                        value={l.activite}
+                        disabled={!modifiable}
+                        onChange={(e) => changer(i, 'activite', e.target.value)}
+                        aria-label="Activité"
+                      >
                         {ACTIVITES.map((a) => (
                           <option key={a}>{a}</option>
                         ))}
@@ -155,7 +180,11 @@ const FeuillesTemps = () => {
 
           {modifiable && (
             <div className="actions">
-              <button type="button" className="btn btn--ghost" onClick={() => setLignes([...lignes, ligneVide()])}>
+              <button
+                type="button"
+                className="btn btn--ghost"
+                onClick={() => setLignes([...lignes, ligneVide()])}
+              >
                 Ajouter une ligne
               </button>
               <button type="button" className="btn" onClick={() => enregistrer(false)}>

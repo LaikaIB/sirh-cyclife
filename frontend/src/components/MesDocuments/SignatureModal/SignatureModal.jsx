@@ -49,8 +49,8 @@ const SignatureModal = ({ document, onClose, onSigned }) => {
           </p>
         )}
         <label className="check">
-          <input type="checkbox" checked={approuve} onChange={(e) => setApprouve(e.target.checked)} /> J’ai lu le document et je
-          l’approuve.
+          <input type="checkbox" checked={approuve} onChange={(e) => setApprouve(e.target.checked)} /> J’ai lu
+          le document et je l’approuve.
         </label>
         {!codeEnvoye ? (
           <button type="button" className="btn btn--primary" disabled={!approuve} onClick={demanderCode}>
@@ -77,7 +77,10 @@ const SignatureModal = ({ document, onClose, onSigned }) => {
           </form>
         )}
         {erreur && <p className="message message--error">{erreur}</p>}
-        <p className="hint">Signature électronique avancée via un prestataire certifié eIDAS : horodatage et fichier de preuve archivés.</p>
+        <p className="hint">
+          Signature électronique avancée via un prestataire certifié eIDAS : horodatage et fichier de preuve
+          archivés.
+        </p>
       </div>
     </div>
   );

@@ -17,7 +17,7 @@ const CHAMPS_RH = {
   nationalite: 'Nationalité', adresse: 'Adresse', telephone: 'Téléphone', email_perso: 'E-mail personnel',
   contact_urgence: "Contact d'urgence", iban: 'IBAN', bic: 'BIC', nir: 'N° de sécurité sociale',
   fonction: 'Fonction', service_id: 'Service', site_id: 'Site', manager_id: 'Manager', contrat: 'Contrat',
-  date_entree: "Date d'entrée", fin_cdd: 'Fin de CDD', temps_travail: 'Temps de travail',
+  date_entree: "Date d'entrée", date_sortie: 'Date de sortie', fin_cdd: 'Fin de CDD', temps_travail: 'Temps de travail',
   salaire_annuel: 'Salaire', email: 'E-mail professionnel', competences: 'Compétences', role: 'Profil',
 };
 

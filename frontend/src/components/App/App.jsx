@@ -17,6 +17,7 @@ import EnConstruction from '../EnConstruction/EnConstruction';
 import Validations from '../_manager/Validations/Validations';
 
 // --- COMPOSANTS ADMINISTRATEUR RH
+import Indicateurs from '../_rh/Indicateurs/Indicateurs';
 import Salaries from '../_rh/Salaries/Salaries';
 import FicheSalarie from '../_rh/Salaries/FicheSalarie/FicheSalarie';
 
@@ -64,19 +65,90 @@ const App = () => (
         <Route path="entretien" element={<EnConstruction titre="Mon entretien annuel" />} />
 
         {/* Manager (et RH par délégation) */}
-        <Route path="validations" element={<Protegee roles={[MANAGER, RH]}><Validations /></Protegee>} />
+        <Route
+          path="validations"
+          element={
+            <Protegee roles={[MANAGER, RH]}>
+              <Validations />
+            </Protegee>
+          }
+        />
 
         {/* Administrateur RH */}
-        <Route path="rh/salaries" element={<Protegee roles={[RH]}><Salaries /></Protegee>} />
-        <Route path="rh/salaries/:id" element={<Protegee roles={[RH]}><FicheSalarie /></Protegee>} />
-        <Route path="rh/paie" element={<Protegee roles={[RH]}><EnConstruction titre="Préparation de la paie" /></Protegee>} />
-        <Route path="rh/entretiens" element={<Protegee roles={[RH]}><EnConstruction titre="Entretiens annuels" /></Protegee>} />
-        <Route path="rh/communication" element={<Protegee roles={[RH]}><EnConstruction titre="Communication interne" /></Protegee>} />
+        <Route
+          path="rh/indicateurs"
+          element={
+            <Protegee roles={[RH]}>
+              <Indicateurs />
+            </Protegee>
+          }
+        />
+        <Route
+          path="rh/salaries"
+          element={
+            <Protegee roles={[RH]}>
+              <Salaries />
+            </Protegee>
+          }
+        />
+        <Route
+          path="rh/salaries/:id"
+          element={
+            <Protegee roles={[RH]}>
+              <FicheSalarie />
+            </Protegee>
+          }
+        />
+        <Route
+          path="rh/paie"
+          element={
+            <Protegee roles={[RH]}>
+              <EnConstruction titre="Préparation de la paie" />
+            </Protegee>
+          }
+        />
+        <Route
+          path="rh/entretiens"
+          element={
+            <Protegee roles={[RH]}>
+              <EnConstruction titre="Entretiens annuels" />
+            </Protegee>
+          }
+        />
+        <Route
+          path="rh/communication"
+          element={
+            <Protegee roles={[RH]}>
+              <EnConstruction titre="Communication interne" />
+            </Protegee>
+          }
+        />
 
         {/* Responsable sécurité (et RH pour la consultation) */}
-        <Route path="securite/fiches" element={<Protegee roles={[SECURITE, RH]}><FichesExposition /></Protegee>} />
-        <Route path="securite/formations" element={<Protegee roles={[SECURITE, RH]}><EnConstruction titre="Formations et habilitations" /></Protegee>} />
-        <Route path="securite/parametres" element={<Protegee roles={[SECURITE, RH]}><EnConstruction titre="Paramètres SSR" /></Protegee>} />
+        <Route
+          path="securite/fiches"
+          element={
+            <Protegee roles={[SECURITE, RH]}>
+              <FichesExposition />
+            </Protegee>
+          }
+        />
+        <Route
+          path="securite/formations"
+          element={
+            <Protegee roles={[SECURITE, RH]}>
+              <EnConstruction titre="Formations et habilitations" />
+            </Protegee>
+          }
+        />
+        <Route
+          path="securite/parametres"
+          element={
+            <Protegee roles={[SECURITE, RH]}>
+              <EnConstruction titre="Paramètres SSR" />
+            </Protegee>
+          }
+        />
 
         <Route path="*" element={<Error404 />} />
       </Route>

@@ -27,7 +27,10 @@ const MesFormations = () => {
       <div className="page-head">
         <div>
           <h1>Mes formations et habilitations</h1>
-          <p>Pour une formation liée à l’aptitude médicale, l’échéance retenue est la plus proche des deux dates.</p>
+          <p>
+            Pour une formation liée à l’aptitude médicale, l’échéance retenue est la plus proche des deux
+            dates.
+          </p>
         </div>
       </div>
 
@@ -35,12 +38,18 @@ const MesFormations = () => {
         <div className="card">
           <p className="kpi-label">Profil dosimétrique</p>
           <p className="kpi-value">{profil ? CATEGORIES_DOSI[profil.categorie] : '—'}</p>
-          <p className="hint">{profil ? `Contrainte de dose : ${dose(profil.contrainte_dose)} mSv sur 12 mois glissants` : 'Aucune fiche d’exposition signée'}</p>
+          <p className="hint">
+            {profil
+              ? `Contrainte de dose : ${dose(profil.contrainte_dose)} mSv sur 12 mois glissants`
+              : 'Aucune fiche d’exposition signée'}
+          </p>
         </div>
         <div className="card">
           <p className="kpi-label">Aptitude médicale valable jusqu’au</p>
           <p className="kpi-value">{aptitude ? fmtDate(aptitude.date_fin_validite) : '—'}</p>
-          <p className="hint">{aptitude ? `Visite du ${fmtDate(aptitude.date_visite)}` : 'Aucune visite enregistrée'}</p>
+          <p className="hint">
+            {aptitude ? `Visite du ${fmtDate(aptitude.date_visite)}` : 'Aucune visite enregistrée'}
+          </p>
         </div>
       </div>
 
@@ -79,7 +88,9 @@ const MesFormations = () => {
                     <td>{f.date_fin_validite ? fmtDate(f.date_fin_validite) : 'À définir'}</td>
                     <td>
                       <b>{fmtDate(f.echeance.date)}</b>
-                      {f.echeance.limitee_par === 'aptitude' && <div className="hint">limitée par l’aptitude</div>}
+                      {f.echeance.limitee_par === 'aptitude' && (
+                        <div className="hint">limitée par l’aptitude</div>
+                      )}
                     </td>
                     <td>
                       <StatutBadge statut={statutEcheance(f.echeance.date)} />
