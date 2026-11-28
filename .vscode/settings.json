@@ -1,0 +1,16 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  "eslint.workingDirectories": ["./frontend"],
+  "prettier.configPath": "frontend/.prettierrc.cjs",
+  "files.eol": "\n",
+  "files.exclude": {
+    "**/node_modules": true
+  },
+  "[sql]": {
+    "editor.defaultFormatter": null
+  }
+}

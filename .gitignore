@@ -1,0 +1,32 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Fichiers locaux et caches
+*.local
+.eslintcache
+.DS_Store
+.idea
+*.suo
+*.sw?
+
+# VS Code : seuls les réglages partagés sont versionnés
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Backend
+backend/.env
+backend/node_modules
+# Fichiers déposés (justificatifs, attestations, bulletins...) : jamais versionnés
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Frontend
+frontend/.env
+frontend/node_modules/
+frontend/dist/

@@ -1,0 +1,24 @@
+@use 'src/styles/variables';
+
+// Le cadre de la fenêtre (.modal-overlay, .modal) est commun : voir styles/index.scss
+.modal {
+  .check {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 400;
+  }
+  .code {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    input {
+      max-width: 220px;
+      letter-spacing: 4px;
+      font-size: 1.2rem;
+    }
+    .message {
+      flex-basis: 100%;
+    }
+  }
+}

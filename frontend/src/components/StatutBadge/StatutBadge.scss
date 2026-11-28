@@ -1,0 +1,23 @@
+@use 'src/styles/variables';
+
+.badge {
+  display: inline-block;
+  padding: 0.05rem 0.55rem;
+  border: 1px solid currentColor;
+  border-radius: 99px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  &--success {
+    color: variables.$success;
+  }
+  &--warning {
+    color: variables.$warning;
+  }
+  &--error {
+    color: variables.$error;
+  }
+  &--mute {
+    color: variables.$mute;
+  }
+}

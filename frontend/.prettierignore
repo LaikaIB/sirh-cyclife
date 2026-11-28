@@ -1,0 +1,12 @@
+build
+coverage
+dist
+dist-ssr
+*.local
+node_modules
+
+# Prettier dérange les commentaires des fichiers tsconfig
+/tsconfig*.json
+
+package-lock.json
+yarn.lock

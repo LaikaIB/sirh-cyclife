@@ -8,9 +8,9 @@
 /* VOICE: outil interne du groupe EDF, sobre et institutionnel
    IDEA: l'intranet d'un grand groupe énergéticien : bandeau bleu marine, accents orange
    PICTURE: l'outil lui-même, ouvert en pleine tâche
-   COLOUR and TYPE: bleu EDF #001A70, orange #FE5815, bleu clair #1057C8, vert #509E2F ; police EDF 2020 si installée, sinon Arial
+   COLOUR and TYPE: bleu EDF #001173, orange #FF560C, bleu clair #008AFF, vert #509E2F (palette vigicup) ; police EDF 2020 si installée, sinon Arial
    LAYOUT: barre de rôle en haut, navigation à gauche, espace de travail large */
-:root{color-scheme:light dark;--edf:#001a70;--orange:#fe5815;--bg:light-dark(#ffffff,#0b1330);--panel:light-dark(#f2f5fa,#111c42);--steel:light-dark(#d9e1ee,#26356a);--ink:light-dark(#001a70,#e8edf8);--mute:light-dark(#4f5b7a,#a7b2cf);--line:light-dark(#dde3ec,#27366a);--acc:#fe5815;--ko:light-dark(#c8102e,#ff7a8a);--ok:light-dark(#2f7d1f,#8fdc6a);--wait:light-dark(#a24d00,#ffb066);--info:light-dark(#1057c8,#8db6ff)}
+:root{color-scheme:light dark;--edf:#001173;--orange:#ff560c;--bg:light-dark(#ffffff,#0b1330);--panel:light-dark(#f2f5fa,#111c42);--steel:light-dark(#d9e1ee,#26356a);--ink:light-dark(#001173,#e8edf8);--mute:light-dark(#4f5b7a,#a7b2cf);--line:light-dark(#dde3ec,#27366a);--acc:#ff560c;--ko:light-dark(#c8102e,#ff7a8a);--ok:light-dark(#2f7d1f,#8fdc6a);--wait:light-dark(#a24d00,#ffb066);--info:light-dark(#1057c8,#8db6ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'EDF 2020',Arial,Helvetica,sans-serif;overflow-x:clip}
@@ -55,7 +55,7 @@ tfoot td{font-weight:600}
 .b-ok{color:var(--ok)}.b-wait{color:var(--wait)}.b-ko{color:var(--ko)}.b-mute{color:var(--mute)}.b-info{color:var(--info)}
 .btn{border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:8px;padding:9px 14px;font:600 14px 'EDF 2020',Arial,Helvetica,sans-serif;cursor:pointer;min-height:44px;white-space:nowrap}
 .btn.p{background:var(--ink);color:var(--bg)}
-.btn.a{background:var(--orange);border-color:var(--orange);color:#001a70}
+.btn.a{background:var(--orange);border-color:var(--orange);color:#001173}
 .btn.a:hover{background:#ff6d30}.btn.p:hover{opacity:.9}
 .btn.s{padding:4px 10px;min-height:34px;font-size:13px}
 .btn.g{border-color:var(--steel)}
@@ -136,12 +136,12 @@ input:disabled,select:disabled{background:var(--panel);color:var(--mute);border-
 .fdoc{background:#fff;color:#111;font:12.5px/1.45 Arial,Helvetica,sans-serif;padding:22px 26px;max-width:820px;margin:0 auto;box-shadow:0 1px 4px rgb(0 0 0/.15)}
 .fdoc .ftop{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #bfc5cc;padding-bottom:8px;margin-bottom:10px;font-size:10.5px;color:#555;text-align:right}.fdoc .ftop b{font-size:15px;color:#111;text-align:left;white-space:nowrap}
 .fdoc .ftitle{text-align:center;font:700 16px Arial,sans-serif;margin:8px 0 12px;color:#111}
-.fdoc .fh{background:#001a70;color:#fff;font-weight:700;font-size:11.5px;padding:3px 8px;margin:12px 0 6px}
+.fdoc .fh{background:#001173;color:#fff;font-weight:700;font-size:11.5px;padding:3px 8px;margin:12px 0 6px}
 .fdoc .fsub{font-weight:700;margin:8px 0 4px}.fdoc p{margin:4px 0}.fdoc .fnote{font-size:10.5px;font-style:italic;color:#555}.fdoc .fref{display:flex;justify-content:space-between;gap:10px;font-style:normal;border-top:1px solid #d5d9de;padding-top:6px;margin-top:12px}
 .fdoc table{width:100%;border-collapse:collapse;font-size:12px;margin:4px 0}.fdoc th,.fdoc td{padding:3px 6px;border:0;background:none;color:#111;text-align:left;font-size:12px}
 .fdoc .fkv th{font-weight:700;width:20%;white-space:nowrap;text-align:right}
-.fdoc .ftab th{background:#001a70;color:#fff}.fdoc .ftab td{border-bottom:1px solid #d5d9de}.fdoc .ftab td:last-child,.fdoc .ftab th:last-child{text-align:right}.fdoc .ftab tfoot td{font-weight:700}
-.fdoc .fgrid thead th{background:#001a70;color:#fff;text-align:center;width:36px}.fdoc .fgrid td{border-bottom:1px solid #d5d9de;text-align:center}.fdoc .fgrid td:first-child{text-align:right}
+.fdoc .ftab th{background:#001173;color:#fff}.fdoc .ftab td{border-bottom:1px solid #d5d9de}.fdoc .ftab td:last-child,.fdoc .ftab th:last-child{text-align:right}.fdoc .ftab tfoot td{font-weight:700}
+.fdoc .fgrid thead th{background:#001173;color:#fff;text-align:center;width:36px}.fdoc .fgrid td{border-bottom:1px solid #d5d9de;text-align:center}.fdoc .fgrid td:first-child{text-align:right}
 .cbx{display:inline-block;width:11px;height:11px;border:1px solid #111;vertical-align:-1px;position:relative;background:#fff}.cbx.on::after{content:'✕';position:absolute;left:1px;top:-2px;font-size:10px;line-height:13px;color:#111}
 .fdoc .fsign{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fdoc .fsign>div{border:1px solid #bfc5cc}.fdoc .fsign .fh{margin:0}.fdoc .fsign p{padding:0 8px}.fdoc .fok{color:#1f7a4d;font-style:italic}
 .rg{width:100%;font-size:13px;border-collapse:collapse}.rg th{text-align:center;padding:4px;font-size:12px;color:var(--mute)}.rg td{text-align:center;padding:3px;border-bottom:1px solid var(--line)}.rg td:first-child{text-align:left}.rg input{width:18px;height:18px;min-height:0;accent-color:var(--ink);margin:0}
@@ -810,8 +810,8 @@ function modelDocx(m){
   const para=(r,o={})=>`<w:p><w:pPr>${o.shd?`<w:shd w:val="clear" w:color="auto" w:fill="${o.shd}"/>`:''}<w:spacing w:before="${o.bf??40}" w:after="${o.af??40}"/>${o.jc?`<w:jc w:val="${o.jc}"/>`:''}</w:pPr>${r}</w:p>`;
   const cell=(c,w,o={})=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.span?`<w:gridSpan w:val="${o.span}"/>`:''}${o.shd?`<w:shd w:val="clear" w:color="auto" w:fill="${o.shd}"/>`:''}<w:vAlign w:val="center"/></w:tcPr>${c||para('')}</w:tc>`;
   const tbl=(ws,rows,bd)=>`<w:tbl><w:tblPr><w:tblW w:w="${ws.reduce((a,b)=>a+b,0)}" w:type="dxa"/><w:tblLayout w:type="fixed"/>${bd?'<w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(x=>`<w:${x} w:val="single" w:sz="4" w:space="0" w:color="BFC5CC"/>`).join('')+'</w:tblBorders>':''}<w:tblCellMar><w:left w:w="70" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${ws.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${rows.map(r=>`<w:tr><w:trPr><w:cantSplit/></w:trPr>${r}</w:tr>`).join('')}</w:tbl>`+para('',{bf:0,af:60});
-  const W=9906,N='001A70';
-  let x=tbl([W/2,W/2],[cell(para(run('Cyclife Engineering',{b:1,sz:24,c:'001A70'})),W/2)+cell((m.top||[]).map(l=>para(run(l,{sz:14,c:'555555'}),{jc:'right',bf:0,af:0})).join(''),W/2)]);
+  const W=9906,N='001173';
+  let x=tbl([W/2,W/2],[cell(para(run('Cyclife Engineering',{b:1,sz:24,c:'001173'})),W/2)+cell((m.top||[]).map(l=>para(run(l,{sz:14,c:'555555'}),{jc:'right',bf:0,af:0})).join(''),W/2)]);
   m.blocks.forEach(b=>{switch(b.t){
     case 'title':x+=para(run(b.s,{b:1,sz:26}),{jc:'center',bf:160,af:160});break;
     case 'h':x+=para(run(' '+b.s,{b:1,c:'FFFFFF',sz:17}),{shd:N,bf:200,af:80});break;
@@ -836,10 +836,10 @@ let PDFP=null;
 function pdfLib(){if(window.PDFLib)return Promise.resolve(window.PDFLib);if(PDFP)return PDFP;PDFP=new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js';sc.onload=()=>window.PDFLib?ok(window.PDFLib):ko();sc.onerror=()=>{PDFP=null;ko()};document.head.appendChild(sc)});return PDFP}
 const SAN=t=>String(t??'').replace(/≤/g,'<=').replace(/≥/g,'>=').replace(/→/g,'->').replace(/β/g,'bêta').replace(/γ/g,'gamma').replace(/α/g,'alpha').replace(/[\u00a0\u202f]/g,' ').replace(/[^\x20-\x7e\xa0-\xff’‘“”–—•€œŒ…]/g,'');
 async function modelPdf(m){const L=await pdfLib(),doc=await L.PDFDocument.create(),F=await doc.embedFont(L.StandardFonts.Helvetica),B=await doc.embedFont(L.StandardFonts.HelveticaBold),I=await doc.embedFont(L.StandardFonts.HelveticaOblique);
-  const W=595.28,H=841.89,M=40,CW=W-2*M,navy=L.rgb(0,.102,.439),grey=L.rgb(.75,.77,.8),ink=L.rgb(.07,.08,.09),mute=L.rgb(.35,.38,.42),white=L.rgb(1,1,1);let pg,y;
+  const W=595.28,H=841.89,M=40,CW=W-2*M,navy=L.rgb(0,.067,.451),grey=L.rgb(.75,.77,.8),ink=L.rgb(.07,.08,.09),mute=L.rgb(.35,.38,.42),white=L.rgb(1,1,1);let pg,y;
   const wrap=(t,f,sz,w)=>{const out=[];SAN(t).split('\n').forEach(par=>{let line='';par.split(' ').forEach(wd=>{const tr=line?line+' '+wd:wd;if(f.widthOfTextAtSize(tr,sz)>w&&line){out.push(line);line=wd}else line=tr});out.push(line)});return out};
   const tx=(t,x,yy,o={})=>pg.drawText(SAN(t),{x,y:yy,size:o.sz||9,font:o.f||F,color:o.c||ink});
-  const np=()=>{pg=doc.addPage([W,H]);y=H-M;pg.drawRectangle({x:0,y:H-6,width:W,height:6,color:L.rgb(.996,.345,.082)});tx('Cyclife Engineering',M,y-10,{f:B,sz:12,c:navy});let ty=y-2;(m.top||[]).forEach(l=>{wrap(l,F,7.5,CW*0.62).forEach(s=>{tx(s,W-M-F.widthOfTextAtSize(s,7.5),ty-6,{sz:7.5,c:mute});ty-=9})});y=Math.min(y-20,ty-6);pg.drawLine({start:{x:M,y},end:{x:W-M,y},thickness:.5,color:grey});y-=12};
+  const np=()=>{pg=doc.addPage([W,H]);y=H-M;pg.drawRectangle({x:0,y:H-6,width:W,height:6,color:L.rgb(1,.337,.047)});tx('Cyclife Engineering',M,y-10,{f:B,sz:12,c:navy});let ty=y-2;(m.top||[]).forEach(l=>{wrap(l,F,7.5,CW*0.62).forEach(s=>{tx(s,W-M-F.widthOfTextAtSize(s,7.5),ty-6,{sz:7.5,c:mute});ty-=9})});y=Math.min(y-20,ty-6);pg.drawLine({start:{x:M,y},end:{x:W-M,y},thickness:.5,color:grey});y-=12};
   const need=h=>{if(y-h<M+28)np()};
   const cb=(x,yy,on)=>{pg.drawRectangle({x,y:yy,width:8,height:8,borderColor:ink,borderWidth:.7});if(on){pg.drawLine({start:{x:x+1.6,y:yy+1.6},end:{x:x+6.4,y:yy+6.4},thickness:1,color:ink});pg.drawLine({start:{x:x+1.6,y:yy+6.4},end:{x:x+6.4,y:yy+1.6},thickness:1,color:ink})}};
   np();

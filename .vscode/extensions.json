@@ -1,0 +1,11 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "usernamehw.errorlens",
+    "formulahendry.auto-rename-tag",
+    "pkief.material-icon-theme",
+    "syler.sass-indented",
+    "ckolkman.vscode-postgres"
+  ]
+}

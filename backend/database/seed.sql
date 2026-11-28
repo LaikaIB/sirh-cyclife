@@ -1,0 +1,39 @@
+-- =====================================================================
+--  Données de référence indispensables (à lancer après schema.sql)
+-- =====================================================================
+
+INSERT INTO roles (code, libelle) VALUES
+  ('salarie', 'Salarié'),
+  ('manager', 'Manager'),
+  ('rh', 'Administrateur RH'),
+  ('securite', 'Responsable sécurité');
+
+INSERT INTO services (nom) VALUES ('Études'), ('Projets'), ('RH'), ('QSE');
+INSERT INTO sites (nom) VALUES ('Lyon'), ('Avignon');
+
+-- Catalogue des formations importables (durées en mois ; NULL = à définir)
+INSERT INTO formations_catalogue (code, libelle, trame, validite_mois, limitee_aptitude, variante, precision_requise, interne) VALUES
+  ('RP1',   'RP niveau 1',                                               'CA',  36,   TRUE,  TRUE,  FALSE, FALSE),
+  ('RP2',   'RP niveau 2',                                               'CA',  36,   TRUE,  TRUE,  FALSE, FALSE),
+  ('SCN1',  'SCN niveau 1',                                              'CA',  48,   FALSE, FALSE, FALSE, FALSE),
+  ('SCN2',  'SCN niveau 2',                                              'CA',  48,   FALSE, FALSE, FALSE, FALSE),
+  ('CSQ',   'CSQ',                                                       'CA',  48,   FALSE, FALSE, FALSE, FALSE),
+  ('RPI',   'Formation interne RP (responsable sécurité)',               'CA',  36,   TRUE,  FALSE, FALSE, TRUE),
+  ('PP58',  'PP58',                                                      'TIH', 24,   FALSE, FALSE, FALSE, FALSE),
+  ('EPVR',  'Port des équipements de protection des voies respiratoires', 'TIH', NULL, TRUE,  FALSE, TRUE,  FALSE),
+  ('HARN',  'Port du harnais',                                           'TIH', NULL, TRUE,  FALSE, TRUE,  FALSE),
+  ('ECHAF', 'Échafaudages',                                              'TIH', NULL, TRUE,  FALSE, TRUE,  FALSE),
+  ('CACES', 'CACES',                                                     'TIH', NULL, TRUE,  FALSE, TRUE,  FALSE),
+  ('ELEC',  'Habilitation électrique',                                   'TIH', NULL, FALSE, FALSE, TRUE,  FALSE);
+
+-- Paramètres santé, sécurité, radioprotection
+INSERT INTO parametres_ssr (cle, valeur) VALUES
+  ('contraintes_dose', '{"A": null, "B": 0.5, "N": 0.1, "P": null}'),
+  ('alerte_jours', '60'),
+  ('revision_fie_mois', '12'),
+  ('reference_fie', '"CENG-SMI-M2-016 Indice 06"');
+
+-- Projets / affaires de démonstration
+INSERT INTO projets (code, libelle) VALUES
+  ('INT', 'Interne : réunions, management'),
+  ('FOR', 'Formation');

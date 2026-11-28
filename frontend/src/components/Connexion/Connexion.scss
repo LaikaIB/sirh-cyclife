@@ -1,0 +1,43 @@
+@use 'src/styles/variables';
+
+.connexion-container {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+  background: variables.$dark-blue;
+  border-top: 6px solid variables.$dark-orange;
+}
+
+.connexion-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 2rem;
+  border-radius: 14px;
+  background: #fff;
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    color: variables.$dark-blue;
+    font-weight: 700;
+  }
+  .brand-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: variables.$dark-orange;
+  }
+  h1 {
+    margin-bottom: 1.5rem;
+  }
+  form {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .btn {
+    justify-content: center;
+    margin-top: 1rem;
+  }
+}

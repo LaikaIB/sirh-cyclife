@@ -1,0 +1,109 @@
+@use 'src/styles/variables';
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+  background: variables.$dark-blue;
+  border-bottom: 4px solid variables.$dark-orange;
+  color: #fff;
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .brand-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: variables.$dark-orange;
+  }
+  .brand-sub {
+    font-weight: 400;
+    opacity: 0.75;
+  }
+  .user {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    small {
+      display: block;
+      opacity: 0.75;
+      font-size: 0.75rem;
+    }
+  }
+  .logout {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.5);
+    color: #fff;
+  }
+}
+
+.layout-body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: variables.$sidebar-width minmax(0, 1fr);
+}
+
+.sidebar {
+  padding: 0.75rem 0.6rem;
+  background: variables.$panel;
+  border-right: 1px solid variables.$line;
+  .nav-group {
+    margin: 1rem 0.6rem 0.4rem;
+    color: variables.$mute;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .nav-link {
+    display: block;
+    padding: 0.5rem 0.6rem;
+    border-radius: 8px;
+    color: variables.$dark-blue;
+    text-decoration: none;
+    &:hover {
+      background: #e3ebf8;
+    }
+    &.active {
+      background: variables.$dark-blue;
+      color: #fff;
+    }
+  }
+}
+
+.main-container {
+  width: 100%;
+  max-width: 1240px;
+  padding: 1.5rem clamp(1rem, 3vw, 2.5rem) 4rem;
+}
+
+@media (max-width: 860px) {
+  .layout-body {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid variables.$line;
+    .nav-group {
+      display: none;
+    }
+    .nav-link {
+      flex: none;
+      white-space: nowrap;
+    }
+  }
+}

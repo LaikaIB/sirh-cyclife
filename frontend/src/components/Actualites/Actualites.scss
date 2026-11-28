@@ -1,0 +1,48 @@
+@use 'src/styles/variables';
+
+.actualites {
+  .grille {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  }
+  .carte {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1rem;
+    border: 1px solid variables.$line;
+    border-top: 6px solid variables.$light-blue;
+    border-radius: variables.$radius;
+    background: #fff;
+    text-align: left;
+    cursor: pointer;
+    &--secu {
+      border-top-color: variables.$dark-orange;
+    }
+    &:hover {
+      border-color: variables.$dark-blue;
+    }
+    .cat {
+      color: variables.$mute;
+      font-size: 0.8rem;
+    }
+    .badge {
+      align-self: flex-start;
+    }
+  }
+  .non-lu {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: variables.$dark-orange;
+  }
+  .article {
+    max-width: 720px;
+    p {
+      line-height: 1.6;
+    }
+  }
+}

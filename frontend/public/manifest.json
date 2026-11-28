@@ -1,0 +1,15 @@
+{
+  "short_name": "SIRH Cyclife",
+  "name": "SIRH Cyclife Engineering",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#001173",
+  "background_color": "#ffffff"
+}
