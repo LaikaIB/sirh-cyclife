@@ -18,7 +18,7 @@ router.delete('/:id', requireAuth, fraisController.remove);
 router.put('/soumettre', requireAuth, fraisController.submit);
 
 // Validation manager / contrôle RH
-router.get('/a-traiter', requireRole(ROLES.MANAGER, ROLES.RH), fraisController.pending);
-router.put('/:id/decision', requireRole(ROLES.MANAGER, ROLES.RH), fraisController.decide);
+router.get('/a-traiter', requireRole(ROLES.MANAGER, ROLES.RH, ROLES.DIRECTION), fraisController.pending);
+router.put('/:id/decision', requireRole(ROLES.MANAGER, ROLES.RH, ROLES.DIRECTION), fraisController.decide);
 
 module.exports = router;

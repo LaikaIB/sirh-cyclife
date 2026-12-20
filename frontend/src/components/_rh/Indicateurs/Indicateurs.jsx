@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 
 import useApi from '../../../hooks/useApi';
 import { eur, fmtMois, messageErreur, nombre, TYPES_ABSENCE } from '../../../utils/format';
@@ -8,6 +9,11 @@ import { BarresMensuelles, CourbeCumul, Jauge, moisCourt } from './Graphiques';
 import './Indicateurs.scss';
 
 const ANNEE_COURANTE = new Date().getFullYear();
+const LIBELLES_FORFAIT = {
+  ok: 'Dans le forfait',
+  vigilance: 'Repos à planifier',
+  alerte: 'Forfait dépassé',
+};
 const ANNEES = [ANNEE_COURANTE, ANNEE_COURANTE - 1, ANNEE_COURANTE - 2];
 const fr = (n, d = 1) => Number(n || 0).toLocaleString('fr-FR', { maximumFractionDigits: d });
 
@@ -32,11 +38,10 @@ const exporterCsv = (nom, entetes, lignes) => {
 const Indicateurs = () => {
   const [annee, setAnnee] = useState(ANNEE_COURANTE);
   const { data, loading, error, reload } = useApi(`/api/indicateurs?annee=${annee}`);
-  const parametres = useApi('/api/indicateurs/parametres');
+  const parametres = useApi('/api/parametres/convention');
   const [vueHeures, setVueHeures] = useState('mensuel');
   const [moisDetail, setMoisDetail] = useState('');
   const [budgetsEdites, setBudgetsEdites] = useState(null);
-  const [params, setParams] = useState(null);
   const [message, setMessage] = useState(null);
 
   const moisCouverts = data?.heures.par_mois.map((m) => m.mois) || [];
@@ -68,23 +73,11 @@ const Indicateurs = () => {
     }
   };
 
-  const enregistrerParametres = async () => {
-    try {
-      await axios.put('/api/indicateurs/parametres', params);
-      setParams(null);
-      setMessage({ type: 'success', texte: 'Paramètres enregistrés.' });
-      parametres.reload();
-      reload();
-    } catch (err) {
-      setMessage({ type: 'error', texte: messageErreur(err) });
-    }
-  };
-
   if (loading && !data) return <p>Calcul des indicateurs…</p>;
   if (error) return <p className="message message--error">{error}</p>;
   if (!data) return null;
 
-  const { formation, budgets, heures } = data;
+  const { formation, budgets, heures, forfait } = data;
   const totalBudget = budgets.reduce((s, b) => s + b.budget, 0);
   const totalConsomme = budgets.reduce((s, b) => s + b.realise + b.engage, 0);
   const heuresCumul = heures.par_mois[heures.par_mois.length - 1];
@@ -239,7 +232,7 @@ const Indicateurs = () => {
       {/* --- Heures */}
       <section className="card indicateurs__section">
         <div className="indicateurs__titre">
-          <h2>Heures travaillées</h2>
+          <h2>Heures travaillées · salariés horaires ({heures.effectif})</h2>
           <div className="indicateurs__onglets" role="tablist">
             {[
               ['mensuel', 'Mensuel'],
@@ -296,8 +289,7 @@ const Indicateurs = () => {
 
         <p className="hint">
           Travaillé : heures des feuilles de temps soumises ou validées, formation comprise. Attendu : jours
-          ouvrés hors congés, RTT, absences autorisées et arrêts validés, × {fr(parametres.data?.heures_jour)}{' '}
-          h.
+          ouvrés hors congés, RTT, absences autorisées et arrêts validés, × {fr(heures.heures_jour)} h.
         </p>
 
         <div className="indicateurs__detail">
@@ -364,6 +356,82 @@ const Indicateurs = () => {
             </tbody>
           </table>
         </div>
+      </section>
+
+      {/* --- Forfait jours */}
+      <section className="card indicateurs__section">
+        <div className="indicateurs__titre">
+          <h2>Forfait jours · cadres ({forfait.effectif})</h2>
+          <p className="hint">
+            Jours travaillés déclarés dans les feuilles de temps, comparés au forfait de{' '}
+            {forfait.forfait_jours} jours (proratisé en cas d’entrée ou de sortie dans l’année)
+          </p>
+        </div>
+        <div className="indicateurs__chiffres">
+          <div>
+            <span>Moyenne par cadre</span>
+            <strong>{fr(forfait.moyenne)} j</strong>
+          </div>
+          <div>
+            <span>Forfait annuel</span>
+            <strong>{forfait.forfait_jours} j</strong>
+          </div>
+          <div>
+            <span>Repos à planifier</span>
+            <strong>{forfait.a_planifier} cadre(s)</strong>
+          </div>
+        </div>
+        <div className="table-wrap">
+          <table className="table">
+            <thead>
+              <tr>
+                <th>Cadre</th>
+                <th>Service</th>
+                <th>Jours travaillés</th>
+                <th className="num">Reste du forfait</th>
+                <th className="num">Repos à poser d’ici fin d’année</th>
+                <th className="num">Déjà posés</th>
+                <th>Statut</th>
+              </tr>
+            </thead>
+            <tbody>
+              {forfait.salaries.map((c) => (
+                <tr key={c.id}>
+                  <td>
+                    {c.nom} {c.prenom}
+                  </td>
+                  <td>{c.service || '—'}</td>
+                  <td className="indicateurs__jauge-cellule">
+                    <Jauge
+                      realise={c.jours}
+                      total={c.plafond}
+                      libelle={`${c.jours} jours sur ${c.plafond}`}
+                    />
+                    <span>{fr(c.jours)} j</span>
+                  </td>
+                  <td className="num">{fr(c.reste)} j</td>
+                  <td className="num">{fr(c.repos_a_poser)} j</td>
+                  <td className="num">{fr(c.conges_poses)} j</td>
+                  <td>
+                    <Statut niveau={c.niveau}>{LIBELLES_FORFAIT[c.niveau]}</Statut>
+                  </td>
+                </tr>
+              ))}
+              {!forfait.salaries.length && (
+                <tr>
+                  <td colSpan={7} className="empty">
+                    Aucun cadre au forfait jours.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+        <p className="hint">
+          Repos à poser = jours ouvrés restants − reste du forfait : jours de repos que le cadre doit encore
+          prendre pour ne pas dépasser {forfait.forfait_jours} jours. « Repos à planifier » : ses congés déjà
+          posés n’y suffisent pas.
+        </p>
       </section>
 
       <div className="indicateurs__deux">
@@ -493,86 +561,15 @@ const Indicateurs = () => {
       </div>
 
       {/* --- Paramètres */}
-      <section className="card indicateurs__section">
-        <div className="indicateurs__titre">
-          <h2>Paramètres des indicateurs</h2>
-          {!params && parametres.data && (
-            <button
-              type="button"
-              className="btn btn--small btn--ghost"
-              onClick={() => setParams(parametres.data)}
-            >
-              Modifier
-            </button>
-          )}
-        </div>
-        {params ? (
-          <div className="form-grid">
-            <div>
-              <label htmlFor="par-cible">Cible d’absentéisme (jours / salarié / an)</label>
-              <input
-                id="par-cible"
-                type="number"
-                min="0.5"
-                step="0.5"
-                value={params.cible_absenteisme_jours}
-                onChange={(e) => setParams({ ...params, cible_absenteisme_jours: e.target.value })}
-              />
-            </div>
-            <div>
-              <label htmlFor="par-heures">Heures attendues par jour de présence</label>
-              <input
-                id="par-heures"
-                type="number"
-                min="1"
-                max="12"
-                step="0.5"
-                value={params.heures_jour}
-                onChange={(e) => setParams({ ...params, heures_jour: e.target.value })}
-              />
-            </div>
-            <fieldset className="full">
-              <legend>Absences comptées dans l’absentéisme</legend>
-              {Object.entries(TYPES_ABSENCE).map(([code, libelle]) => (
-                <label key={code} className="indicateurs__case">
-                  <input
-                    type="checkbox"
-                    checked={params.types_absenteisme.includes(code)}
-                    onChange={(e) =>
-                      setParams({
-                        ...params,
-                        types_absenteisme: e.target.checked
-                          ? [...params.types_absenteisme, code]
-                          : params.types_absenteisme.filter((t) => t !== code),
-                      })
-                    }
-                  />
-                  {libelle}
-                </label>
-              ))}
-            </fieldset>
-            <div className="full indicateurs__actions">
-              <button type="button" className="btn btn--ghost" onClick={() => setParams(null)}>
-                Annuler
-              </button>
-              <button type="button" className="btn btn--primary" onClick={enregistrerParametres}>
-                Enregistrer
-              </button>
-            </div>
-          </div>
-        ) : (
-          parametres.data && (
-            <p>
-              Cible d’absentéisme :{' '}
-              <strong>{fr(parametres.data.cible_absenteisme_jours)} j / salarié / an</strong> · heures
-              attendues : <strong>{fr(parametres.data.heures_jour)} h / jour</strong> · absences comptées :{' '}
-              <strong>
-                {parametres.data.types_absenteisme.map((t) => TYPES_ABSENCE[t] || t).join(', ')}
-              </strong>
-            </p>
-          )
-        )}
-      </section>
+      {parametres.data && (
+        <p className="hint">
+          Paramètres de la convention : {fr(parametres.data.heures_jour)} h par jour · forfait de{' '}
+          {fr(parametres.data.forfait_jours)} jours pour les cadres · cible d’absentéisme de{' '}
+          {fr(parametres.data.cible_absenteisme_jours)} j par salarié et par an (absences comptées :{' '}
+          {parametres.data.types_absenteisme.map((t) => TYPES_ABSENCE[t] || t).join(', ')}).{' '}
+          <Link to="/rh/convention">Modifier la convention</Link>
+        </p>
+      )}
     </div>
   );
 };

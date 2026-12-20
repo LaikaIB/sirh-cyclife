@@ -53,7 +53,8 @@ CREATE TABLE employes (
   contrat VARCHAR(20) NOT NULL DEFAULT 'CDI' CHECK (contrat IN ('CDI', 'CDD', 'Alternance', 'Stage', 'Intérim')),
   date_entree DATE NOT NULL,
   fin_cdd DATE,
-  temps_travail VARCHAR(20) NOT NULL DEFAULT 'Forfait jours' CHECK (temps_travail IN ('Forfait jours', '35 h', '37 h 30')),
+  -- Forfait jours (cadres : jours travaillés, plafond annuel de la convention) ou horaire (référence en heures par jour)
+  temps_travail VARCHAR(20) NOT NULL DEFAULT 'Forfait jours' CHECK (temps_travail IN ('Forfait jours', 'Horaire')),
   salaire_annuel NUMERIC(10, 2),
   email VARCHAR(255) UNIQUE,
   competences JSONB NOT NULL DEFAULT '[]',     -- [{ "nom": "...", "niveau": 1..4 }]
@@ -113,6 +114,8 @@ CREATE TABLE absences (
   demi_journee VARCHAR(2) CHECK (demi_journee IN ('AM', 'PM')),
   motif TEXT,
   statut VARCHAR(20) NOT NULL DEFAULT 'attente' CHECK (statut IN ('attente', 'validee', 'refusee', 'annulee', 'annulation')),
+  -- Niveau de validation : la Direction pour les dérogations (télétravail au-delà du plafond hebdomadaire)
+  validation VARCHAR(20) NOT NULL DEFAULT 'manager' CHECK (validation IN ('manager', 'direction')),
   commentaire TEXT,
   valide_par INT REFERENCES employes(id) ON DELETE SET NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -137,6 +140,10 @@ CREATE TABLE notes_frais (
   date_frais DATE NOT NULL,
   montant_ttc NUMERIC(10, 2) NOT NULL DEFAULT 0,
   montant_rembourse NUMERIC(10, 2) NOT NULL DEFAULT 0,
+  repas VARCHAR(5) CHECK (repas IN ('midi', 'soir')),  -- frais de repas : déjeuner ou dîner
+  plafond NUMERIC(10, 2),                             -- plafond de la convention appliqué au repas
+  -- Niveau de validation : la Direction pour un repas au-delà du plafond
+  validation VARCHAR(20) NOT NULL DEFAULT 'manager' CHECK (validation IN ('manager', 'direction')),
   km INT,
   puissance_fiscale INT,
   description TEXT,
@@ -325,7 +332,7 @@ CREATE TABLE budgets (
   PRIMARY KEY (annee, poste)
 );
 
--- Paramètres des indicateurs (cible d'absentéisme, heures théoriques...)
+-- Paramètres de la convention d'entreprise et des indicateurs (heures par jour, forfait jours, télétravail, repas, cible d'absentéisme)
 CREATE TABLE parametres_rh (
   cle VARCHAR(50) PRIMARY KEY,
   valeur JSONB NOT NULL

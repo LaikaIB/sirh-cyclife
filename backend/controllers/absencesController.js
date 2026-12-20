@@ -1,9 +1,9 @@
 const db = require('../db');
 const { ROLES } = require('../middleware/auth');
 const { joursOuvres, lundi, ajouterJours, estOuvre, finDeMois } = require('../utils/dates');
+const { lireConvention } = require('../services/convention');
 
 const TYPES = ['CP', 'RTT', 'TT', 'DEP', 'EVT'];
-const PLAFOND_TT_SEMAINE = 2;
 const nbJours = (a) => (a.demi_journee ? 0.5 : joursOuvres(a.debut, a.fin));
 
 // Période de référence des congés payés : du 1er juin au 31 mai
@@ -77,8 +77,11 @@ const create = async (req, res) => {
       if (jours > c.solde - c.en_attente) erreurs.push(`Solde insuffisant : ${c.solde - c.en_attente} j disponibles.`);
     }
 
-    // Plafond de télétravail par semaine
+    // Plafond de télétravail de la convention : au-delà, la demande est soumise à la Direction (motif obligatoire)
+    let validation = 'manager';
+    const depassements = [];
     if (type === 'TT') {
+      const { tt_max_semaine: plafond } = await lireConvention();
       const parSemaine = {};
       for (let d = debut; d <= fin; d = ajouterJours(d, 1)) {
         if (estOuvre(d)) parSemaine[lundi(d)] = (parSemaine[lundi(d)] || 0) + (demi ? 0.5 : 1);
@@ -92,16 +95,26 @@ const create = async (req, res) => {
           [req.user.id, sem, ajouterJours(sem, 4)]
         );
         const total = deja.rows.reduce((t, a) => t + nbJours(a), 0) + parSemaine[sem];
-        if (total > PLAFOND_TT_SEMAINE) erreurs.push(`Semaine du ${sem} : ${total} j de télétravail, au-delà du plafond de ${PLAFOND_TT_SEMAINE} j.`);
+        if (total > Number(plafond)) depassements.push(`semaine du ${sem} : ${total} j`);
+      }
+      if (depassements.length) {
+        validation = 'direction';
+        if (!String(motif || '').trim()) {
+          erreurs.push(`Au-delà de ${plafond} j de télétravail par semaine (${depassements.join(', ')}), indiquez le motif : la demande sera validée par la Direction.`);
+        }
       }
     }
     if (erreurs.length) return res.status(400).json({ error: erreurs.join(' '), erreurs });
 
     const result = await db.query(
-      'INSERT INTO absences (employe_id, type, debut, fin, demi_journee, motif) VALUES ($1, $2, $3, $4, $5, $6) RETURNING *',
-      [req.user.id, type, debut, fin, demi, motif || null]
+      'INSERT INTO absences (employe_id, type, debut, fin, demi_journee, motif, validation) VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING *',
+      [req.user.id, type, debut, fin, demi, motif || null, validation]
     );
-    return res.status(201).json({ ...result.rows[0], jours });
+    return res.status(201).json({
+      ...result.rows[0],
+      jours,
+      message: validation === 'direction' ? `Plafond de télétravail dépassé (${depassements.join(', ')}) : demande transmise à la Direction.` : undefined,
+    });
   } catch (err) {
     console.error(err);
     return res.status(500).json({ error: 'Erreur lors de l\'enregistrement de la demande.' });
@@ -125,14 +138,16 @@ const cancel = async (req, res) => {
   }
 };
 
-// --- DEMANDES À VALIDER (manager : son équipe ; RH : tout le monde, par délégation)
+// --- DEMANDES À VALIDER
+//   manager : son équipe ; RH : tout le monde par délégation ; Direction : les dérogations à la convention
 const pending = async (req, res) => {
   try {
     const params = [];
-    let filtre = '';
-    if (req.user.role !== ROLES.RH) {
+    let filtre = "AND a.validation = 'manager'";
+    if (req.user.role === ROLES.DIRECTION) filtre = "AND a.validation = 'direction'";
+    else if (req.user.role !== ROLES.RH) {
       params.push(req.user.id);
-      filtre = 'AND e.manager_id = $1';
+      filtre += ' AND e.manager_id = $1';
     }
     const result = await db.query(
       `SELECT a.*, e.prenom, e.nom, e.service_id FROM absences a JOIN employes e ON e.id = a.employe_id
@@ -154,7 +169,10 @@ const decide = async (req, res) => {
   try {
     const a = (await db.query('SELECT a.*, e.manager_id FROM absences a JOIN employes e ON e.id = a.employe_id WHERE a.id = $1', [req.params.id])).rows[0];
     if (!a) return res.status(404).json({ error: 'Demande introuvable.' });
-    if (req.user.role !== ROLES.RH && String(a.manager_id) !== String(req.user.id)) return res.status(403).json({ error: 'Cette demande ne relève pas de votre équipe.' });
+    // Les dérogations relèvent uniquement de la Direction ; les autres demandes du manager (ou des RH par délégation)
+    if (a.validation === 'direction' && req.user.role !== ROLES.DIRECTION) return res.status(403).json({ error: 'Cette demande dépasse le plafond de télétravail : seule la Direction peut la valider.' });
+    if (a.validation === 'manager' && req.user.role === ROLES.DIRECTION) return res.status(403).json({ error: 'Cette demande relève du manager.' });
+    if (a.validation === 'manager' && req.user.role !== ROLES.RH && String(a.manager_id) !== String(req.user.id)) return res.status(403).json({ error: 'Cette demande ne relève pas de votre équipe.' });
     if (String(a.employe_id) === String(req.user.id)) return res.status(403).json({ error: 'Vous ne pouvez pas valider vos propres demandes.' });
     let statut;
     if (a.statut === 'annulation') statut = decision === 'valider' ? 'annulee' : 'validee';

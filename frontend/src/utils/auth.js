@@ -5,6 +5,7 @@ export const ROLES = {
   MANAGER: 'manager',
   RH: 'rh',
   SECURITE: 'securite',
+  DIRECTION: 'direction',
 };
 
 export const LIBELLES_ROLES = {
@@ -12,6 +13,7 @@ export const LIBELLES_ROLES = {
   manager: 'Manager',
   rh: 'Administrateur RH',
   securite: 'Responsable sécurité',
+  direction: 'Direction',
 };
 
 const CLE = 'sirh-token';

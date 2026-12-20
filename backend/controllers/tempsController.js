@@ -1,15 +1,17 @@
 const db = require('../db');
 const { ROLES } = require('../middleware/auth');
 const { ajouterJours, lundi, estOuvre } = require('../utils/dates');
+const { lireConvention, FORFAIT } = require('../services/convention');
 
 const JOURS = ['lun', 'mar', 'mer', 'jeu', 'ven'];
 const ABSENCES_DECOMPTEES = ['CP', 'RTT', 'EVT', 'MAL'];
-const heuresHebdo = (temps) => (temps === '35 h' ? 35 : 37.5);
 
 // --- Contrôles d'une feuille (mêmes règles que la maquette)
-const controler = (lignes, absences, employe, semaine) => {
+//   Horaire : référence de la convention (8 h par jour). Forfait jours : pas de contrôle horaire,
+//   seuls les jours travaillés comptent (plafond annuel suivi dans les indicateurs RH).
+const controler = (lignes, absences, employe, semaine, heuresJour = 8) => {
   const jours = JOURS.map((_, i) => ajouterJours(semaine, i));
-  const parJour = heuresHebdo(employe.temps_travail) / 5;
+  const parJour = Number(heuresJour);
   const travail = JOURS.map((j) => lignes.reduce((t, l) => t + Number(l[j] || 0), 0));
   const abs = jours.map((d) => {
     const a = absences.find((x) => x.debut <= d && x.fin >= d && ABSENCES_DECOMPTEES.includes(x.type));
@@ -29,7 +31,7 @@ const controler = (lignes, absences, employe, semaine) => {
   });
   if (travail.reduce((a, b) => a + b, 0) > 48) alertes.push('Plus de 48 h travaillées dans la semaine.');
   let heuresSup = 0;
-  if (employe.temps_travail !== 'Forfait jours') {
+  if (employe.temps_travail !== FORFAIT) {
     if (total < attendu) bloquants.push(`Total ${total} h pour ${attendu} h attendues.`);
     if (total > attendu) heuresSup = total - attendu;
   }
@@ -37,17 +39,18 @@ const controler = (lignes, absences, employe, semaine) => {
 };
 
 const charger = async (employeId, semaine) => {
-  const [emp, feuille, absences] = await Promise.all([
+  const [emp, feuille, absences, convention] = await Promise.all([
     db.query('SELECT id, temps_travail, manager_id FROM employes WHERE id = $1', [employeId]),
     db.query('SELECT * FROM feuilles_temps WHERE employe_id = $1 AND semaine = $2', [employeId, semaine]),
     db.query(
       "SELECT type, debut, fin, demi_journee FROM absences WHERE employe_id = $1 AND statut IN ('validee', 'annulation') AND debut <= $3 AND fin >= $2",
       [employeId, semaine, ajouterJours(semaine, 4)]
     ),
+    lireConvention(),
   ]);
   const f = feuille.rows[0];
   const lignes = f ? (await db.query('SELECT * FROM lignes_temps WHERE feuille_id = $1 ORDER BY id', [f.id])).rows : [];
-  return { employe: emp.rows[0], feuille: f || null, lignes, absences: absences.rows };
+  return { employe: emp.rows[0], feuille: f || null, lignes, absences: absences.rows, heuresJour: convention.heures_jour };
 };
 
 // --- MA FEUILLE D'UNE SEMAINE : ?semaine=AAAA-MM-JJ (ramenée au lundi)
@@ -61,7 +64,7 @@ const getWeek = async (req, res) => {
       commentaire: d.feuille ? d.feuille.commentaire : null,
       lignes: d.lignes,
       absences: d.absences,
-      controles: controler(d.lignes, d.absences, d.employe, semaine),
+      controles: controler(d.lignes, d.absences, d.employe, semaine, d.heuresJour),
     });
   } catch (err) {
     console.error(err);
@@ -85,7 +88,7 @@ const saveWeek = async (req, res) => {
     if (d.feuille && !['brouillon', 'refusee'].includes(d.feuille.statut)) {
       return res.status(400).json({ error: 'Cette feuille est déjà soumise ou validée.' });
     }
-    const controles = controler(propres, d.absences, d.employe, semaine);
+    const controles = controler(propres, d.absences, d.employe, semaine, d.heuresJour);
     if (soumettre && controles.bloquants.length) {
       return res.status(400).json({ error: 'La feuille contient des erreurs bloquantes.', controles });
     }
@@ -129,7 +132,7 @@ const pending = async (req, res) => {
     )).rows;
     const out = await Promise.all(feuilles.map(async (f) => {
       const d = await charger(f.employe_id, f.semaine);
-      return { ...f, lignes: d.lignes, controles: controler(d.lignes, d.absences, d.employe, f.semaine) };
+      return { ...f, lignes: d.lignes, controles: controler(d.lignes, d.absences, d.employe, f.semaine, d.heuresJour) };
     }));
     return res.json(out);
   } catch (err) {

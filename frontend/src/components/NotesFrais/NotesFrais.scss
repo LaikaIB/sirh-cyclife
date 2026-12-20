@@ -1,0 +1,8 @@
+.notes-frais {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  .message {
+    margin: 0;
+  }
+}

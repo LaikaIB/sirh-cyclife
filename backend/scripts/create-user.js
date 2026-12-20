@@ -1,7 +1,7 @@
 // Crée un compte (nécessaire pour le tout premier accès : la création de salariés est réservée aux RH).
 //
 // Usage : npm run create-user -- <nni> <prenom> <nom> <role> <mot_de_passe>
-//   role : salarie | manager | rh | securite
+//   role : salarie | manager | rh | securite | direction
 // Exemple : npm run create-user -- SD151LY Sophie Durand rh "MotDePasse!2026"
 require('dotenv').config();
 const bcrypt = require('bcrypt');

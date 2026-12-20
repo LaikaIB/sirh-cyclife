@@ -17,7 +17,7 @@ router.post('/', requireAuth, absencesController.create);
 router.put('/:id/annuler', requireAuth, absencesController.cancel);
 
 // Validations : manager (son équipe) et RH (délégation)
-router.get('/a-valider', requireRole(ROLES.MANAGER, ROLES.RH), absencesController.pending);
-router.put('/:id/decision', requireRole(ROLES.MANAGER, ROLES.RH), absencesController.decide);
+router.get('/a-valider', requireRole(ROLES.MANAGER, ROLES.RH, ROLES.DIRECTION), absencesController.pending);
+router.put('/:id/decision', requireRole(ROLES.MANAGER, ROLES.RH, ROLES.DIRECTION), absencesController.decide);
 
 module.exports = router;

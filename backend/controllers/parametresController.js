@@ -1,4 +1,5 @@
 const db = require('../db');
+const { lireConvention, REGLES } = require('../services/convention');
 
 const CLES = ['contraintes_dose', 'alerte_jours', 'revision_fie_mois', 'reference_fie'];
 
@@ -48,4 +49,42 @@ const referentiels = async (req, res) => {
   }
 };
 
-module.exports = { getSsr, updateSsr, referentiels };
+// --- CONVENTION D'ENTREPRISE (lecture : tous, pour afficher plafonds et règles ; modification : RH)
+const getConvention = async (req, res) => {
+  try {
+    return res.json(await lireConvention());
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ error: 'Erreur lors de la lecture de la convention.' });
+  }
+};
+
+const LIBELLES = {
+  heures_jour: 'Heures par jour',
+  forfait_jours: 'Forfait annuel (jours)',
+  tt_max_semaine: 'Télétravail maximal par semaine',
+  repas_plafond_midi: 'Plafond déjeuner',
+  repas_plafond_soir: 'Plafond dîner',
+  cible_absenteisme_jours: "Cible d'absentéisme",
+  types_absenteisme: "Absences comptées dans l'absentéisme",
+};
+
+const updateConvention = async (req, res) => {
+  const valeurs = Object.keys(REGLES).filter((cle) => req.body[cle] !== undefined && req.body[cle] !== '');
+  const invalides = valeurs.filter((cle) => !REGLES[cle](req.body[cle]));
+  if (invalides.length) return res.status(400).json({ error: `Valeur invalide : ${invalides.map((c) => LIBELLES[c]).join(', ')}.` });
+  try {
+    await db.transaction(async (client) => {
+      await Promise.all(valeurs.map((cle) => client.query(
+        'INSERT INTO parametres_rh (cle, valeur) VALUES ($1, $2) ON CONFLICT (cle) DO UPDATE SET valeur = EXCLUDED.valeur',
+        [cle, JSON.stringify(cle === 'types_absenteisme' ? req.body[cle] : Number(req.body[cle]))]
+      )));
+    });
+    return res.json({ message: 'Paramètres enregistrés.', convention: await lireConvention() });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ error: "Erreur lors de l'enregistrement des paramètres." });
+  }
+};
+
+module.exports = { getSsr, updateSsr, referentiels, getConvention, updateConvention };

@@ -63,6 +63,7 @@ Ouvrir le dossier racine : les extensions conseillées (ESLint, Prettier…) son
 | `salarie` | Ses temps, absences, frais, documents, formations, actualités |
 | `manager` | + validations et planning de son équipe directe |
 | `rh` | Administration complète : salariés, paie, entretiens, documents, aptitudes, communication |
+| `direction` | Valide les dérogations à la convention : télétravail au-delà du plafond hebdomadaire, repas au-delà du plafond de remboursement |
 | `securite` | Fiches d'exposition, formations et habilitations, TIH / carnet d'accès, paramètres SSR. Pas de rémunération, de RIB, de coordonnées personnelles ni de conclusions médicales |
 
 ## API (principales routes)
@@ -80,7 +81,8 @@ Ouvrir le dossier racine : les extensions conseillées (ESLint, Prettier…) son
 | Fiches d'exposition | `GET /api/fiches-exposition/etat`, `GET/POST /api/fiches-exposition`, `PUT /api/fiches-exposition/:id`, `POST /api/fiches-exposition/:id/envoyer`, `POST /api/fiches-exposition/:id/correction` |
 | Actualités | `GET /api/actualites`, `POST /api/actualites/:id/lecture`, `GET /api/actualites/admin`, `POST/PUT/DELETE /api/actualites/...` |
 | Paramètres | `GET /api/parametres/referentiels`, `GET/PUT /api/parametres/ssr` |
-| Indicateurs RH | `GET /api/indicateurs?annee=AAAA`, `PUT /api/indicateurs/budgets`, `GET/PUT /api/indicateurs/parametres` |
+| Indicateurs RH | `GET /api/indicateurs?annee=AAAA`, `PUT /api/indicateurs/budgets` |
+| Convention d'entreprise | `GET /api/parametres/convention` (tous), `PUT /api/parametres/convention` (RH) |
 
 ## Avancement
 
@@ -88,10 +90,23 @@ Ouvrir le dossier racine : les extensions conseillées (ESLint, Prettier…) son
 
 À développer (comportement décrit dans `docs/index.html` et le cahier des charges) : planning, notes de frais (écran), dossier personnel, entretiens annuels, préparation de la paie, communication interne (administration), formulaire détaillé de la fiche d'exposition, imports d'attestations et d'aptitudes, TIH / carnet d'accès, paramètres SSR, génération PDF / Word des documents.
 
+## Convention d'entreprise
+Paramètres modifiables par les RH (écran « Convention d'entreprise », table `parametres_rh`) :
+
+| Règle | Valeur par défaut | Effet |
+| --- | --- | --- |
+| Référence horaire | 8 h par jour | Contrôle des feuilles de temps et heures attendues des salariés horaires |
+| Forfait jours des cadres | 209 jours par an | Suivi des jours travaillés et des repos à poser (indicateurs RH) |
+| Télétravail | 2 jours par semaine | Au-delà : motif obligatoire, validation uniquement par la Direction |
+| Repas | 25 € le midi, 35 € le soir | Remboursés jusqu'au plafond ; au-delà, motif obligatoire et la Direction rembourse le réel, plafonne ou refuse |
+
+Le temps de travail d'un salarié est `Forfait jours` (cadres) ou `Horaire`.
+
 ## Indicateurs RH
 - **Formation** : part des salariés formés dans l'année, habilitations à jour (date la plus restrictive), échéances proches, heures déclarées sur l'affaire `FOR`.
 - **Budgets** : budget annuel saisi par les RH (formation, frais de déplacement) ; engagé = demandes de formation acceptées et notes validées par le manager ; réalisé = formations réalisées et notes contrôlées par les RH.
-- **Heures travaillées** : heures des feuilles de temps soumises ou validées (formation comprise), par mois et en cumul, comparées aux heures attendues : jours ouvrés hors congés, RTT, absences autorisées et arrêts validés × heures par jour. L'écart révèle les feuilles manquantes ou les heures supplémentaires.
+- **Forfait jours** : jours travaillés de chaque cadre, reste du forfait de 209 jours (proratisé en cas d'entrée ou de sortie), repos à poser d'ici la fin de l'année comparés aux congés déjà posés.
+- **Heures travaillées** (salariés horaires) : heures des feuilles de temps soumises ou validées (formation comprise), par mois et en cumul, comparées aux heures attendues : jours ouvrés hors congés, RTT, absences autorisées et arrêts validés × 8 h. L'écart révèle les feuilles manquantes ou les heures supplémentaires.
 - **Absentéisme** : jours ouvrés d'arrêt maladie validés par salarié, comparés à la cible Cyclife de 4 j/salarié/an (modifiable, comme les types d'absence comptés). Le détail est agrégé par service, sans données nominatives.
 
 ## Sécurité : points à traiter avant la mise en production

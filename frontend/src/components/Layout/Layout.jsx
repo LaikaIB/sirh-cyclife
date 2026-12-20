@@ -14,6 +14,7 @@ const MENUS = {
     titre: 'Administration RH',
     liens: [
       ['/rh/indicateurs', 'Indicateurs'],
+      ['/rh/convention', 'Convention d’entreprise'],
       ['/rh/salaries', 'Salariés'],
       ['/validations', 'Validations et contrôles'],
       ['/rh/paie', 'Préparation paie'],
@@ -23,6 +24,10 @@ const MENUS = {
       ['/securite/parametres', 'Paramètres SSR'],
       ['/rh/communication', 'Communication interne'],
     ],
+  },
+  [ROLES.DIRECTION]: {
+    titre: 'Direction',
+    liens: [['/validations', 'Dérogations à valider']],
   },
   [ROLES.SECURITE]: {
     titre: 'Santé, sécurité, radioprotection',

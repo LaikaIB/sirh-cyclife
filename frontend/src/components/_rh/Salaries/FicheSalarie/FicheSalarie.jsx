@@ -39,7 +39,7 @@ const SECTIONS = [
       ['contrat', 'Contrat', 'select', ['CDI', 'CDD', 'Alternance', 'Stage', 'Intérim']],
       ['date_entree', "Date d'entrée", 'date', null, true],
       ['fin_cdd', 'Fin de CDD', 'date'],
-      ['temps_travail', 'Temps de travail', 'select', ['Forfait jours', '35 h', '37 h 30']],
+      ['temps_travail', 'Temps de travail', 'select', ['Forfait jours', 'Horaire']],
       ['salaire_annuel', 'Salaire brut annuel (€)', 'number'],
       ['email', 'E-mail professionnel', 'email'],
       ['role', 'Profil SIRH', 'select', ['salarie', 'manager', 'rh', 'securite']],

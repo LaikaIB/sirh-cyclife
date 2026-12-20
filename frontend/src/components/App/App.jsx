@@ -15,8 +15,10 @@ import EnConstruction from '../EnConstruction/EnConstruction';
 
 // --- COMPOSANTS MANAGER
 import Validations from '../_manager/Validations/Validations';
+import NotesFrais from '../NotesFrais/NotesFrais';
 
 // --- COMPOSANTS ADMINISTRATEUR RH
+import Convention from '../_rh/Convention/Convention';
 import Indicateurs from '../_rh/Indicateurs/Indicateurs';
 import Salaries from '../_rh/Salaries/Salaries';
 import FicheSalarie from '../_rh/Salaries/FicheSalarie/FicheSalarie';
@@ -30,7 +32,7 @@ import Error404 from '../Error404/Error404';
 
 import './App.scss';
 
-const { MANAGER, RH, SECURITE } = ROLES;
+const { MANAGER, RH, SECURITE, DIRECTION } = ROLES;
 
 // --- Route protégée : connexion obligatoire, et rôle autorisé si "roles" est précisé
 const Protegee = ({ roles, children }) => {
@@ -58,7 +60,7 @@ const App = () => (
         <Route path="temps" element={<FeuillesTemps />} />
         <Route path="absences" element={<Absences />} />
         <Route path="planning" element={<EnConstruction titre="Mon planning" />} />
-        <Route path="frais" element={<EnConstruction titre="Notes de frais" />} />
+        <Route path="frais" element={<NotesFrais />} />
         <Route path="documents" element={<MesDocuments />} />
         <Route path="formations" element={<MesFormations />} />
         <Route path="dossier" element={<EnConstruction titre="Mon dossier" />} />
@@ -68,13 +70,21 @@ const App = () => (
         <Route
           path="validations"
           element={
-            <Protegee roles={[MANAGER, RH]}>
+            <Protegee roles={[MANAGER, RH, DIRECTION]}>
               <Validations />
             </Protegee>
           }
         />
 
         {/* Administrateur RH */}
+        <Route
+          path="rh/convention"
+          element={
+            <Protegee roles={[RH]}>
+              <Convention />
+            </Protegee>
+          }
+        />
         <Route
           path="rh/indicateurs"
           element={

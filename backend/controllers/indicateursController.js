@@ -1,17 +1,12 @@
 const db = require('../db');
 const { ajouterJours, estOuvre, finDeMois, joursOuvres, toIso } = require('../utils/dates');
+const { lireConvention, FORFAIT } = require('../services/convention');
 
-// Indicateurs RH : formation, budgets, heures, absentéisme.
-// Toutes les données sont agrégées (pas de détail d'absence par salarié nommé).
+// Indicateurs RH : formation, budgets, heures travaillées (horaires), forfait jours (cadres), absentéisme.
+// Les absences sont agrégées (pas de détail d'absence par salarié nommé).
 
 const POSTES = ['Formation', 'Frais de déplacement'];
-const DEFAUTS = { cible_absenteisme_jours: 4, types_absenteisme: ['MAL'], heures_jour: 7 };
 const arrondi = (n, d = 1) => Math.round(n * 10 ** d) / 10 ** d;
-
-const lireParametres = async () => {
-  const rows = (await db.query('SELECT cle, valeur FROM parametres_rh')).rows;
-  return { ...DEFAUTS, ...Object.fromEntries(rows.map((r) => [r.cle, r.valeur])) };
-};
 
 // Mois de l'année à prendre en compte : tous pour une année passée, jusqu'au mois courant sinon
 const moisDeLAnnee = (annee) => {
@@ -27,21 +22,23 @@ const finTheorique = (m) => {
   return fin > today ? today : fin;
 };
 
-// Effectif d'un mois : présents au moins un jour dans le mois
+// Effectif d'un mois : présents au moins un jour dans le mois ($3 : filtre facultatif sur le temps de travail)
 const SQL_EFFECTIF = `
   SELECT COUNT(*)::int AS n FROM employes
-  WHERE date_entree <= $2 AND (date_sortie IS NULL OR date_sortie >= $1) AND (actif OR date_sortie IS NOT NULL)`;
+  WHERE date_entree <= $2 AND (date_sortie IS NULL OR date_sortie >= $1) AND (actif OR date_sortie IS NOT NULL)
+    AND ($3::varchar IS NULL OR temps_travail = $3)`;
 
 // Absences hors temps de travail : congés, RTT, absences autorisées, arrêts
 const ABSENCES_NON_TRAVAILLEES = ['CP', 'RTT', 'EVT', 'MAL'];
 
 // Jours ouvrés d'absence validés, ventilés par mois et par service (une absence peut couvrir plusieurs mois)
-const ventilerAbsences = async (debut, fin, types) => {
+const ventilerAbsences = async (debut, fin, types, tempsTravail = null) => {
   const rows = (await db.query(
     `SELECT a.debut, a.fin, a.demi_journee, COALESCE(s.nom, 'Sans service') AS service
      FROM absences a JOIN employes e ON e.id = a.employe_id LEFT JOIN services s ON s.id = e.service_id
-     WHERE a.statut = 'validee' AND a.type = ANY($3) AND a.debut <= $2 AND a.fin >= $1`,
-    [debut, fin, types]
+     WHERE a.statut = 'validee' AND a.type = ANY($3) AND a.debut <= $2 AND a.fin >= $1
+       AND ($4::varchar IS NULL OR e.temps_travail = $4)`,
+    [debut, fin, types, tempsTravail]
   )).rows;
   const parMois = {};
   const parService = {};
@@ -153,9 +150,10 @@ const indicateursBudgets = async (annee) => {
   });
 };
 
-// --- HEURES TRAVAILLÉES (mensuel et cumul)
+// --- HEURES TRAVAILLÉES (salariés horaires, mensuel et cumul)
 // Travaillé : heures des feuilles de temps soumises ou validées (les absences n'y figurent pas ; la formation
-// est du temps de travail). Attendu : jours ouvrés de présence (hors congés et absences validés) × heures par jour.
+// est du temps de travail). Attendu : jours ouvrés de présence (hors congés et absences validés) × 8 h.
+// Les cadres au forfait jours sont suivis à part, en jours.
 const indicateursHeures = async (annee, mois, effectifs, heuresJour) => {
   const debut = `${annee}-01-01`;
   const fin = finDeMois(mois[mois.length - 1]);
@@ -169,12 +167,12 @@ const indicateursHeures = async (annee, mois, effectifs, heuresJour) => {
        LEFT JOIN services s ON s.id = e.service_id
        CROSS JOIN LATERAL (VALUES (f.semaine, l.lun), (f.semaine + 1, l.mar), (f.semaine + 2, l.mer),
                                   (f.semaine + 3, l.jeu), (f.semaine + 4, l.ven)) AS j(jour, h)
-       WHERE f.statut IN ('soumise', 'validee') AND j.jour BETWEEN $1 AND $2 AND j.h > 0
+       WHERE f.statut IN ('soumise', 'validee') AND j.jour BETWEEN $1 AND $2 AND j.h > 0 AND e.temps_travail <> $3
        GROUP BY 1, 2, 3, 4, 5`,
-      [debut, fin]
+      [debut, fin, FORFAIT]
     ).then((r) => r.rows),
     // L'attendu du mois en cours s'arrête à la date du jour
-    ventilerAbsences(debut, finTheorique(mois[mois.length - 1]), ABSENCES_NON_TRAVAILLEES),
+    ventilerAbsences(debut, finTheorique(mois[mois.length - 1]), ABSENCES_NON_TRAVAILLEES, 'Horaire'),
   ]);
 
   let cumul = 0;
@@ -210,6 +208,74 @@ const indicateursHeures = async (annee, mois, effectifs, heuresJour) => {
   return {
     par_mois: parMois,
     par_salarie: Object.values(salaries).sort((a, b) => a.nom.localeCompare(b.nom)),
+  };
+};
+
+// --- FORFAIT JOURS (cadres) : jours travaillés comparés au forfait annuel de la convention
+// Un jour compte 1 si au moins une demi-journée de référence est déclarée, 0,5 en deçà.
+// Repos à poser = jours ouvrés restants dans l'année − reste du forfait : jours de repos que le cadre doit
+// encore prendre pour ne pas dépasser le forfait. « Repos à planifier » : ses congés déjà posés n'y suffisent pas.
+const indicateursForfait = async (annee, mois, conv) => {
+  const debut = `${annee}-01-01`;
+  const finAnnee = `${annee}-12-31`;
+  const demain = ajouterJours(toIso(new Date()), 1);
+  const fin = finTheorique(mois[mois.length - 1]);
+  const demiJournee = Number(conv.heures_jour) / 2;
+  const [cadres, jours, conges] = await Promise.all([
+    db.query(
+      `SELECT e.id, e.prenom, e.nom, e.date_entree, e.date_sortie, s.nom AS service
+       FROM employes e LEFT JOIN services s ON s.id = e.service_id
+       WHERE e.temps_travail = $3 AND e.date_entree <= $2 AND (e.date_sortie IS NULL OR e.date_sortie >= $1)
+         AND (e.actif OR e.date_sortie IS NOT NULL)
+       ORDER BY e.nom, e.prenom`,
+      [debut, fin, FORFAIT]
+    ).then((r) => r.rows),
+    db.query(
+      `SELECT f.employe_id, j.jour, SUM(j.h)::float AS h
+       FROM feuilles_temps f
+       JOIN employes e ON e.id = f.employe_id AND e.temps_travail = $3
+       JOIN lignes_temps l ON l.feuille_id = f.id
+       CROSS JOIN LATERAL (VALUES (f.semaine, l.lun), (f.semaine + 1, l.mar), (f.semaine + 2, l.mer),
+                                  (f.semaine + 3, l.jeu), (f.semaine + 4, l.ven)) AS j(jour, h)
+       WHERE f.statut IN ('soumise', 'validee') AND j.jour BETWEEN $1 AND $2 AND j.h > 0
+       GROUP BY 1, 2`,
+      [debut, fin, FORFAIT]
+    ).then((r) => r.rows),
+    // Congés et absences validés à venir d'ici la fin de l'année
+    db.query(
+      `SELECT employe_id, debut, fin, demi_journee FROM absences
+       WHERE statut IN ('validee', 'annulation') AND type = ANY($3) AND fin >= $1 AND debut <= $2`,
+      [demain, finAnnee, ABSENCES_NON_TRAVAILLEES]
+    ).then((r) => r.rows),
+  ]);
+
+  const ouvresAnnee = joursOuvres(debut, finAnnee);
+  const salaries = cadres.map((c) => {
+    const d0 = c.date_entree > debut ? c.date_entree : debut;
+    const d1 = c.date_sortie && c.date_sortie < finAnnee ? c.date_sortie : finAnnee;
+    const travailles = jours.filter((j) => j.employe_id === c.id).reduce((s, j) => s + (j.h >= demiJournee ? 1 : 0.5), 0);
+    // Forfait proratisé en cas d'entrée ou de sortie en cours d'année
+    const plafond = arrondi((Number(conv.forfait_jours) * joursOuvres(d0, d1)) / ouvresAnnee, 1);
+    const restants = demain <= d1 ? joursOuvres(demain > d0 ? demain : d0, d1) : 0;
+    const poses = conges
+      .filter((a) => a.employe_id === c.id)
+      .reduce((s, a) => s + (a.demi_journee ? 0.5 : joursOuvres(a.debut > demain ? a.debut : demain, a.fin < d1 ? a.fin : d1)), 0);
+    const reposAPoser = Math.max(0, arrondi(restants - (plafond - travailles), 1));
+    let niveau = 'ok';
+    if (travailles > plafond) niveau = 'alerte';
+    else if (reposAPoser > poses) niveau = 'vigilance';
+    return {
+      id: c.id, prenom: c.prenom, nom: c.nom, service: c.service,
+      jours: travailles, plafond, reste: arrondi(plafond - travailles, 1),
+      jours_restants: restants, repos_a_poser: reposAPoser, conges_poses: poses, niveau,
+    };
+  });
+  return {
+    forfait_jours: Number(conv.forfait_jours),
+    effectif: salaries.length,
+    moyenne: salaries.length ? arrondi(salaries.reduce((s, x) => s + x.jours, 0) / salaries.length, 1) : 0,
+    a_planifier: salaries.filter((x) => x.niveau !== 'ok').length,
+    salaries,
   };
 };
 
@@ -269,18 +335,21 @@ const tableauDeBord = async (req, res) => {
   const annee = parseInt(req.query.annee, 10) || new Date().getFullYear();
   if (annee < 2000 || annee > new Date().getFullYear()) return res.status(400).json({ error: 'Année invalide.' });
   try {
-    const params = await lireParametres();
+    const params = await lireConvention();
     const mois = moisDeLAnnee(annee);
-    const effectifs = await Promise.all(
-      mois.map(async (m) => (await db.query(SQL_EFFECTIF, [`${m}-01`, finDeMois(m)])).rows[0].n)
-    );
+    const effectifDuMois = async (m, tempsTravail = null) => (await db.query(SQL_EFFECTIF, [`${m}-01`, finDeMois(m), tempsTravail])).rows[0].n;
+    const [effectifs, effectifsHoraires] = await Promise.all([
+      Promise.all(mois.map((m) => effectifDuMois(m))),
+      Promise.all(mois.map((m) => effectifDuMois(m, 'Horaire'))),
+    ]);
     const effectifActuel = (await db.query('SELECT COUNT(*)::int AS n FROM employes WHERE actif')).rows[0].n;
     const alerte = (await db.query("SELECT valeur FROM parametres_ssr WHERE cle = 'alerte_jours'")).rows[0];
 
-    const [formation, budgets, heures, absenteisme] = await Promise.all([
+    const [formation, budgets, heures, forfait, absenteisme] = await Promise.all([
       indicateursFormation(annee, effectifActuel, Number(alerte?.valeur) || 60),
       indicateursBudgets(annee),
-      indicateursHeures(annee, mois, effectifs, Number(params.heures_jour)),
+      indicateursHeures(annee, mois, effectifsHoraires, Number(params.heures_jour)),
+      indicateursForfait(annee, mois, params),
       indicateursAbsenteisme(annee, mois, effectifs, params),
     ]);
 
@@ -291,7 +360,8 @@ const tableauDeBord = async (req, res) => {
       effectifs_mensuels: mois.map((m, i) => ({ mois: m, effectif: effectifs[i] })),
       formation,
       budgets,
-      heures,
+      heures: { ...heures, heures_jour: Number(params.heures_jour), effectif: effectifsHoraires[effectifsHoraires.length - 1] },
+      forfait,
       absenteisme,
     });
   } catch (err) {
@@ -322,47 +392,4 @@ const majBudgets = async (req, res) => {
   }
 };
 
-// --- Paramètres des indicateurs
-const getParametres = async (req, res) => {
-  try {
-    return res.json(await lireParametres());
-  } catch (err) {
-    console.error(err);
-    return res.status(500).json({ error: 'Erreur lors de la lecture des paramètres.' });
-  }
-};
-
-const TYPES_ABSENCE = ['CP', 'RTT', 'TT', 'DEP', 'EVT', 'MAL'];
-
-const majParametres = async (req, res) => {
-  const { cible_absenteisme_jours: cible, types_absenteisme: types, heures_jour: heuresJour } = req.body;
-  const valeurs = {};
-  if (cible !== undefined) {
-    if (!(Number(cible) > 0)) return res.status(400).json({ error: 'La cible doit être un nombre de jours positif.' });
-    valeurs.cible_absenteisme_jours = Number(cible);
-  }
-  if (types !== undefined) {
-    if (!Array.isArray(types) || !types.length || types.some((t) => !TYPES_ABSENCE.includes(t))) {
-      return res.status(400).json({ error: "Types d'absence invalides." });
-    }
-    valeurs.types_absenteisme = types;
-  }
-  if (heuresJour !== undefined) {
-    if (!(Number(heuresJour) > 0 && Number(heuresJour) <= 12)) return res.status(400).json({ error: 'Heures par jour invalides.' });
-    valeurs.heures_jour = Number(heuresJour);
-  }
-  try {
-    await db.transaction(async (client) => {
-      await Promise.all(Object.entries(valeurs).map(([cle, valeur]) => client.query(
-        'INSERT INTO parametres_rh (cle, valeur) VALUES ($1, $2) ON CONFLICT (cle) DO UPDATE SET valeur = EXCLUDED.valeur',
-        [cle, JSON.stringify(valeur)]
-      )));
-    });
-    return res.json({ message: 'Paramètres enregistrés.' });
-  } catch (err) {
-    console.error(err);
-    return res.status(500).json({ error: "Erreur lors de l'enregistrement des paramètres." });
-  }
-};
-
-module.exports = { tableauDeBord, majBudgets, getParametres, majParametres };
+module.exports = { tableauDeBord, majBudgets };

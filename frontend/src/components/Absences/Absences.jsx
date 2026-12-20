@@ -11,6 +11,8 @@ const VIDE = { type: 'CP', debut: '', fin: '', demi_journee: '', motif: '' };
 
 const Absences = () => {
   const { data, loading, error, reload } = useApi('/api/absences/mine');
+  const convention = useApi('/api/parametres/convention');
+  const plafondTT = convention.data?.tt_max_semaine ?? 2;
   const [form, setForm] = useState(VIDE);
   const [erreurs, setErreurs] = useState([]);
   const [succes, setSucces] = useState('');
@@ -24,9 +26,9 @@ const Absences = () => {
     setSucces('');
     axios
       .post('/api/absences', form)
-      .then(() => {
+      .then((response) => {
         setForm(VIDE);
-        setSucces('Demande envoyée à votre manager.');
+        setSucces(response.data.message || 'Demande envoyée à votre manager.');
         reload();
       })
       .catch((err) => setErreurs(err.response?.data?.erreurs || [messageErreur(err)]));
@@ -103,9 +105,19 @@ const Absences = () => {
             </select>
           </div>
           <div className="full">
-            <label htmlFor="motif">Motif, lieu ou commentaire (lieu obligatoire pour un déplacement)</label>
+            <label htmlFor="motif">
+              {form.type === 'TT'
+                ? 'Motif (obligatoire au-delà du plafond hebdomadaire)'
+                : 'Motif, lieu ou commentaire (lieu obligatoire pour un déplacement)'}
+            </label>
             <input id="motif" name="motif" value={form.motif} onChange={handleChange} />
           </div>
+          {form.type === 'TT' && (
+            <p className="full message message--warning">
+              Convention d’entreprise : {nombre(plafondTT)} jours de télétravail maximum par semaine. Au-delà,
+              la demande est validée uniquement par la Direction.
+            </p>
+          )}
           <div className="full">
             <button type="submit" className="btn btn--action">
               Envoyer la demande
@@ -142,7 +154,14 @@ const Absences = () => {
                     <td>{fmtDate(a.fin)}</td>
                     <td className="num">{nombre(a.jours)}</td>
                     <td>
-                      <StatutBadge statut={a.statut} />
+                      <StatutBadge
+                        statut={a.statut}
+                        libelle={
+                          a.statut === 'attente' && a.validation === 'direction'
+                            ? 'Attente Direction'
+                            : undefined
+                        }
+                      />
                     </td>
                     <td>
                       {['attente', 'validee'].includes(a.statut) && (

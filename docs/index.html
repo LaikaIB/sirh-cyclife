@@ -177,6 +177,8 @@ body{color:light-dark(#1d2433,#e8edf8)}
 .ilist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}.ilist li>div:first-child{display:flex;align-items:baseline;gap:8px;margin-bottom:5px}.ilist .hint{margin:4px 0 0}.iv{margin-left:auto;font-weight:700;color:var(--ink)}
 .jg{position:relative;display:flex;gap:2px;height:12px;border-radius:6px;background:var(--panel)}.jg .jr{background:var(--ink);border-radius:6px 0 0 6px}.jg .je{background:var(--info)}.jg .jp{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--orange)}
 .irows{list-style:none;margin:0;padding:0}.irows li{display:grid;grid-template-columns:120px minmax(0,1fr) 52px 150px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}.irows li:last-child{border:0}.irows small{display:block;color:var(--mute);font-size:11px}.irows .hint{font-size:12px}.irows .jg{height:8px}
+.jcell{display:flex;align-items:center;gap:10px;min-width:200px}.jcell .jg{flex:1;height:8px}
+.cgrid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}.cgrid h2{margin:0 0 12px}
 .idet{align-items:center}.idet h3{margin:0 auto 0 0}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -196,7 +198,7 @@ body{color:light-dark(#1d2433,#e8edf8)}
 <div id="toast" role="status"></div>
 <script>
 {
-const KEY='sirh-cyclife-demo-v5';
+const KEY='sirh-cyclife-demo-v6';
 const TODAY='2026-11-27';
 const GO_LIVE='2026-11-16';
 const HOL=['2026-01-01','2026-04-06','2026-05-01','2026-05-08','2026-05-14','2026-05-25','2026-07-14','2026-08-15','2026-11-01','2026-11-11','2026-12-25','2027-01-01','2027-03-29'];
@@ -209,7 +211,7 @@ const ACTS=['Études','Chantier','Revue / qualité','Interne','Formation'];
 const LVL=['','Notions','À développer','Maîtrisé','Expert'];
 const ATT=['Dépassés','Atteints','Partiellement atteints','Non atteints'];
 const MOB=['Aucune','Interne, même métier','Changement de métier','Mobilité géographique'];
-const ROLES={sal:{l:'Salarié',u:'E002'},man:{l:'Manager',u:'E001'},rh:{l:'Administrateur RH',u:'E010'},sec:{l:'Responsable sécurité',u:'E011'}};
+const ROLES={sal:{l:'Salarié',u:'E002'},man:{l:'Manager',u:'E001'},rh:{l:'Administrateur RH',u:'E010'},sec:{l:'Responsable sécurité',u:'E011'},dir:{l:'Direction',u:'E012'}};
 const TPL={
  'Avenant télétravail':e=>`Entre la société Cyclife Engineering et ${e.prenom} ${e.nom}, ${e.fonction}, il est convenu ce qui suit. Le salarié peut exercer ses fonctions en télétravail dans la limite de deux jours par semaine, selon les modalités de l'accord d'entreprise. Les autres clauses du contrat de travail restent inchangées.`,
  'Attestation employeur':e=>`Nous soussignés, Cyclife Engineering, attestons que ${e.prenom} ${e.nom} est employé(e) au sein de notre société depuis le ${fmtD(e.entree)} en qualité de ${e.fonction}, en contrat ${e.contrat}. Attestation délivrée pour servir et valoir ce que de droit.`,
@@ -312,14 +314,15 @@ function seed(){
     E('E001','CM142LY','Claire','Martin','Responsable pôle études','Études','Lyon',null,'CDI','2015-03-02','Forfait jours',62000,6,10,6,0,[['Gestion de projet',4],['Sûreté nucléaire',3],['Thermohydraulique',3]],[['Habilitation nucléaire PR1','2027-04-30'],['Visite médicale','2027-02-10']],{adresse:'12 rue Sala, 69002 Lyon',urgence:'Paul Martin, 06 98 00 11 22',naissance:'1982-05-14'}),
     E('E002','TL217LY','Thomas','Leroy','Ingénieur études','Études','Lyon','E001','CDI','2020-09-01','Forfait jours',46000,4,10,5,90.8,[['Thermohydraulique',3],['CAO / maquette 3D',2],['Anglais technique',3]],[['Habilitation nucléaire PR1','2026-12-31'],['Visite médicale','2027-06-15']],{adresse:'5 place Carnot, 69002 Lyon',urgence:'Julie Leroy, 06 45 22 10 09',naissance:'1993-02-03'}),
     E('E003','IB245LY','Inès','Benali','Ingénieure radioprotection','Études','Lyon','E001','CDI','2022-01-10','Forfait jours',44000,2,10,0,90.8,[['Radioprotection',4],['Déchets radioactifs',3],['Sûreté nucléaire',2]],[['PCR niveau 2','2027-01-20'],['Habilitation nucléaire RP2','2027-09-01']],{adresse:'21 rue Duguesclin, 69006 Lyon',naissance:'1995-07-22'}),
-    E('E004','JM263LY','Julien','Morel','Technicien projeteur','Études','Lyon','E001','CDI','2023-06-05','35 h',33000,0,0,4,90.8,[['CAO / maquette 3D',3],['Chiffrage',1]],[['Visite médicale','2026-12-12']],{adresse:'3 rue de la Part-Dieu, 69003 Lyon',naissance:'1999-11-30'}),
+    E('E004','JM263LY','Julien','Morel','Technicien projeteur','Études','Lyon','E001','CDI','2023-06-05','Horaire',33000,0,0,4,90.8,[['CAO / maquette 3D',3],['Chiffrage',1]],[['Visite médicale','2026-12-12']],{adresse:'3 rue de la Part-Dieu, 69003 Lyon',naissance:'1999-11-30'}),
     E('E005','MD098AV','Marc','Dubois','Chef de projets','Projets','Avignon',null,'CDI','2012-11-19','Forfait jours',64000,10,10,7,0,[['Gestion de projet',4],['Chiffrage',4],['Déchets radioactifs',3]],[['Habilitation nucléaire PR1','2027-03-01']],{adresse:'7 rue Joseph Vernet, 84000 Avignon',naissance:'1978-09-08'}),
-    E('E006','LF281AV','Léa','Fontaine','Chargée d\'affaires','Projets','Avignon','E005','CDD','2026-02-02','37 h 30',39000,0,12,5,0,[['Chiffrage',2],['Gestion de projet',2]],[['Visite médicale','2027-02-02']],{finCdd:'2027-01-31',adresse:'14 rue des Teinturiers, 84000 Avignon',naissance:'1998-04-17'}),
+    E('E006','LF281AV','Léa','Fontaine','Chargée d\'affaires','Projets','Avignon','E005','CDD','2026-02-02','Horaire',39000,0,12,5,0,[['Chiffrage',2],['Gestion de projet',2]],[['Visite médicale','2027-02-02']],{finCdd:'2027-01-31',adresse:'14 rue des Teinturiers, 84000 Avignon',naissance:'1998-04-17'}),
     E('E007','HP199AV','Hugo','Petit','Ingénieur méthodes','Projets','Avignon','E005','CDI','2019-04-15','Forfait jours',47000,5,10,5,0,[['Déchets radioactifs',3],['Sûreté nucléaire',3],['Anglais technique',2]],[['Habilitation nucléaire PR1','2027-05-20']],{adresse:'2 avenue de la Synagogue, 84000 Avignon',naissance:'1990-01-12'}),
     E('E010','SD151LY','Sophie','Durand','Responsable RH','RH','Lyon',null,'CDI','2016-01-04','Forfait jours',58000,3,10,0,90.8,[['Droit social',4],['Paie',3]],[],{adresse:'40 cours Lafayette, 69003 Lyon',naissance:'1985-06-25'}),
-    E('E011','NG188LY','Nicolas','Garnier','Responsable sécurité et radioprotection','QSE','Lyon',null,'CDI','2018-09-03','Forfait jours',54000,4,10,5,90.8,[['Radioprotection',4],['Sûreté nucléaire',4],['Gestion de projet',2]],[],{adresse:'18 rue Garibaldi, 69006 Lyon',naissance:'1984-10-09'})
+    E('E011','NG188LY','Nicolas','Garnier','Responsable sécurité et radioprotection','QSE','Lyon',null,'CDI','2018-09-03','Forfait jours',54000,4,10,5,90.8,[['Radioprotection',4],['Sûreté nucléaire',4],['Gestion de projet',2]],[],{adresse:'18 rue Garibaldi, 69006 Lyon',naissance:'1984-10-09'}),
+    E('E012','HR074LY','Hélène','Rousseau','Directrice générale','Direction','Lyon',null,'CDI','2014-05-12','Forfait jours',98000,5,10,6,0,[['Management',4],['Sûreté nucléaire',3],['Gestion de projet',4]],[],{adresse:'8 quai Saint-Antoine, 69002 Lyon',naissance:'1971-03-08'})
   ];
-  emps.forEach(e=>{const f=['Claire','Inès','Léa','Sophie'].includes(e.prenom);e.civilite=f?'Mme':'M.';e.nir=mkNir(f?'2':'1',e.naissance,e.site==='Lyon'?'69':'84',e.mat);e.iban=mkIban(e.mat);e.emailPerso=e.prenom.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')+'.'+e.nom.toLowerCase()+'@mail-perso.fr'});
+  emps.forEach(e=>{const f=['Claire','Inès','Léa','Sophie','Hélène'].includes(e.prenom);e.civilite=f?'Mme':'M.';e.nir=mkNir(f?'2':'1',e.naissance,e.site==='Lyon'?'69':'84',e.mat);e.iban=mkIban(e.mat);e.emailPerso=e.prenom.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')+'.'+e.nom.toLowerCase()+'@mail-perso.fr'});
   const L=(proj,act,h)=>({proj,act,h});
   const pay=[];emps.forEach(e=>{for(let m=1;m<=10;m++){if(e.entree<='2026-'+String(m).padStart(2,'0')+'-28')pay.push(slip(e,'2026-'+String(m).padStart(2,'0')))}});
   return seedSSR({
@@ -339,10 +342,18 @@ function seed(){
       {id:'T11',emp:'E010',week:'2026-11-16',status:'validee',lines:[L('INT','Interne',[8,8,8,8,7])]},
       {id:'T12',emp:'E011',week:'2026-11-16',status:'validee',lines:[L('INT','Interne',[8,8,8,8,7])]}
     ],
+    conv:{hj:8,forfait:209,tt:2,midi:25,soir:35},
     lv:[
       {id:'A1',emp:'E002',type:'RTT',start:'2026-10-30',end:'2026-10-30',half:'',status:'validee',motif:''},
       {id:'A2',emp:'E002',type:'CP',start:'2026-12-21',end:'2026-12-24',half:'',status:'validee',motif:''},
       {id:'A3',emp:'E002',type:'DEP',start:'2026-12-08',end:'2026-12-09',half:'',status:'validee',motif:'Réunion client, site du Gard'},
+      {id:'C1',emp:'E001',type:'CP',start:'2026-12-21',end:'2026-12-31',half:'',status:'validee',motif:''},
+      {id:'C2',emp:'E005',type:'CP',start:'2026-12-21',end:'2026-12-31',half:'',status:'validee',motif:''},
+      {id:'C3',emp:'E010',type:'CP',start:'2026-12-21',end:'2026-12-31',half:'',status:'validee',motif:''},
+      {id:'C4',emp:'E011',type:'CP',start:'2026-12-21',end:'2026-12-31',half:'',status:'validee',motif:''},
+      {id:'C5',emp:'E012',type:'CP',start:'2026-12-21',end:'2026-12-31',half:'',status:'validee',motif:''},
+      {id:'C6',emp:'E003',type:'CP',start:'2026-12-17',end:'2026-12-31',half:'',status:'validee',motif:''},
+      {id:'A9',emp:'E003',type:'TT',start:'2026-12-07',end:'2026-12-09',half:'',status:'attente',val:'dir',motif:'Rédaction du rapport de sûreté, besoin de concentration'},
       {id:'A4',emp:'E002',type:'TT',start:'2026-12-03',end:'2026-12-03',half:'',status:'attente',motif:''},
       {id:'A11',emp:'E002',type:'TT',start:'2026-11-26',end:'2026-11-26',half:'',status:'validee',motif:''},
       {id:'A5',emp:'E003',type:'CP',start:'2026-12-28',end:'2026-12-31',half:'',status:'attente',motif:''},
@@ -355,11 +366,12 @@ function seed(){
     ex:[
       {id:'X1',emp:'E002',type:'Transport',date:'2026-11-01',ttc:90.8,montant:45.4,desc:'Abonnement transports en commun, novembre',proj:'',justif:'abonnement-nov.pdf',status:'soumise'},
       {id:'X2',emp:'E002',type:'IK',date:'2026-11-12',km:142,cv:5,ttc:0,montant:90.31,desc:'Lyon → site client, aller-retour',proj:'AFF-2041',justif:'',status:'soumise'},
-      {id:'X3',emp:'E002',type:'Repas',date:'2026-11-12',ttc:28.5,montant:28.5,desc:'Déjeuner sur site',proj:'AFF-2041',justif:'ticket-1211.jpg',status:'soumise'},
+      {id:'X3',emp:'E002',type:'Repas',repas:'midi',plafond:25,val:'dir',date:'2026-11-12',ttc:28.5,montant:25,desc:'Déjeuner sur site avec le client',proj:'AFF-2041',justif:'ticket-1211.jpg',status:'soumise'},
       {id:'X4',emp:'E003',type:'Train',date:'2026-11-18',ttc:96,montant:96,desc:'Lyon – Avignon, aller-retour',proj:'AFF-2063',justif:'billet.pdf',status:'validee'},
       {id:'X5',emp:'E004',type:'Transport',date:'2026-11-01',ttc:90.8,montant:45.4,desc:'Abonnement transports en commun, novembre',proj:'',justif:'abonnement.pdf',status:'validee'},
-      {id:'X6',emp:'E006',type:'Repas',date:'2026-11-17',ttc:22,montant:22,desc:'Déjeuner client',proj:'AFF-2057',justif:'ticket.jpg',status:'controlee'},
+      {id:'X6',emp:'E006',type:'Repas',repas:'midi',plafond:25,date:'2026-11-17',ttc:22,montant:22,desc:'Déjeuner client',proj:'AFF-2057',justif:'ticket.jpg',status:'controlee'},
       {id:'X7',emp:'E007',type:'Hôtel',date:'2026-11-19',ttc:112,montant:112,desc:'Nuit sur site',proj:'AFF-2063',justif:'facture.pdf',status:'soumise'},
+      {id:'X9',emp:'E007',type:'Repas',repas:'soir',plafond:35,val:'dir',date:'2026-11-19',ttc:42,montant:35,desc:'Dîner en déplacement, arrivée tardive sur site',proj:'AFF-2063',justif:'note-diner.jpg',status:'soumise'},
       {id:'X8',emp:'E010',type:'Transport',date:'2026-11-01',ttc:90.8,montant:45.4,desc:'Abonnement transports en commun, novembre',proj:'',justif:'abonnement.pdf',status:'controlee'}
     ],
     rev:[
@@ -404,8 +416,10 @@ const nm=id=>{const e=emp(id);return e?e.prenom+' '+e.nom:'—'};
 const boss=e=>e&&e.manager?nm(e.manager):'les RH';
 const me=()=>emp(ROLES[U.role].u);
 const team=id=>S.emps.filter(e=>e.manager===id);
-const scope=()=>{const m=me();return (U.role==='rh'?S.emps:team(m.id)).filter(e=>e.id!==m.id)};
-const hw=e=>e.temps==='35 h'?35:37.5;
+const scope=()=>{const m=me();return (['rh','dir'].includes(U.role)?S.emps:team(m.id)).filter(e=>e.id!==m.id)};
+const CV=()=>S.conv||(S.conv={hj:8,forfait:209,tt:2,midi:25,soir:35});
+const hw=()=>CV().hj*5;
+const plafOf=x=>x.type==='Repas'?(x.repas==='soir'?CV().soir:CV().midi):PLAF[x.type];
 const lvDays=l=>l.half?0.5:workDays(l.start,l.end);
 const live=l=>!['refusee','annulee'].includes(l.status);
 const leaveOn=(id,d,sts)=>S.lv.find(l=>l.emp===id&&l.start<=d&&l.end>=d&&(sts||['validee','annulation']).includes(l.status));
@@ -490,10 +504,12 @@ function vars(e,mo){
 }
 function pend(){
   const ids=scope().map(e=>e.id),rh=U.role==='rh';
+  // Direction : uniquement les dérogations à la convention (télétravail et repas au-delà des plafonds)
+  if(U.role==='dir')return {ts:[],lv:S.lv.filter(l=>l.val==='dir'&&['attente','annulation'].includes(l.status)&&ids.includes(l.emp)),ex:S.ex.filter(x=>x.val==='dir'&&x.status==='soumise'&&ids.includes(x.emp)),fo:[]};
   return {
     ts:S.ts.filter(t=>ids.includes(t.emp)&&t.status==='soumise'),
-    lv:S.lv.filter(l=>ids.includes(l.emp)&&['attente','annulation'].includes(l.status)),
-    ex:S.ex.filter(x=>ids.includes(x.emp)&&(x.status==='soumise'||(rh&&x.status==='validee'))),
+    lv:S.lv.filter(l=>ids.includes(l.emp)&&l.val!=='dir'&&['attente','annulation'].includes(l.status)),
+    ex:S.ex.filter(x=>ids.includes(x.emp)&&((x.status==='soumise'&&x.val!=='dir')||(rh&&x.status==='validee'))),
     fo:rh?[]:S.form.filter(f=>ids.includes(f.emp)&&f.status==='demandee')
   };
 }
@@ -535,7 +551,7 @@ V.temps=()=>{
   const absRow=k.abs.some(x=>x)?`<tr><td colspan="2" class="hint">Absences validées (pré-remplies)</td>${k.abs.map(a=>`<td class="n hint">${a?num(a):''}</td>`).join('')}<td class="n hint">${num(k.abs.reduce((a,b)=>a+b,0))}</td><td></td></tr>`:'';
   const tot=`<tr><td colspan="2"><b>Total</b></td>${k.work.map((w,j)=>`<td class="n"><b>${num(w+k.abs[j])}</b></td>`).join('')}<td class="n"><b>${num(k.tot)}</b></td><td></td></tr>`;
   const hist=S.ts.filter(x=>x.emp===e.id).sort((a,b)=>a.week<b.week?1:-1);
-  return head('Feuilles de temps',`${e.temps==='Forfait jours'?'Forfait jours : renseignez chaque jour travaillé':`Horaire contractuel : ${e.temps} par semaine`} · à soumettre chaque semaine avant le lundi suivant 12 h`)+
+  return head('Feuilles de temps',`${e.temps==='Forfait jours'?'Forfait jours : renseignez chaque jour travaillé':`Horaire : ${num(CV().hj)} h par jour (référence de la convention)`} · à soumettre chaque semaine avant le lundi suivant 12 h`)+
   `<div class="row" style="justify-content:space-between;margin-bottom:12px"><div class="row"><button class="btn g" data-a="wk" data-n="-7" aria-label="Semaine précédente">←</button><h2>Semaine du ${fmtD(t.week)}</h2><button class="btn g" data-a="wk" data-n="7" aria-label="Semaine suivante">→</button>${badge(t.status)}</div>
   ${ed?`<div class="row"><button class="btn g" data-a="tsAdd">Ajouter une ligne</button><button class="btn g" data-a="tsCopy">Copier la semaine précédente</button><button class="btn a" data-a="tsSub"${k.ko.length?' disabled':''}>Soumettre</button></div>`:''}</div>
   ${t.comment?`<div class="msg ko">Refusée par ${esc(nm(t.by))} : ${esc(t.comment)}</div>`:''}
@@ -549,15 +565,15 @@ V.absences=()=>{
   const my=S.lv.filter(l=>l.emp===e.id).sort((a,b)=>a.start<b.start?1:-1);
   const card=(t,o,on)=>`<div class="card kpi"><div class="l">${t}</div><div class="v">${on?num(o.solde)+' j':'—'}</div><div class="d">${on?`Acquis ${num(o.acq)}${o.n1?` + reliquat ${num(o.n1)}`:''} · pris ${num(o.pris)} · à venir ${num(o.av)}${o.att?` · en attente ${num(o.att)}`:''}`:'Non applicable'}</div></div>`;
   return head('Congés et absences',`Les demandes partent à ${esc(boss(e))} pour validation. Les compteurs se mettent à jour en temps réel.`)+
-  `<div class="grid">${card('Congés payés (période juin 2026 – mai 2027)',c.cp,1)}${card('RTT 2026',c.rtt,e.rttAn)}<div class="card kpi"><div class="l">Télétravail, semaine en cours</div><div class="v">${num(c.tt)} / 2 j</div><div class="d">Plafond hebdomadaire de l'accord</div></div></div>
+  `<div class="grid">${card('Congés payés (période juin 2026 – mai 2027)',c.cp,1)}${card('RTT 2026',c.rtt,e.rttAn)}<div class="card kpi"><div class="l">Télétravail, semaine en cours</div><div class="v">${num(c.tt)} / ${num(CV().tt)} j</div><div class="d">Plafond de la convention · au-delà, validation par la Direction</div></div></div>
   <section><h2>Nouvelle demande</h2>${errBox('lv')}<form class="form card" data-f="lv">
    <div><label for="lt">Type</label><select id="lt" name="type">${opts(Object.keys(TYPES).filter(k=>k!=='MAL').map(k=>[k,TYPES[k].l]),d.type)}</select></div>
    <div><label for="ls">Du</label><input id="ls" type="date" name="start" value="${esc(d.start)}" required></div>
    <div><label for="le">Au (inclus)</label><input id="le" type="date" name="end" value="${esc(d.end)}"></div>
    <div><label for="lh">Demi-journée</label><select id="lh" name="half">${opts([['','Journée entière'],['AM','Matin'],['PM','Après-midi']],d.half)}</select></div>
-   <div class="full"><label for="lm">Motif, lieu ou commentaire (lieu obligatoire pour un déplacement)</label><input id="lm" name="motif" value="${esc(d.motif)}"></div>
+   <div class="full"><label for="lm">Motif, lieu ou commentaire (lieu obligatoire pour un déplacement ; motif obligatoire pour un télétravail au-delà de ${num(CV().tt)} j par semaine)</label><input id="lm" name="motif" value="${esc(d.motif)}"></div>
    <div class="full row end"><button class="btn a">Envoyer la demande</button></div></form></section>
-  <section><h2>Mes demandes</h2>${tbl(['Type','Du','Au','#Jours (j)','Commentaire','Statut',''],my.map(l=>[TYPES[l.type].l,fmtD(l.start)+(l.half?` (${l.half==='AM'?'matin':'après-midi'})`:''),fmtD(l.end),num(lvDays(l)),esc(l.comment?'Refus : '+l.comment:l.motif),badge(l.status),l.status==='attente'||(l.status==='validee'&&l.start>TODAY)?`<button class="btn s g" data-a="lvCancel" data-id="${l.id}">Annuler</button>`:'']),{empty:'Aucune demande.'})}</section>`;
+  <section><h2>Mes demandes</h2>${tbl(['Type','Du','Au','#Jours (j)','Commentaire','Statut',''],my.map(l=>[TYPES[l.type].l,fmtD(l.start)+(l.half?` (${l.half==='AM'?'matin':'après-midi'})`:''),fmtD(l.end),num(lvDays(l)),esc(l.comment?'Refus : '+l.comment:l.motif),l.val==='dir'&&l.status==='attente'?'<span class="b b-wait">Attente Direction</span>':badge(l.status),l.status==='attente'||(l.status==='validee'&&l.start>TODAY)?`<button class="btn s g" data-a="lvCancel" data-id="${l.id}">Annuler</button>`:'']),{empty:'Aucune demande.'})}</section>`;
 };
 
 V.frais=()=>{
@@ -566,7 +582,7 @@ V.frais=()=>{
   let f='';
   if(ty==='Transport')f=`<div><label for="xm">Mois</label><input id="xm" type="month" name="mois" value="${esc(d.mois||TODAY.slice(0,7))}" required></div><div><label for="xa">Prix de l'abonnement (€)</label><input id="xa" type="number" step="0.01" min="0" name="ttc" value="${esc(d.ttc||e.abo||'')}" required></div><div class="hint">Prise en charge employeur : 50 % (obligation légale).</div>`;
   else if(ty==='IK')f=`<div><label for="xd">Date</label><input id="xd" type="date" name="date" value="${esc(d.date||'')}" required></div><div class="full"><label for="xt">Trajet</label><input id="xt" name="desc" placeholder="Lyon → site client, aller-retour" value="${esc(d.desc||'')}" required></div><div><label for="xk">Distance (km)</label><input id="xk" type="number" min="1" name="km" value="${esc(d.km||'')}" required></div><div><label for="xc">Puissance fiscale</label><select id="xc" name="cv">${opts([[3,'3 CV et moins'],[4,'4 CV'],[5,'5 CV'],[6,'6 CV'],[7,'7 CV et plus']],d.cv||e.cv||5)}</select></div><div class="hint">Barème fiscal kilométrique (taux jusqu'à 5 000 km par an, à mettre à jour chaque année).</div>`;
-  else f=`<div><label for="xd">Date</label><input id="xd" type="date" name="date" value="${esc(d.date||'')}" required></div><div><label for="xa">Montant TTC (€)</label><input id="xa" type="number" step="0.01" min="0" name="ttc" value="${esc(d.ttc||'')}" required></div><div class="full"><label for="xt">Description</label><input id="xt" name="desc" value="${esc(d.desc||'')}" required></div>${PLAF[ty]?`<div class="hint">Plafond de la politique de frais : ${eur(PLAF[ty])}.</div>`:''}`;
+  else f=`${ty==='Repas'?`<div><label for="xr">Repas</label><select id="xr" name="repas">${opts([['midi',`Déjeuner (plafond ${eur(CV().midi)})`],['soir',`Dîner (plafond ${eur(CV().soir)})`]],d.repas||'midi')}</select></div>`:''}<div><label for="xd">Date</label><input id="xd" type="date" name="date" value="${esc(d.date||'')}" required></div><div><label for="xa">Montant TTC (€)</label><input id="xa" type="number" step="0.01" min="0" name="ttc" value="${esc(d.ttc||'')}" required></div><div class="full"><label for="xt">Description${ty==='Repas'?' (motif obligatoire au-delà du plafond)':''}</label><input id="xt" name="desc" value="${esc(d.desc||'')}"${ty==='Repas'?'':' required'}></div>${ty==='Repas'?`<div class="full msg wait" style="margin:0">Convention d’entreprise : déjeuner remboursé jusqu’à ${eur(CV().midi)}, dîner jusqu’à ${eur(CV().soir)}. Au-delà, le plafond est retenu et seule la Direction peut accorder le dépassement.</div>`:PLAF[ty]?`<div class="hint">Plafond de la politique de frais : ${eur(PLAF[ty])}.</div>`:''}`;
   return head('Notes de frais','Saisissez vos frais au fil de l\'eau, puis soumettez-les à votre manager. Les montants contrôlés par les RH sont remboursés avec la paie du mois.')+
   `<section style="margin-top:0"><h2>Ajouter un frais</h2>${errBox('ex')}<form class="form card" data-f="ex">
    <div><label for="xty">Type de frais</label><select id="xty" name="type" data-ch="exType">${opts([['Transport','Abonnement transport'],['IK','Indemnités kilométriques'],['Repas','Repas'],['Hôtel','Hôtel'],['Train','Train / avion'],['Taxi','Taxi, VTC, parking'],['Autre','Autre']],ty)}</select></div>
@@ -575,7 +591,7 @@ V.frais=()=>{
    ${ty==='IK'?'':`<div><label for="xj">Justificatif (photo ou PDF)</label><input id="xj" type="file" name="justif" accept="image/*,.pdf"></div>`}
    <div class="full row end"><button class="btn p">Ajouter au brouillon</button></div></form></section>
   <section><div class="row" style="justify-content:space-between;margin-bottom:12px"><h2>Mes frais</h2><button class="btn a" data-a="exSub"${br.length?'':' disabled'}>Soumettre ${br.length} frais (${eur(br.reduce((a,x)=>a+x.montant,0))})</button></div>
-  ${tbl(['Date','Type','Description','Projet','Justificatif','€Montant','Statut',''],my.map(x=>[fmtD(x.date),esc(x.type),esc(x.desc)+(x.type==='IK'?` <span class="hint">(${x.km} km, ${x.cv} CV)</span>`:'')+(PLAF[x.type]&&x.ttc>PLAF[x.type]?' <span class="b b-wait">Au-delà du plafond</span>':''),esc(x.proj),x.justif?esc(x.justif):(x.type==='IK'?'—':'<span class="b b-ko">Manquant</span>'),eur(x.montant),badge(x.status)+(x.comment?`<div class="hint">${esc(x.comment)}</div>`:''),x.status==='brouillon'?`<button class="btn s g" data-a="exDel" data-id="${x.id}">Supprimer</button>`:'']),{empty:'Aucun frais saisi.'})}</section>`;
+  ${tbl(['Date','Type','Description','Projet','Justificatif','€Montant','Statut',''],my.map(x=>[fmtD(x.date),esc(x.type),(x.repas?`<b>${x.repas==='soir'?'Dîner':'Déjeuner'}</b> · `:'')+esc(x.desc)+(x.type==='IK'?` <span class="hint">(${x.km} km, ${x.cv} CV)</span>`:'')+(plafOf(x)&&x.ttc>plafOf(x)?` <span class="b b-wait">Dépense ${eur(x.ttc)}, plafond ${eur(plafOf(x))}</span>`:''),esc(x.proj),x.justif?esc(x.justif):(x.type==='IK'?'—':'<span class="b b-ko">Manquant</span>'),eur(x.montant),(x.val==='dir'&&x.status==='soumise'?'<span class="b b-wait">Attente Direction</span>':badge(x.status))+(x.comment?`<div class="hint">${esc(x.comment)}</div>`:''),x.status==='brouillon'?`<button class="btn s g" data-a="exDel" data-id="${x.id}">Supprimer</button>`:'']),{empty:'Aucun frais saisi.'})}</section>`;
 };
 
 V.paie=()=>{
@@ -632,6 +648,7 @@ V.docsOld=()=>{
 
 V.valid=()=>{
   const p=pend(),rh=U.role==='rh';
+  if(U.role==='dir')return V.derog(p);
   const exBy={};p.ex.forEach(x=>(exBy[x.emp]=exBy[x.emp]||[]).push(x));
   return head(rh?'Validations et contrôles':'Validations',rh?'Contrôle des frais validés par les managers, et validation par délégation en l\'absence d\'un manager.':'Les demandes de votre équipe directe. Un refus demande toujours un commentaire.')+
   `<section style="margin-top:0"><h2>Feuilles de temps (${p.ts.length})</h2>${tbl(['Salarié','Semaine','#Total (h)','Contrôles',''],p.ts.map(t=>{const k=tsCheck(t,emp(t.emp));return [esc(nm(t.emp)),fmtD(t.week),num(k.tot),(k.ko.length?`<span class="b b-ko">${k.ko.length} bloquant(s)</span> `:'')+(k.warn.length?`<span class="b b-wait">${k.warn.length} alerte(s)</span> `:'')+(k.hs?`<span class="b b-info">${num(k.hs)} h sup.</span>`:'')+(!k.ko.length&&!k.warn.length&&!k.hs?'<span class="b b-ok">Conforme</span>':''),`<div class="row"><button class="btn s g" data-a="tsView" data-id="${t.id}">Détail</button><button class="btn s p" data-a="ok" data-k="ts" data-id="${t.id}">Valider</button><button class="btn s g" data-a="ko" data-k="ts" data-id="${t.id}">Refuser</button></div>`]}),{empty:'Aucune feuille en attente.'})}</section>
@@ -639,6 +656,23 @@ V.valid=()=>{
   <section><h2>Notes de frais (${p.ex.length})</h2>${Object.keys(exBy).length?Object.keys(exBy).map(id=>`<div class="card" style="margin-bottom:12px"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h3>${esc(nm(id))} · ${eur(exBy[id].reduce((a,x)=>a+x.montant,0))}</h3><button class="btn s p" data-a="exAll" data-e="${id}">${rh?'Tout traiter':'Tout valider'}</button></div>${tbl(['Date','Type','Description','Projet','Justificatif','€Montant','Étape',''],exBy[id].map(x=>[fmtD(x.date),esc(x.type),esc(x.desc)+(PLAF[x.type]&&x.ttc>PLAF[x.type]?` <span class="b b-wait">Plafond ${eur(PLAF[x.type])} dépassé</span>`:''),esc(x.proj),x.justif?esc(x.justif):(x.type==='IK'?'—':'<span class="b b-ko">Manquant</span>'),eur(x.montant),badge(x.status),`<div class="row"><button class="btn s p" data-a="ok" data-k="ex" data-id="${x.id}">${x.status==='validee'?'Contrôler':'Valider'}</button><button class="btn s g" data-a="ko" data-k="ex" data-id="${x.id}">Refuser</button></div>`]))}</div>`).join(''):'<div class="empty">Aucune note de frais en attente.</div>'}</section>
   ${rh?'':`<section><h2>Demandes de formation (${p.fo.length})</h2>${tbl(['Salarié','Formation','€Coût','Objectif',''],p.fo.map(f=>[esc(nm(f.emp)),esc(f.titre),eur(f.cout),esc(f.obj),`<div class="row"><button class="btn s p" data-a="ok" data-k="fo" data-id="${f.id}">Avis favorable</button><button class="btn s g" data-a="ko" data-k="fo" data-id="${f.id}">Défavorable</button></div>`]),{empty:'Aucune demande en attente.'})}</section>`}`;
 };
+
+// RH : paramètres de la convention d'entreprise
+V.conv=()=>{const c=CV(),f=(id,l,v,st,h)=>`<div><label for="${id}">${l}</label><input id="${id}" name="${id}" type="number" min="0" step="${st}" value="${v}" required><div class="hint">${h}</div></div>`;
+  return head('Convention d’entreprise','Règles appliquées aux feuilles de temps, au télétravail, aux notes de frais et aux indicateurs RH.')+
+  `<form data-f="conv" class="cgrid">
+   <section class="card"><h2>Temps de travail</h2><div class="form">${f('hj','Référence horaire (heures par jour)',c.hj,0.5,'Salariés horaires : feuilles de temps et heures attendues.')}${f('forfait','Forfait jours des cadres (jours par an)',c.forfait,1,'Plafond annuel suivi dans les indicateurs RH.')}</div></section>
+   <section class="card"><h2>Télétravail</h2><div class="form">${f('tt','Jours de télétravail par semaine',c.tt,0.5,'Au-delà, la demande est validée uniquement par la Direction.')}</div></section>
+   <section class="card"><h2>Frais de repas</h2><div class="form">${f('midi','Plafond déjeuner (€)',c.midi,0.5,'Remboursement maximal d’un déjeuner.')}${f('soir','Plafond dîner (€)',c.soir,0.5,'Au-delà des plafonds, le remboursement du dépassement est décidé par la Direction.')}</div></section>
+   <section class="card"><h2>Absentéisme</h2><div class="form">${f('cible','Cible (jours par salarié et par an)',S.indCible||4,0.5,'Repère des indicateurs RH (arrêts maladie).')}</div></section>
+   <div class="row end" style="grid-column:1/-1"><button type="button" class="btn g" data-a="go" data-v="conv">Annuler les modifications</button><button class="btn p">Enregistrer</button></div>
+  </form>`};
+
+// Direction : dérogations à la convention d'entreprise
+V.derog=p=>head('Dérogations à la convention',`Seule la Direction valide le télétravail au-delà de ${num(CV().tt)} j par semaine et les repas au-delà des plafonds (${eur(CV().midi)} le midi, ${eur(CV().soir)} le soir). Un refus demande toujours un commentaire.`)+
+  `<div class="grid"><div class="card kpi${p.lv.length?' alert':''}"><div class="l">Télétravail au-delà du plafond</div><div class="v">${p.lv.length}</div><div class="d">Demande(s) en attente</div></div><div class="card kpi${p.ex.length?' alert':''}"><div class="l">Repas au-delà du plafond</div><div class="v">${p.ex.length}</div><div class="d">${eur(p.ex.reduce((a,x)=>a+x.ttc-x.plafond,0))} de dépassement demandé</div></div></div>
+  <section><h2>Télétravail au-delà de ${num(CV().tt)} j par semaine (${p.lv.length})</h2>${tbl(['Salarié','Manager','Du','Au','#Jours (j)','Télétravail de la semaine','Motif',''],p.lv.map(l=>{const w=monday(l.start),tot=S.lv.filter(x=>x.emp===l.emp&&x.type==='TT'&&live(x)&&x.start>=w&&x.start<=addDays(w,4)).reduce((a,x)=>a+lvDays(x),0);return [esc(nm(l.emp)),esc(boss(emp(l.emp))),fmtD(l.start)+(l.half?' ½':''),fmtD(l.end),num(lvDays(l)),`<span class="b b-wait">${num(tot)} j / ${num(CV().tt)} j</span>`,(l.status==='annulation'?'<b>Annulation</b> · ':'')+esc(l.motif),`<div class="row"><button class="btn s p" data-a="ok" data-k="lv" data-id="${l.id}">Valider</button><button class="btn s g" data-a="ko" data-k="lv" data-id="${l.id}">Refuser</button></div>`]}),{empty:'Aucune demande de télétravail au-delà du plafond.'})}</section>
+  <section><h2>Repas au-delà du plafond (${p.ex.length})</h2>${tbl(['Salarié','Date','Repas','Motif','Projet','€Dépense','€Plafond','€Dépassement',''],p.ex.map(x=>[esc(nm(x.emp)),fmtD(x.date),x.repas==='soir'?'Dîner':'Déjeuner',esc(x.desc),esc(x.proj),eur(x.ttc),eur(x.plafond),eur(x.ttc-x.plafond),`<div class="row"><button class="btn s p" data-a="ok" data-k="ex" data-id="${x.id}">Rembourser ${eur(x.ttc)}</button><button class="btn s g" data-a="exPlaf" data-id="${x.id}">Plafonner à ${eur(x.plafond)}</button><button class="btn s g" data-a="ko" data-k="ex" data-id="${x.id}">Refuser</button></div>`]),{empty:'Aucun repas au-delà du plafond.'})}</section>`;
 
 V.planning=()=>{
   const m=me(),mem=U.role==='rh'?S.emps:[m,...team(m.id)],mo=U.month,a=mo+'-01',b=monthEnd(mo),days=[];
@@ -914,16 +948,19 @@ V.secemp=()=>head('Salariés · vue sécurité','Accès limité à ce qui sert l
 
 /* ---------- Indicateurs RH ---------- */
 // Historique janvier → novembre : données fictives générées pour la démonstration
-const IND_CONG=[1.5,2,1,2.5,3,1.5,4,9.5,1,2.5,1.5]; // congés, RTT et absences autorisées par salarié et par mois
+const IND_CONG=[2,2.5,1.5,3,4,2,5,12,1.5,3,2]; // congés, RTT et absences autorisées par salarié et par mois
 const IND_ABS=[0.5,0.62,0.31,0.24,0.16,0.12,0.04,0.08,0.42,0.6,0.35]; // jours d'arrêt par salarié et par mois
 const indHash=s=>[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))%997,7);
 const finTheo=m=>{const f=monthEnd(m);return f>TODAY?TODAY:f};
 function indData(){
   const all=S.emps,eff=all.length,mois=Array.from({length:+TODAY.slice(5,7)},(_,i)=>`2026-${String(i+1).padStart(2,'0')}`);
-  const cible=S.indCible||4,hj=7;
+  const cible=S.indCible||4,hj=CV().hj,hor=all.filter(e=>e.temps!=='Forfait jours'),cad=all.filter(e=>e.temps==='Forfait jours');
   let cum=0,cumT=0;
-  // Par salarié : jours de présence = jours ouvrés − congés et absences ; travaillé ≈ présence × 7 h (± heures sup., feuilles en retard)
-  const heures=mois.map((m,i)=>{const j=workDays(m+'-01',finTheo(m));const parSal=all.map(e=>{const ab=Math.min(j,Math.round((IND_CONG[i]+IND_ABS[i])*(0.5+(indHash(m+e.id)%11)/10)*2)/2),pres=j-ab;return {e,ab,pres,h:Math.round(pres*hj*(0.97+(indHash(e.id+m)%8)/100)*2)/2}});const h=parSal.reduce((a,x)=>a+x.h,0),t=parSal.reduce((a,x)=>a+x.pres,0)*hj,ab=parSal.reduce((a,x)=>a+x.ab,0);cum+=h;cumT+=t;return {mois:m,h,t,ab,cum,cumT,ps:h/eff,parSal}});
+  // Par salarié : jours de présence = jours ouvrés − congés et absences ; travaillé ≈ présence × 8 h (± heures sup., feuilles en retard). Heures : salariés horaires seulement
+  const heures=mois.map((m,i)=>{const j=workDays(m+'-01',finTheo(m));const parSal=all.map(e=>{const ab=Math.min(j,Math.round((IND_CONG[i]+IND_ABS[i])*(0.5+(indHash(m+e.id)%11)/10)*2)/2),pres=j-ab;return {e,ab,pres,h:Math.round(pres*hj*(0.97+(indHash(e.id+m)%8)/100)*2)/2}});const ph=parSal.filter(x=>hor.includes(x.e)),h=ph.reduce((a,x)=>a+x.h,0),t=ph.reduce((a,x)=>a+x.pres,0)*hj,ab=ph.reduce((a,x)=>a+x.ab,0);cum+=h;cumT+=t;return {mois:m,h,t,ab,cum,cumT,ps:hor.length?h/hor.length:0,parSal}});
+  // Forfait jours : jours travaillés, reste du forfait et repos à poser d'ici la fin de l'année
+  const rest=workDays(addDays(TODAY,1),'2026-12-31');
+  const forfait=cad.map(e=>{const trav=heures.reduce((a,m)=>a+m.parSal.find(x=>x.e===e).pres,0),pl=CV().forfait,poses=S.lv.filter(l=>l.emp===e.id&&['validee','annulation'].includes(l.status)&&TYPES[l.type].abs&&l.end>TODAY&&l.start<='2026-12-31').reduce((a,l)=>a+(l.half?0.5:workDays(l.start>TODAY?l.start:addDays(TODAY,1),l.end<'2026-12-31'?l.end:'2026-12-31')),0),repos=Math.max(0,rest-(pl-trav));return {e,trav,pl,reste:pl-trav,poses,repos,niv:trav>pl?'ko':repos>poses?'wait':'ok'}});
   let ca=0;
   const abs=mois.map((m,i)=>{const j=Math.round(IND_ABS[i]*eff*2)/2;ca+=j;return {mois:m,j,cps:ca/eff,cib:cible*(i+1)/12}});
   const jt=mois.reduce((a,m)=>a+workDays(m+'-01',finTheo(m))*eff,0);
@@ -936,7 +973,7 @@ function indData(){
   const bud=S.budgets||{Formation:30000,'Frais de déplacement':15000};
   const fo={p:'Formation',b:bud.Formation,r:8350+S.form.filter(f=>f.status==='realisee').reduce((a,f)=>a+f.cout,0),e:2600+S.form.filter(f=>f.status==='acceptee').reduce((a,f)=>a+f.cout,0)};
   const fr={p:'Frais de déplacement',b:bud['Frais de déplacement'],r:9874.6+S.ex.filter(x=>x.status==='controlee').reduce((a,x)=>a+x.montant,0),e:S.ex.filter(x=>['soumise','validee'].includes(x.status)).reduce((a,x)=>a+x.montant,0)};
-  return {eff,mois,cible,heures,abs,ca,ps:ca/eff,taux:ca/jt*100,proj:ca/eff*12/mois.length,cibDate:cible*mois.length/12,parSvc,codes:Object.values(codes).sort((a,b)=>a.code.localeCompare(b.code)),concernes,ajour,renouv,formes,hForm:Math.round(eff*15.5),budgets:[fo,fr]};
+  return {eff,hor,cad,rest,forfait,mois,cible,heures,abs,ca,ps:ca/eff,taux:ca/jt*100,proj:ca/eff*12/mois.length,cibDate:cible*mois.length/12,parSvc,codes:Object.values(codes).sort((a,b)=>a.code.localeCompare(b.code)),concernes,ajour,renouv,formes,hForm:Math.round(eff*15.5),budgets:[fo,fr]};
 }
 const MC=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
 const mc=m=>MC[+m.slice(5,7)-1];
@@ -969,11 +1006,16 @@ V.rhind=()=>{
    <div class="i32">${indChart('line',D.abs.map(a=>({m:a.mois,v:a.cps,ref:a.cib,tip:`${mc(a.mois)} · réalisé ${fr1(a.cps,2)} j · cible ${fr1(a.cib,2)} j`})),'j',{t:'Jours d’absence par salarié, cumul depuis janvier',reel:'Réalisé',ref:`Trajectoire cible (${fr1(D.cible)} j/an)`,alertAbove:true})}
    <div><h3>Par service</h3>${tbl(['Service','#Effectif','#Jours','#J / salarié','Cible'],D.parSvc.map(s=>[esc(s.s),s.n,fr1(s.j),fr1(s.ps,2),s.ps>D.cibDate?stat('wait','Au-dessus'):stat('ok','Conforme')]),{cls:''})}<p class="hint">Comparé à la trajectoire de la cible à date. Aucun détail nominatif n’est affiché.</p></div></div>
   </section>
-  <section class="card isec"><div class="ititle"><h2>Heures travaillées</h2><div class="row">${[['mensuel','Mensuel'],['cumul','Cumul']].map(([k,l])=>`<button class="btn s ${(U.indH||'mensuel')===k?'p':'g'}" data-a="indH" data-k="${k}" aria-pressed="${(U.indH||'mensuel')===k}">${l}</button>`).join('')}</div></div>
-   ${(U.indH||'mensuel')==='mensuel'?indChart('bars',D.heures.map(m=>({m:m.mois,v:m.h,ref:m.t,tip:`${fmtM(m.mois)} · travaillé ${Math.round(m.h).toLocaleString('fr-FR')} h · attendu ${Math.round(m.t).toLocaleString('fr-FR')} h (${fr1(m.ab)} j de congés et absences déduits)`})),'h',{W:1100,t:'Heures travaillées par mois',reel:'Travaillé',ref:'Attendu (jours de présence × 7 h)'}):indChart('line',D.heures.map(m=>({m:m.mois,v:m.cum,ref:m.cumT,tip:`${mc(m.mois)} · travaillé ${Math.round(m.cum).toLocaleString('fr-FR')} h · attendu ${Math.round(m.cumT).toLocaleString('fr-FR')} h`})),'h',{W:1100,t:'Heures travaillées, cumul depuis janvier',reel:'Travaillé',ref:'Attendu',alertAbove:false})}
-   <p class="hint" style="margin:0">Travaillé : heures des feuilles de temps soumises ou validées, formation comprise. Attendu : jours ouvrés hors congés, RTT, absences autorisées et arrêts validés, × 7 h.</p>
+  <section class="card isec"><div class="ititle"><h2>Heures travaillées · salariés horaires (${D.hor.length})</h2><div class="row">${[['mensuel','Mensuel'],['cumul','Cumul']].map(([k,l])=>`<button class="btn s ${(U.indH||'mensuel')===k?'p':'g'}" data-a="indH" data-k="${k}" aria-pressed="${(U.indH||'mensuel')===k}">${l}</button>`).join('')}</div></div>
+   ${(U.indH||'mensuel')==='mensuel'?indChart('bars',D.heures.map(m=>({m:m.mois,v:m.h,ref:m.t,tip:`${fmtM(m.mois)} · travaillé ${Math.round(m.h).toLocaleString('fr-FR')} h · attendu ${Math.round(m.t).toLocaleString('fr-FR')} h (${fr1(m.ab)} j de congés et absences déduits)`})),'h',{W:1100,t:'Heures travaillées par mois',reel:'Travaillé',ref:`Attendu (jours de présence × ${num(CV().hj)} h)`}):indChart('line',D.heures.map(m=>({m:m.mois,v:m.cum,ref:m.cumT,tip:`${mc(m.mois)} · travaillé ${Math.round(m.cum).toLocaleString('fr-FR')} h · attendu ${Math.round(m.cumT).toLocaleString('fr-FR')} h`})),'h',{W:1100,t:'Heures travaillées, cumul depuis janvier',reel:'Travaillé',ref:'Attendu',alertAbove:false})}
+   <p class="hint" style="margin:0">Travaillé : heures des feuilles de temps soumises ou validées, formation comprise. Attendu : jours ouvrés hors congés, RTT, absences autorisées et arrêts validés, × ${num(CV().hj)} h. Les cadres au forfait jours sont suivis en jours, ci-dessous.</p>
    <div class="row idet"><h3>Heures travaillées par salarié</h3><select aria-label="Mois affiché" data-ch="indM" style="width:auto">${D.mois.map(m=>`<option value="${m}"${m===mDet?' selected':''}>${fmtM(m)}</option>`).join('')}</select><button class="btn s g" data-a="indCsv">${dlLabel()} l’export CSV</button></div>
-   ${tbl(['Salarié','Service',`#${mc(mDet)} (h)`,'#Cumul 2026 (h)'],S.emps.map(e=>[esc(e.nom+' '+e.prenom),esc(e.service),fr1(hDet.parSal.find(x=>x.e===e).h),Math.round(cumSal(e)).toLocaleString('fr-FR')]))}
+   ${tbl(['Salarié','Service',`#${mc(mDet)} (h)`,'#Cumul 2026 (h)'],D.hor.map(e=>[esc(e.nom+' '+e.prenom),esc(e.service),fr1(hDet.parSal.find(x=>x.e===e).h),Math.round(cumSal(e)).toLocaleString('fr-FR')]))}
+  </section>
+  <section class="card isec"><div class="ititle"><h2>Forfait jours · cadres (${D.cad.length})</h2><span class="hint">Jours travaillés déclarés, comparés au forfait de ${CV().forfait} jours de la convention</span></div>
+   <div class="ifig"><div><span>Moyenne par cadre</span><b>${fr1(D.forfait.reduce((a,x)=>a+x.trav,0)/(D.cad.length||1))} j</b></div><div><span>Forfait annuel</span><b>${CV().forfait} j</b></div><div><span>Jours ouvrés restants en 2026</span><b>${D.rest} j</b></div><div><span>Repos à planifier</span><b>${D.forfait.filter(x=>x.niv!=='ok').length} cadre(s)</b></div></div>
+   ${tbl(['Cadre','Service','Jours travaillés','#Reste du forfait (j)','#Repos à poser d’ici fin 2026 (j)','#Déjà posés (j)','Statut'],D.forfait.map(x=>[esc(x.e.nom+' '+x.e.prenom),esc(x.e.service),`<div class="jcell">${jauge(x.trav,0,x.pl)}<span>${fr1(x.trav)} j</span></div>`,fr1(x.reste),fr1(x.repos),fr1(x.poses),stat(x.niv,{ok:'Dans le forfait',wait:'Repos à planifier',ko:'Forfait dépassé'}[x.niv])]),{cls:''})}
+   <p class="hint" style="margin:0">Repos à poser = jours ouvrés restants − reste du forfait : jours de repos que le cadre doit prendre pour ne pas dépasser ${CV().forfait} jours. « Repos à planifier » : les congés déjà posés n’y suffisent pas.</p>
   </section>
   <div class="two">
    <section class="card isec"><div class="ititle"><h2>Formation</h2></div>
@@ -987,24 +1029,23 @@ V.rhind=()=>{
     <p class="hint">Formation : demandes acceptées (engagé) et réalisées. Frais : notes validées par le manager (engagé) et contrôlées par les RH (réalisé).</p>
    </section>
   </div>
-  <section class="card isec"><div class="ititle"><h2>Paramètres des indicateurs</h2></div>
-   <div class="form"><div><label for="indCible">Cible d’absentéisme (jours / salarié / an)</label><input id="indCible" type="number" min="0.5" step="0.5" value="${D.cible}" data-ch="indCible"></div><div><label>Heures attendues par jour de présence</label><input type="number" value="7" disabled></div><div><label>Absences comptées</label><input value="Arrêt maladie" disabled></div></div>
-  </section>`;
+  <p class="hint" style="margin-top:20px">Convention : ${num(CV().hj)} h par jour · forfait de ${CV().forfait} jours pour les cadres · cible d’absentéisme de ${fr1(D.cible)} j par salarié et par an (arrêts maladie). <button class="btn s g" data-a="go" data-v="conv">Modifier la convention</button></p>`;
 };
 
 /* ---------- Navigation ---------- */
 const PERSO=[['home','Accueil'],['actus','Actualités'],['temps','Feuilles de temps'],['absences','Congés et absences'],['monplanning','Mon planning'],['frais','Notes de frais'],['docs','Mes documents'],['mesform','Mes formations'],['dossier','Mon dossier'],['entretien','Mon entretien']];
 const SEC=[['secdash','Tableau de bord'],['fie','Fiches d’exposition'],['habil','Formations et habilitations'],['secemp','Salariés'],['ssrparam','Paramètres SSR']];
 const MAN=[['valid','Validations'],['planning','Planning équipe'],['equipe','Mon équipe']];
-const RHN=[['rhdash','Tableau de bord'],['rhind','Indicateurs'],['salaries','Salariés'],['valid','Validations et contrôles'],['planning','Planning'],['prepaie','Préparation paie'],['rhent','Entretiens annuels'],['formation','Formation'],['rhdocs','Documents et signature'],['habil','Formations et habilitations'],['ssrparam','Paramètres SSR'],['rhcom','Communication interne']];
-const ACCESS=()=>({sal:PERSO,man:[...MAN,...PERSO],rh:[...RHN,...PERSO],sec:[...SEC,...PERSO]});
-const DEFV={sal:'home',man:'valid',rh:'rhdash',sec:'secdash'};
+const RHN=[['rhdash','Tableau de bord'],['rhind','Indicateurs'],['conv','Convention d’entreprise'],['salaries','Salariés'],['valid','Validations et contrôles'],['planning','Planning'],['prepaie','Préparation paie'],['rhent','Entretiens annuels'],['formation','Formation'],['rhdocs','Documents et signature'],['habil','Formations et habilitations'],['ssrparam','Paramètres SSR'],['rhcom','Communication interne']];
+const DIRN=[['valid','Dérogations à valider']];
+const ACCESS=()=>({sal:PERSO,man:[...MAN,...PERSO],rh:[...RHN,...PERSO],sec:[...SEC,...PERSO],dir:[...DIRN,...PERSO]});
+const DEFV={sal:'home',man:'valid',rh:'rhdash',sec:'secdash',dir:'valid'};
 function render(){
   if(!ACCESS()[U.role].some(([v])=>v===U.view))U.view=DEFV[U.role];
   $('#roles').innerHTML=Object.keys(ROLES).map(k=>`<button data-a="role" data-r="${k}" aria-pressed="${U.role===k}">${ROLES[k].l}<small>${esc(nm(ROLES[k].u))}</small></button>`).join('');
   const n=pendN(),e=me(),sg=S.docs.filter(d=>curSigner(d)===e.id).length,nu=unread(e);
   const grp=(t,a)=>`<div class="g">${t}</div>`+a.map(([v,l])=>`<button data-a="go" data-v="${v}"${U.view===v?' aria-current="page"':''}>${l}${v==='valid'&&n?`<span class="cnt">${n}</span>`:''}${v==='docs'&&sg?`<span class="cnt">${sg}</span>`:''}${v==='actus'&&nu?`<span class="cnt">${nu}</span>`:''}</button>`).join('');
-  $('#nav').innerHTML=(U.role==='man'?grp('Mon équipe',MAN):'')+(U.role==='rh'?grp('Administration RH',RHN):'')+(U.role==='sec'?grp('Santé, sécurité, radioprotection',SEC):'')+grp('Mon espace',PERSO);
+  $('#nav').innerHTML=(U.role==='man'?grp('Mon équipe',MAN):'')+(U.role==='rh'?grp('Administration RH',RHN):'')+(U.role==='sec'?grp('Santé, sécurité, radioprotection',SEC):'')+(U.role==='dir'?grp('Direction',DIRN):'')+grp('Mon espace',PERSO);
   $('#main').innerHTML=(V[U.view]||V.home)()+'<p class="demo">Prototype de démonstration · données fictives · date simulée : vendredi 27/11/2026.</p>';
   if(U.focus){const f=document.getElementById(U.focus);if(f){f.focus();const v=f.value;try{f.setSelectionRange(v.length,v.length)}catch(x){}}U.focus=null}
   save();
@@ -1017,7 +1058,7 @@ const A={
   budEdit:()=>{U.budEdit=1;render()},
   budCancel:()=>{U.budEdit=0;render()},
   budSave:()=>{const v=[0,1].map(i=>+$('#bud'+i).value);if(v.some(x=>!(x>=0)))return toast('Montants invalides');S.budgets={Formation:v[0],'Frais de déplacement':v[1]};U.budEdit=0;render();toast('Budgets enregistrés')},
-  indCsv:()=>{const D=indData(),rows=[['Nom','Prénom','Service',...D.mois.map(fmtM),'Cumul'],...S.emps.map(e=>{const h=D.heures.map(m=>m.parSal.find(x=>x.e===e).h);return [e.nom,e.prenom,e.service,...h.map(x=>fr1(x,2)),fr1(h.reduce((a,b)=>a+b,0),2)]})];saveBlob('heures-travaillees-2026.csv',new Blob(['\ufeff'+rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(';')).join('\n')],{type:'text/csv;charset=utf-8'}))},
+  indCsv:()=>{const D=indData(),rows=[['Nom','Prénom','Service',...D.mois.map(fmtM),'Cumul'],...D.hor.map(e=>{const h=D.heures.map(m=>m.parSal.find(x=>x.e===e).h);return [e.nom,e.prenom,e.service,...h.map(x=>fr1(x,2)),fr1(h.reduce((a,b)=>a+b,0),2)]})];saveBlob('heures-travaillees-2026.csv',new Blob(['\ufeff'+rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(';')).join('\n')],{type:'text/csv;charset=utf-8'}))},
   close:()=>{U.forceLock=0;closeModal()},
   reset:()=>{S=seed();U.tsNew=null;U.lvDraft=U.exDraft=U.err=null;closeModal();render();toast('Démo réinitialisée')},
   role:d=>{U.role=d.r;closeModal();go(DEFV[d.r])},
@@ -1034,7 +1075,7 @@ const A={
     const m=me().id;
     if(d.k==='ts'){const t=S.ts.find(x=>x.id===d.id);t.status='validee';t.by=m}
     if(d.k==='lv'){const l=S.lv.find(x=>x.id===d.id);l.status=l.status==='annulation'?'annulee':'validee';l.by=m}
-    if(d.k==='ex'){const x=S.ex.find(y=>y.id===d.id);x.status=x.status==='validee'?'controlee':(U.role==='rh'?'controlee':'validee')}
+    if(d.k==='ex'){const x=S.ex.find(y=>y.id===d.id);if(x.val==='dir'&&x.status==='soumise'){x.montant=x.ttc;x.status='validee';x.comment='Dépassement accordé par la Direction'}else x.status=x.status==='validee'?'controlee':(U.role==='rh'?'controlee':'validee')}
     if(d.k==='fo'){S.form.find(x=>x.id===d.id).status='favorable'}
     closeModal();render();toast('Validé');
   },
@@ -1046,7 +1087,8 @@ const A={
     if(d.k==='fo'){const f=S.form.find(x=>x.id===d.id);f.status='defavorable';f.comment=v}
     toast('Refus envoyé avec votre commentaire');
   }),
-  exAll:d=>{S.ex.filter(x=>x.emp===d.e&&(x.status==='soumise'||(U.role==='rh'&&x.status==='validee'))).forEach(x=>{x.status=U.role==='rh'?'controlee':'validee'});render();toast('Notes de frais traitées')},
+  exPlaf:d=>{const x=S.ex.find(y=>y.id===d.id);x.montant=x.plafond;x.status='validee';x.comment=`Remboursé au plafond de ${eur(x.plafond)} par la Direction`;render();toast('Frais validé au plafond')},
+  exAll:d=>{const ids=pend().ex.map(x=>x.id);S.ex.filter(x=>x.emp===d.e&&ids.includes(x.id)).forEach(x=>{x.status=U.role==='rh'?'controlee':'validee'});render();toast('Notes de frais traitées')},
   lvCancel:d=>{const l=S.lv.find(x=>x.id===d.id);l.status=l.status==='attente'?'annulee':'annulation';render();toast(l.status==='annulee'?'Demande annulée':'Annulation envoyée au manager')},
   exSub:()=>{const e=me(),b=S.ex.filter(x=>x.emp===e.id&&x.status==='brouillon');b.forEach(x=>x.status='soumise');render();toast(`${b.length} frais soumis à ${boss(e)}`)},
   exDel:d=>{S.ex=S.ex.filter(x=>x.id!==d.id);render()},
@@ -1117,7 +1159,7 @@ const A={
     ${fs('Informations personnelles')}<div><label for="f_civ">Civilité</label><select id="f_civ" name="civilite">${opts(['Mme','M.'],e.civilite)}</select></div>${inp('prenom','Prénom',{req:1})}${inp('nom','Nom',{req:1})}${inp('naissance','Date de naissance',{t:'date'})}${inp('nationalite','Nationalité')}${inp('tel','Téléphone personnel',{t:'tel'})}${inp('emailPerso','E-mail personnel',{t:'email'})}${inp('adresse','Adresse',{full:1})}${inp('urgence','Contact d\'urgence',{full:1})}
     ${fs('Banque et sécurité sociale')}${inp('iban','IBAN',{v:fmtIban(e.iban),ph:'FR76 …'})}${inp('bic','BIC')}${inp('nir','N° de sécurité sociale (avec la clé)',{v:fmtNir(e.nir)})}
     ${fs('Informations professionnelles')}${inp('mat','NNI',{req:1})}${inp('fonction','Fonction',{req:1})}${inp('service','Service',{req:1})}${inp('site','Site',{req:1})}
-    <div><label for="f_mg">Manager</label><select id="f_mg" name="manager"><option value="">Aucun</option>${opts(S.emps.filter(x=>x.id!==e.id).map(x=>[x.id,x.prenom+' '+x.nom]),e.manager)}</select></div><div><label for="f_c">Contrat</label><select id="f_c" name="contrat">${opts(['CDI','CDD','Alternance','Stage'],e.contrat)}</select></div>${inp('entree','Date d\'entrée',{t:'date',req:1})}${inp('finCdd','Fin de CDD',{t:'date'})}<div><label for="f_t">Temps de travail</label><select id="f_t" name="temps">${opts(['Forfait jours','35 h','37 h 30'],e.temps)}</select></div>${inp('salaire','Salaire brut annuel (€)',{t:'number'})}${inp('email','E-mail professionnel',{t:'email',full:1})}
+    <div><label for="f_mg">Manager</label><select id="f_mg" name="manager"><option value="">Aucun</option>${opts(S.emps.filter(x=>x.id!==e.id).map(x=>[x.id,x.prenom+' '+x.nom]),e.manager)}</select></div><div><label for="f_c">Contrat</label><select id="f_c" name="contrat">${opts(['CDI','CDD','Alternance','Stage'],e.contrat)}</select></div>${inp('entree','Date d\'entrée',{t:'date',req:1})}${inp('finCdd','Fin de CDD',{t:'date'})}<div><label for="f_t">Temps de travail</label><select id="f_t" name="temps">${opts([['Forfait jours','Forfait jours ('+CV().forfait+' j/an)'],['Horaire','Horaire ('+num(CV().hj)+' h/jour)']],e.temps)}</select></div>${inp('salaire','Salaire brut annuel (€)',{t:'number'})}${inp('email','E-mail professionnel',{t:'email',full:1})}
     ${fs('Compétences et habilitations')}<div class="full"><label for="f_cp">Compétences (une par ligne : compétence ; niveau de 1 à 4)</label><textarea id="f_cp" name="comp">${esc(e.comp.map(c=>c.join(' ; ')).join('\n'))}</textarea></div><div class="full hint">Les formations, aptitudes et titres se gèrent dans « Formations et habilitations ».</div>
     <div class="full row end"><button type="button" class="btn" data-a="${d.id?'empView':'close'}" data-id="${esc(e.id)}">Annuler</button><button class="btn a">Enregistrer</button></div></form>`,true)},
   phDel:()=>{U.photoTmp='';$('#phBox').innerHTML=avatar({prenom:$('#f_prenom').value,nom:$('#f_nom').value,photo:''},88)},
@@ -1170,6 +1212,7 @@ const CH={
 };
 
 const FORMS={
+  conv:(f)=>{const v={hj:+f.hj,forfait:+f.forfait,tt:+f.tt,midi:+f.midi,soir:+f.soir},ko=[];if(!(v.hj>0&&v.hj<=12))ko.push('heures par jour');if(!(Number.isInteger(v.forfait)&&v.forfait>0&&v.forfait<=218))ko.push('forfait jours (218 maximum)');if(!(v.tt>=0&&v.tt<=5))ko.push('télétravail');if(!(v.midi>=0&&v.soir>=0))ko.push('plafonds de repas');if(!(+f.cible>0))ko.push('cible');if(ko.length)return toast('Valeur invalide : '+ko.join(', '));S.conv=v;S.indCible=+f.cible;render();toast('Convention enregistrée : elle s’applique aux prochaines demandes')},
   ask:(f,el)=>{const cb=U.askCb;closeModal();cb(f.v.trim());render()},
   lv:(f)=>{
     const e=me();f.end=f.end||f.start;if(f.half&&f.start!==f.end)f.half='';
@@ -1184,10 +1227,13 @@ const FORMS={
     const c=cnt(e);
     if(f.type==='CP'&&n>c.cp.solde-c.cp.att)m.push(`Solde de congés insuffisant : ${num(c.cp.solde-c.cp.att)} j disponibles, ${num(n)} j demandés.`);
     if(f.type==='RTT'&&n>c.rtt.solde-c.rtt.att)m.push(`Solde de RTT insuffisant : ${num(c.rtt.solde-c.rtt.att)} j disponibles.`);
-    if(f.type==='TT'&&f.start&&f.end>=f.start){const wk={};for(let d=f.start;d<=f.end;d=addDays(d,1))if(isWork(d)){const w=monday(d);wk[w]=(wk[w]||0)+(f.half?0.5:1)};Object.keys(wk).forEach(w=>{const ex=S.lv.filter(l=>l.emp===e.id&&l.type==='TT'&&live(l)&&l.start>=w&&l.start<=addDays(w,4)).reduce((a,l)=>a+lvDays(l),0);if(ex+wk[w]>2)m.push(`Semaine du ${fmtD(w)} : ${num(ex+wk[w])} j de télétravail, au-delà du plafond de 2 j.`)})}
+    // Convention : au-delà du plafond hebdomadaire de télétravail, validation par la Direction uniquement (motif obligatoire)
+    const dep=[];
+    if(f.type==='TT'&&f.start&&f.end>=f.start){const wk={};for(let d=f.start;d<=f.end;d=addDays(d,1))if(isWork(d)){const w=monday(d);wk[w]=(wk[w]||0)+(f.half?0.5:1)};Object.keys(wk).forEach(w=>{const ex=S.lv.filter(l=>l.emp===e.id&&l.type==='TT'&&live(l)&&l.start>=w&&l.start<=addDays(w,4)).reduce((a,l)=>a+lvDays(l),0);if(ex+wk[w]>CV().tt)dep.push(`semaine du ${fmtD(w)} : ${num(ex+wk[w])} j`)})}
+    if(dep.length&&!f.motif.trim())m.push(`Au-delà de ${num(CV().tt)} j de télétravail par semaine (${dep.join(', ')}) : indiquez le motif, la demande sera validée par la Direction.`);
     if(m.length){U.err={f:'lv',m};render();return}
-    S.lv.push({id:uid('A'),emp:e.id,type:f.type,start:f.start,end:f.end,half:f.half,status:'attente',motif:f.motif.trim()});
-    U.lvDraft=null;U.err=null;render();toast(`Demande envoyée à ${boss(e)}`);
+    S.lv.push({id:uid('A'),emp:e.id,type:f.type,start:f.start,end:f.end,half:f.half,status:'attente',motif:f.motif.trim(),...(dep.length?{val:'dir'}:{})});
+    U.lvDraft=null;U.err=null;render();toast(dep.length?'Plafond de télétravail dépassé : demande transmise à la Direction':`Demande envoyée à ${boss(e)}`);
   },
   ex:(f,el)=>{
     const e=me(),ty=U.exType,m=[],file=el.querySelector('input[type=file]'),jn=file&&file.files[0]?file.files[0].name:'';
@@ -1195,11 +1241,13 @@ const FORMS={
     let x={id:uid('X'),emp:e.id,type:ty,proj:f.proj,justif:jn,status:'brouillon'};
     if(ty==='Transport'){if(!f.mois)m.push('Indiquez le mois.');const v=+f.ttc;if(!(v>0))m.push('Indiquez le prix de l\'abonnement.');Object.assign(x,{date:f.mois+'-01',ttc:v,montant:r2(v*.5),desc:'Abonnement transports en commun, '+(f.mois?fmtM(f.mois):'')});if(S.ex.some(y=>y.emp===e.id&&y.type==='Transport'&&y.date===f.mois+'-01'&&y.status!=='refusee'))m.push('Un abonnement est déjà saisi pour ce mois.')}
     else if(ty==='IK'){const k=+f.km,cv=+f.cv;if(!(k>0))m.push('Indiquez la distance.');Object.assign(x,{date:f.date,km:k,cv,ttc:0,montant:r2(k*IK[cv]),desc:f.desc.trim()})}
-    else{const v=+f.ttc;if(!(v>0))m.push('Indiquez un montant.');Object.assign(x,{date:f.date,ttc:v,montant:v,desc:f.desc.trim()})}
+    else{const v=+f.ttc;if(!(v>0))m.push('Indiquez un montant.');Object.assign(x,{date:f.date,ttc:v,montant:v,desc:f.desc.trim()});
+      // Repas : remboursé jusqu'au plafond de la convention ; au-delà, la Direction décide (motif obligatoire)
+      if(ty==='Repas'){x.repas=f.repas==='soir'?'soir':'midi';x.plafond=plafOf(x);if(v>x.plafond){x.val='dir';x.montant=x.plafond;if(!f.desc.trim())m.push(`Montant supérieur au plafond de ${eur(x.plafond)} : précisez le motif dans la description.`)}}}
     if(x.date>TODAY)m.push('La date ne peut pas être dans le futur.');
     if(ty!=='IK'&&!jn)m.push('Joignez un justificatif (photo du ticket ou PDF).');
     if(m.length){U.err={f:'ex',m};render();return}
-    S.ex.push(x);U.exDraft=null;U.err=null;render();toast(`Frais ajouté : ${eur(x.montant)} remboursables`+(PLAF[ty]&&x.ttc>PLAF[ty]?' (au-delà du plafond, signalé au manager)':''));
+    S.ex.push(x);U.exDraft=null;U.err=null;render();toast(x.val==='dir'?`Au-delà du plafond de ${eur(x.plafond)} : ${eur(x.montant)} retenus, la Direction décidera du dépassement`:`Frais ajouté : ${eur(x.montant)} remboursables`+(plafOf(x)&&x.ttc>plafOf(x)?' (au-delà du plafond, signalé au manager)':''));
   },
   perso:(f)=>{const e=me();if((f.iban||'').trim()&&!ibanOk(f.iban)){toast('IBAN invalide : vérifiez la saisie');return}const labs={adresse:'Adresse',tel:'Téléphone',urgence:'Contact d\'urgence',iban:'IBAN'};let n=0;Object.keys(labs).forEach(k=>{const v=(f[k]||'').trim();if(v&&v!==e[k]){S.chg=S.chg.filter(c=>!(c.emp===e.id&&c.field===k&&c.status==='attente'));S.chg.push({id:uid('C'),emp:e.id,field:k,lib:labs[k],old:e[k],val:v,status:'attente',date:TODAY});n++}});render();toast(n?`${n} modification(s) envoyée(s) aux RH`:'Aucune modification')},
   fo:(f)=>{const e=me();S.form.push({id:uid('F'),emp:e.id,titre:f.titre.trim(),org:f.org.trim()||'À définir',cout:+f.cout||0,obj:f.obj.trim(),status:'demandee',src:'Demande',date:TODAY});render();toast(`Demande envoyée à ${boss(e)}`)},

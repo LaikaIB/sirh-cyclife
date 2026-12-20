@@ -1,0 +1,42 @@
+@use '../../../styles/variables' as v;
+
+.convention {
+  &__blocs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+    gap: 1.25rem;
+    h2 {
+      margin-bottom: 0.75rem;
+    }
+    .hint {
+      margin: 0.3rem 0 0;
+    }
+  }
+
+  fieldset {
+    margin-top: 1rem;
+    border: 1px solid v.$line;
+    border-radius: 8px;
+    padding: 0.6rem 0.8rem;
+    legend {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0 0.3rem;
+    }
+  }
+
+  &__case {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0.2rem 1.2rem 0.2rem 0;
+    font-weight: 400;
+  }
+
+  &__actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+  }
+}

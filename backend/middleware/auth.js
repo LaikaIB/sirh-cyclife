@@ -5,11 +5,13 @@ const jwt = require('jsonwebtoken');
 //   manager  : + validations et planning de son équipe directe
 //   rh       : administrateur RH, accès complet
 //   securite : responsable sécurité, accès limité aux données utiles à la prévention
+//   direction : valide les dérogations à la convention (télétravail, repas au-delà du plafond)
 const ROLES = {
   SALARIE: 'salarie',
   MANAGER: 'manager',
   RH: 'rh',
   SECURITE: 'securite',
+  DIRECTION: 'direction',
 };
 
 // --- Vérifie le token JWT envoyé dans l'en-tête "Authorization: Bearer <token>"
