@@ -13,8 +13,8 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0.75rem 1.5rem;
-  background: variables.$dark-blue;
-  border-bottom: 4px solid variables.$dark-orange;
+  background: variables.$primary;
+  border-bottom: 4px solid variables.$accent;
   color: #fff;
   .brand {
     display: flex;
@@ -27,7 +27,7 @@
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: variables.$dark-orange;
+    background: variables.$accent;
   }
   .brand-sub {
     font-weight: 400;
@@ -70,13 +70,13 @@
     display: block;
     padding: 0.5rem 0.6rem;
     border-radius: 8px;
-    color: variables.$dark-blue;
+    color: variables.$primary;
     text-decoration: none;
     &:hover {
       background: #e3ebf8;
     }
     &.active {
-      background: variables.$dark-blue;
+      background: variables.$primary;
       color: #fff;
     }
   }

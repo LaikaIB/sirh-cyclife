@@ -34,7 +34,7 @@ const SECTIONS = [
   [
     'Informations professionnelles',
     [
-      ['nni', 'NNI', 'text', null, true],
+      ['matricule', 'Matricule', 'text', null, true],
       ['fonction', 'Fonction'],
       ['contrat', 'Contrat', 'select', ['CDI', 'CDD', 'Alternance', 'Stage', 'Intérim']],
       ['date_entree', "Date d'entrée", 'date', null, true],
@@ -135,7 +135,7 @@ const FicheSalarie = () => {
       <div className="page-head">
         <div>
           <h1>{nouveau ? 'Nouveau salarié' : `${form.prenom || ''} ${form.nom || ''}`}</h1>
-          {!nouveau && <p>NNI {form.nni}</p>}
+          {!nouveau && <p>Matricule {form.matricule}</p>}
         </div>
         <Link to="/rh/salaries" className="btn btn--ghost">
           Retour à la liste

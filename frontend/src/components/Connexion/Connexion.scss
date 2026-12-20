@@ -5,8 +5,8 @@
   place-items: center;
   min-height: 100vh;
   padding: 1rem;
-  background: variables.$dark-blue;
-  border-top: 6px solid variables.$dark-orange;
+  background: variables.$primary;
+  border-top: 6px solid variables.$accent;
 }
 
 .connexion-card {
@@ -20,14 +20,14 @@
     align-items: center;
     gap: 0.5rem;
     margin-bottom: 1.5rem;
-    color: variables.$dark-blue;
+    color: variables.$primary;
     font-weight: 700;
   }
   .brand-dot {
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    background: variables.$dark-orange;
+    background: variables.$accent;
   }
   h1 {
     margin-bottom: 1.5rem;

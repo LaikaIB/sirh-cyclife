@@ -1,17 +1,19 @@
-# SIRH Cyclife Engineering
+# SIRH : maquette témoin
 
-Système d'information RH de Cyclife Engineering : temps, absences, frais, paie, dossier salarié, entretiens, documents signés, communication interne et suivi santé, sécurité, radioprotection.
+Système d'information RH générique, présenté pour une entreprise fictive (« Exemple SA ») : temps, absences, frais, paie, dossier salarié, entretiens, documents signés, communication interne et suivi santé, sécurité, radioprotection.
+
+Les noms, données et couleurs sont fictifs : pour un déploiement, adapter la palette (`frontend/src/styles/_variables.scss`, variables CSS de `docs/index.html`), le nom de l'entreprise et les paramètres de la convention.
 
 ## Technologies utilisées
 - Front : React.JS (Vite), SCSS
 - Back : Node.JS, Express
 - Base de données : PostgreSQL
-- Authentification : JWT (NNI + mot de passe)
+- Authentification : JWT (matricule + mot de passe)
 
 ## Structure du dépôt
 
 ```
-sirh-cyclife/
+sirh/
 ├── backend/            API Express
 │   ├── app.js          déclaration des routes /api/...
 │   ├── server.js       démarrage du serveur
@@ -29,7 +31,7 @@ sirh-cyclife/
 │   └── src/
 │       ├── components/ un dossier par écran (.jsx + .scss) ; _manager, _rh, _securite pour les écrans réservés
 │       ├── hooks/      useApi (chargement des données)
-│       ├── styles/     variables (charte EDF), reset, styles communs
+│       ├── styles/     variables (palette neutre à remplacer par la charte de l'entreprise), reset, styles communs
 │       └── utils/      authentification, formats
 └── docs/               maquette interactive (index.html) : référence fonctionnelle
 ```
@@ -37,14 +39,14 @@ sirh-cyclife/
 ## Installation
 
 ### Base de données
-1. Créer une base PostgreSQL (ex. `bd_sirh_cyclife`)
+1. Créer une base PostgreSQL (ex. `bd_sirh`)
 2. Configurer `backend/.env` (voir plus bas), puis depuis `backend/` : `npm run db:init`
    Ce script exécute `database/schema.sql` puis `database/seed.sql` (rôles, services, sites, catalogue des formations, paramètres SSR). **Il efface les données existantes.**
 
 ### Backend/
 1. Installer les dépendances : `npm install`
 2. Copier `.env.example` en `.env` et renseigner **JWT_SECRET** (chaîne longue et aléatoire) et les accès à la base (`DB_*` ou `DATABASE_URL`). Ne jamais versionner `.env`.
-3. Créer le premier compte RH : `npm run create-user -- <NNI> <Prénom> <Nom> rh <mot_de_passe>`
+3. Créer le premier compte RH : `npm run create-user -- <matricule> <Prénom> <Nom> rh <mot_de_passe>`
 4. Lancer le serveur : `npm run dev` (nodemon) ou `npm start` → http://localhost:3000/api/health
 
 ### Frontend/
@@ -107,7 +109,7 @@ Le temps de travail d'un salarié est `Forfait jours` (cadres) ou `Horaire`.
 - **Budgets** : budget annuel saisi par les RH (formation, frais de déplacement) ; engagé = demandes de formation acceptées et notes validées par le manager ; réalisé = formations réalisées et notes contrôlées par les RH.
 - **Forfait jours** : jours travaillés de chaque cadre, reste du forfait de 209 jours (proratisé en cas d'entrée ou de sortie), repos à poser d'ici la fin de l'année comparés aux congés déjà posés.
 - **Heures travaillées** (salariés horaires) : heures des feuilles de temps soumises ou validées (formation comprise), par mois et en cumul, comparées aux heures attendues : jours ouvrés hors congés, RTT, absences autorisées et arrêts validés × 8 h. L'écart révèle les feuilles manquantes ou les heures supplémentaires.
-- **Absentéisme** : jours ouvrés d'arrêt maladie validés par salarié, comparés à la cible Cyclife de 4 j/salarié/an (modifiable, comme les types d'absence comptés). Le détail est agrégé par service, sans données nominatives.
+- **Absentéisme** : jours ouvrés d'arrêt maladie validés par salarié, comparés à la cible de l'entreprise de 4 j/salarié/an (modifiable, comme les types d'absence comptés). Le détail est agrégé par service, sans données nominatives.
 
 ## Sécurité : points à traiter avant la mise en production
 - **Signature électronique** : le code SMS est simulé (`controllers/documentsController.js`, codes en mémoire, renvoyés par l'API hors production). Brancher un prestataire certifié eIDAS.

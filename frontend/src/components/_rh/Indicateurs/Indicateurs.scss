@@ -68,7 +68,7 @@
     }
     strong {
       font-size: 1.25rem;
-      color: v.$dark-blue;
+      color: v.$primary;
     }
   }
 
@@ -150,18 +150,18 @@
   &__valeur {
     margin-left: auto;
     font-weight: 700;
-    color: v.$dark-blue;
+    color: v.$primary;
   }
 
   &__puce-engage {
     height: 10px;
     border-radius: 2px;
-    background: v.$light-blue;
+    background: v.$secondary;
   }
   &__puce-prorata {
     width: 2px !important;
     height: 14px;
-    background: v.$dark-orange;
+    background: v.$accent;
   }
 
   &__jauge-cellule {

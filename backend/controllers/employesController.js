@@ -6,14 +6,14 @@ const { nirValide, nirCoherentNaissance, ibanValide, masquerIban, masquerNir } =
 // Colonnes visibles selon le profil (principe du moindre privilège)
 const COLONNES = {
   // Responsable sécurité : identité, poste, NIR (enregistrement dosimétrique). Ni salaire, ni RIB, ni coordonnées.
-  [ROLES.SECURITE]: ['id', 'nni', 'civilite', 'prenom', 'nom', 'date_naissance', 'nir', 'photo', 'fonction', 'service_id', 'site_id', 'manager_id', 'contrat', 'date_entree', 'fin_cdd'],
+  [ROLES.SECURITE]: ['id', 'matricule', 'civilite', 'prenom', 'nom', 'date_naissance', 'nir', 'photo', 'fonction', 'service_id', 'site_id', 'manager_id', 'contrat', 'date_entree', 'fin_cdd'],
   // Manager (sur son équipe directe) : poste et compétences
-  [ROLES.MANAGER]: ['id', 'nni', 'prenom', 'nom', 'photo', 'fonction', 'service_id', 'site_id', 'manager_id', 'contrat', 'date_entree', 'temps_travail', 'competences'],
+  [ROLES.MANAGER]: ['id', 'matricule', 'prenom', 'nom', 'photo', 'fonction', 'service_id', 'site_id', 'manager_id', 'contrat', 'date_entree', 'temps_travail', 'competences'],
 };
 
 // Champs modifiables par les RH, avec leur libellé pour l'historique
 const CHAMPS_RH = {
-  nni: 'NNI', civilite: 'Civilité', prenom: 'Prénom', nom: 'Nom', date_naissance: 'Date de naissance',
+  matricule: 'Matricule', civilite: 'Civilité', prenom: 'Prénom', nom: 'Nom', date_naissance: 'Date de naissance',
   nationalite: 'Nationalité', adresse: 'Adresse', telephone: 'Téléphone', email_perso: 'E-mail personnel',
   contact_urgence: "Contact d'urgence", iban: 'IBAN', bic: 'BIC', nir: 'N° de sécurité sociale',
   fonction: 'Fonction', service_id: 'Service', site_id: 'Site', manager_id: 'Manager', contrat: 'Contrat',
@@ -111,7 +111,7 @@ const normaliser = (body) => {
   });
   if (data.iban) data.iban = String(data.iban).replace(/\s/g, '').toUpperCase();
   if (data.nir) data.nir = String(data.nir).replace(/\s/g, '').toUpperCase();
-  if (data.nni) data.nni = String(data.nni).trim().toUpperCase();
+  if (data.matricule) data.matricule = String(data.matricule).trim().toUpperCase();
   if (data.competences) data.competences = JSON.stringify(data.competences);
   return data;
 };
@@ -119,8 +119,8 @@ const normaliser = (body) => {
 // --- CRÉATION (RH)
 const create = async (req, res) => {
   const data = normaliser(req.body);
-  if (!data.nni || !data.prenom || !data.nom || !data.date_entree) {
-    return res.status(400).json({ error: 'NNI, prénom, nom et date d\'entrée sont obligatoires.' });
+  if (!data.matricule || !data.prenom || !data.nom || !data.date_entree) {
+    return res.status(400).json({ error: 'Matricule, prénom, nom et date d\'entrée sont obligatoires.' });
   }
   const erreurs = controler(data);
   if (erreurs.length) return res.status(400).json({ error: erreurs.join(' '), erreurs });
@@ -136,7 +136,7 @@ const create = async (req, res) => {
     ]);
     return res.status(201).json({ id: result.rows[0].id });
   } catch (err) {
-    if (err.code === '23505') return res.status(409).json({ error: 'Ce NNI ou cet e-mail existe déjà.' });
+    if (err.code === '23505') return res.status(409).json({ error: 'Ce matricule ou cet e-mail existe déjà.' });
     console.error(err);
     return res.status(500).json({ error: 'Erreur lors de la création du salarié.' });
   }
@@ -165,7 +165,7 @@ const update = async (req, res) => {
     });
     return res.json({ message: 'Fiche enregistrée.', modifies });
   } catch (err) {
-    if (err.code === '23505') return res.status(409).json({ error: 'Ce NNI ou cet e-mail existe déjà.' });
+    if (err.code === '23505') return res.status(409).json({ error: 'Ce matricule ou cet e-mail existe déjà.' });
     console.error(err);
     return res.status(500).json({ error: 'Erreur lors de la modification.' });
   }

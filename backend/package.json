@@ -1,7 +1,7 @@
 {
-  "name": "sirh-cyclife-backend",
+  "name": "sirh-backend",
   "version": "0.1.0",
-  "description": "API du SIRH Cyclife Engineering",
+  "description": "API du SIRH Exemple SA",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

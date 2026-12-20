@@ -3,45 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SIRH Cyclife Engineering</title>
+<title>SIRH Exemple SA</title>
 <meta name="claude:search" content="Maquette interactive d’un SIRH (logiciel de gestion RH) avec profils salarié, manager, RH, responsable sécurité et direction. On y saisit feuilles de temps, congés, télétravail et notes de frais, on valide les demandes et on suit des indicateurs RH. Interface bleu marine et orange avec menu latéral, tableaux et graphiques.">
 <style>
-/* VOICE: outil interne du groupe EDF, sobre et institutionnel
-   IDEA: l'intranet d'un grand groupe énergéticien : bandeau bleu marine, accents orange
-   PICTURE: l'outil lui-même, ouvert en pleine tâche
-   COLOUR and TYPE: bleu EDF #001173, orange #FF560C, bleu clair #008AFF, vert #509E2F (palette vigicup) ; police EDF 2020 si installée, sinon Arial
-   LAYOUT: barre de rôle en haut, navigation à gauche, espace de travail large */
-:root{color-scheme:light dark;--edf:#001173;--orange:#ff560c;--bg:light-dark(#ffffff,#0b1330);--panel:light-dark(#f2f5fa,#111c42);--steel:light-dark(#d9e1ee,#26356a);--ink:light-dark(#001173,#e8edf8);--mute:light-dark(#4f5b7a,#a7b2cf);--line:light-dark(#dde3ec,#27366a);--acc:#ff560c;--ko:light-dark(#c8102e,#ff7a8a);--ok:light-dark(#2f7d1f,#8fdc6a);--wait:light-dark(#a24d00,#ffb066);--info:light-dark(#1057c8,#8db6ff)}
+/* Maquette témoin : palette et police neutres, à remplacer par la charte de l'entreprise
+   COULEURS : principale #0E5E6F (sarcelle), accent #F6AE2D (safran) ; police système
+   MISE EN PAGE : barre de rôle en haut, navigation à gauche, espace de travail large */
+:root{color-scheme:light dark;--brand:#0e5e6f;--orange:#f6ae2d;--bg:light-dark(#ffffff,#0c1a1d);--panel:light-dark(#f1f6f7,#12262a);--steel:light-dark(#d5e3e6,#24414a);--ink:light-dark(#0e3e48,#e6f0f1);--mute:light-dark(#4d6266,#a3b5b9);--line:light-dark(#dce7e9,#23393f);--acc:#f6ae2d;--ko:light-dark(#c8102e,#ff7a8a);--ok:light-dark(#2f7d1f,#8fdc6a);--wait:light-dark(#a24d00,#ffb066);--info:light-dark(#1057c8,#8db6ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'EDF 2020',Arial,Helvetica,sans-serif;overflow-x:clip}
-h1,h2,h3{color:var(--ink);font-family:'EDF 2020',Arial,Helvetica,sans-serif;line-height:1.1;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.1;margin:0}
 h1{font-size:clamp(24px,3vw,32px);text-wrap:balance}h2{font-size:19px}h3{font-size:16px}
 p{margin:0 0 8px}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:10px max(2vw,16px);background:var(--edf);color:#fff;border-bottom:4px solid var(--orange)}
-.brand{font:700 17px 'EDF 2020',Arial,Helvetica,sans-serif;display:flex;align-items:center;gap:10px;white-space:nowrap}
-.brand i{width:12px;height:12px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgb(254 88 21/.25)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:10px max(2vw,16px);background:var(--brand);color:#fff;border-bottom:4px solid var(--orange)}
+.brand{font:700 17px system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgb(246 174 45/.3)}
 .brand span{font-weight:500;opacity:.7}
 .roles{display:flex;gap:4px;background:rgb(255 255 255/.12);padding:4px;border-radius:10px;flex-wrap:wrap}
-.roles button{background:none;border:0;color:inherit;padding:6px 12px;border-radius:7px;font:600 14px 'EDF 2020',Arial,Helvetica,sans-serif;cursor:pointer;min-height:44px;text-align:left}
+.roles button{background:none;border:0;color:inherit;padding:6px 12px;border-radius:7px;font:600 14px system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;cursor:pointer;min-height:44px;text-align:left}
 .roles button small{display:block;opacity:.7;font-size:12px;font-weight:400}
-.roles button[aria-pressed=true]{background:#fff;color:var(--edf)}
+.roles button[aria-pressed=true]{background:#fff;color:var(--brand)}
 .top .sp{flex:1}
-.lnk{background:none;border:1px solid rgb(255 255 255/.4);color:inherit;border-radius:8px;padding:8px 12px;font:500 13px 'EDF 2020',Arial,Helvetica,sans-serif;cursor:pointer;min-height:40px}
+.lnk{background:none;border:1px solid rgb(255 255 255/.4);color:inherit;border-radius:8px;padding:8px 12px;font:500 13px system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;cursor:pointer;min-height:40px}
 .app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:calc(100vh - 66px)}
 nav{background:var(--panel);border-right:1px solid var(--line);padding:12px 10px}
 nav .g{font-size:12px;color:var(--mute);margin:14px 10px 6px;font-weight:600}
-nav button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;border:0;background:none;color:var(--ink);text-align:left;padding:9px 10px;border-radius:8px;font:500 14px 'EDF 2020',Arial,Helvetica,sans-serif;cursor:pointer;min-height:40px}
+nav button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;border:0;background:none;color:var(--ink);text-align:left;padding:9px 10px;border-radius:8px;font:500 14px system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;cursor:pointer;min-height:40px}
 nav button:hover{background:light-dark(#e3ebf8,#1a2757)}
 nav button[aria-current=page]{background:var(--ink);color:var(--bg)}
-.cnt{background:var(--orange);color:var(--edf);border-radius:99px;font-size:12px;padding:0 7px;line-height:20px;font-weight:600}
+.cnt{background:var(--orange);color:var(--brand);border-radius:99px;font-size:12px;padding:0 7px;line-height:20px;font-weight:600}
 main{padding:24px clamp(16px,3vw,40px) 64px;max-width:1240px;width:100%}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:20px}
 .head p{margin:6px 0 0;color:var(--mute)}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
 .two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
 .card{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
-.kpi .v{font:700 30px/1 'EDF 2020',Arial,Helvetica,sans-serif;margin:8px 0 6px;font-variant-numeric:tabular-nums}
+.kpi .v{font:700 30px/1 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;margin:8px 0 6px;font-variant-numeric:tabular-nums}
 .kpi .l{color:var(--mute);font-size:13px;font-weight:600}
 .kpi .d{color:var(--mute);font-size:13px}
 .kpi.alert{border-color:var(--orange);box-shadow:inset 4px 0 0 var(--orange)}
@@ -54,9 +52,9 @@ tfoot td{font-weight:600}
 .scroll{overflow-x:auto}
 .b{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid currentColor}
 .b-ok{color:var(--ok)}.b-wait{color:var(--wait)}.b-ko{color:var(--ko)}.b-mute{color:var(--mute)}.b-info{color:var(--info)}
-.btn{border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:8px;padding:9px 14px;font:600 14px 'EDF 2020',Arial,Helvetica,sans-serif;cursor:pointer;min-height:44px;white-space:nowrap}
+.btn{border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:8px;padding:9px 14px;font:600 14px system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;cursor:pointer;min-height:44px;white-space:nowrap}
 .btn.p{background:var(--ink);color:var(--bg)}
-.btn.a{background:var(--orange);border-color:var(--orange);color:#001173}
+.btn.a{background:var(--orange);border-color:var(--orange);color:#0e3e48}
 .btn.a:hover{background:#ff6d30}.btn.p:hover{opacity:.9}
 .btn.s{padding:4px 10px;min-height:34px;font-size:13px}
 .btn.g{border-color:var(--steel)}
@@ -65,7 +63,7 @@ tfoot td{font-weight:600}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .end{justify-content:flex-end}
 label{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
-input,select,textarea{font:16px 'EDF 2020',Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--steel);border-radius:8px;padding:8px 10px;width:100%;min-height:44px}
+input,select,textarea{font:16px system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--steel);border-radius:8px;padding:8px 10px;width:100%;min-height:44px}
 input[type=checkbox]{width:auto;min-height:0}
 input[type=file]{padding:6px}
 textarea{min-height:76px;resize:vertical}
@@ -118,7 +116,7 @@ input:disabled,select:disabled{background:var(--panel);color:var(--mute);border-
 .cov.ci{padding:0;display:block}.news .nb .b{align-self:flex-start}
 .news:hover{border-color:var(--ink)}
 .news .nb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}.news h3{font-size:17px;line-height:1.2}.news p{margin:0}
-.cov{width:100%;object-fit:cover;display:flex;align-items:flex-end;padding:12px 14px;font:700 15px 'EDF 2020',Arial,Helvetica,sans-serif;color:var(--ink);background-size:18px 18px}
+.cov{width:100%;object-fit:cover;display:flex;align-items:flex-end;padding:12px 14px;font:700 15px system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--ink);background-size:18px 18px}
 .cv-sem{background-color:color-mix(in srgb,var(--info) 30%,var(--bg));background-image:radial-gradient(color-mix(in srgb,var(--info) 45%,transparent) 1.5px,transparent 1.5px)}
 .cv-inf{background-color:var(--steel);background-image:radial-gradient(color-mix(in srgb,var(--ink) 18%,transparent) 1.5px,transparent 1.5px)}
 .cv-rh{background-color:color-mix(in srgb,var(--ok) 26%,var(--bg));background-image:radial-gradient(color-mix(in srgb,var(--ok) 45%,transparent) 1.5px,transparent 1.5px)}
@@ -137,12 +135,12 @@ input:disabled,select:disabled{background:var(--panel);color:var(--mute);border-
 .fdoc{background:#fff;color:#111;font:12.5px/1.45 Arial,Helvetica,sans-serif;padding:22px 26px;max-width:820px;margin:0 auto;box-shadow:0 1px 4px rgb(0 0 0/.15)}
 .fdoc .ftop{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #bfc5cc;padding-bottom:8px;margin-bottom:10px;font-size:10.5px;color:#555;text-align:right}.fdoc .ftop b{font-size:15px;color:#111;text-align:left;white-space:nowrap}
 .fdoc .ftitle{text-align:center;font:700 16px Arial,sans-serif;margin:8px 0 12px;color:#111}
-.fdoc .fh{background:#001173;color:#fff;font-weight:700;font-size:11.5px;padding:3px 8px;margin:12px 0 6px}
+.fdoc .fh{background:#0e3e48;color:#fff;font-weight:700;font-size:11.5px;padding:3px 8px;margin:12px 0 6px}
 .fdoc .fsub{font-weight:700;margin:8px 0 4px}.fdoc p{margin:4px 0}.fdoc .fnote{font-size:10.5px;font-style:italic;color:#555}.fdoc .fref{display:flex;justify-content:space-between;gap:10px;font-style:normal;border-top:1px solid #d5d9de;padding-top:6px;margin-top:12px}
 .fdoc table{width:100%;border-collapse:collapse;font-size:12px;margin:4px 0}.fdoc th,.fdoc td{padding:3px 6px;border:0;background:none;color:#111;text-align:left;font-size:12px}
 .fdoc .fkv th{font-weight:700;width:20%;white-space:nowrap;text-align:right}
-.fdoc .ftab th{background:#001173;color:#fff}.fdoc .ftab td{border-bottom:1px solid #d5d9de}.fdoc .ftab td:last-child,.fdoc .ftab th:last-child{text-align:right}.fdoc .ftab tfoot td{font-weight:700}
-.fdoc .fgrid thead th{background:#001173;color:#fff;text-align:center;width:36px}.fdoc .fgrid td{border-bottom:1px solid #d5d9de;text-align:center}.fdoc .fgrid td:first-child{text-align:right}
+.fdoc .ftab th{background:#0e3e48;color:#fff}.fdoc .ftab td{border-bottom:1px solid #d5d9de}.fdoc .ftab td:last-child,.fdoc .ftab th:last-child{text-align:right}.fdoc .ftab tfoot td{font-weight:700}
+.fdoc .fgrid thead th{background:#0e3e48;color:#fff;text-align:center;width:36px}.fdoc .fgrid td{border-bottom:1px solid #d5d9de;text-align:center}.fdoc .fgrid td:first-child{text-align:right}
 .cbx{display:inline-block;width:11px;height:11px;border:1px solid #111;vertical-align:-1px;position:relative;background:#fff}.cbx.on::after{content:'✕';position:absolute;left:1px;top:-2px;font-size:10px;line-height:13px;color:#111}
 .fdoc .fsign{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fdoc .fsign>div{border:1px solid #bfc5cc}.fdoc .fsign .fh{margin:0}.fdoc .fsign p{padding:0 8px}.fdoc .fok{color:#1f7a4d;font-style:italic}
 .rg{width:100%;font-size:13px;border-collapse:collapse}.rg th{text-align:center;padding:4px;font-size:12px;color:var(--mute)}.rg td{text-align:center;padding:3px;border-bottom:1px solid var(--line)}.rg td:first-child{text-align:left}.rg input{width:18px;height:18px;min-height:0;accent-color:var(--ink);margin:0}
@@ -186,7 +184,7 @@ body{color:light-dark(#1d2433,#e8edf8)}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><i></i>Cyclife Engineering <span>· SIRH</span></div>
+  <div class="brand"><i></i>Exemple SA <span>· SIRH</span></div>
   <div class="roles" id="roles" role="group" aria-label="Profil de démonstration"></div>
   <div class="sp"></div>
   <button class="lnk" data-a="reset">Réinitialiser la démo</button>
@@ -199,7 +197,7 @@ body{color:light-dark(#1d2433,#e8edf8)}
 <div id="toast" role="status"></div>
 <script>
 {
-const KEY='sirh-cyclife-demo-v6';
+const KEY='sirh-demo-v7';
 const TODAY='2026-11-27';
 const GO_LIVE='2026-11-16';
 const HOL=['2026-01-01','2026-04-06','2026-05-01','2026-05-08','2026-05-14','2026-05-25','2026-07-14','2026-08-15','2026-11-01','2026-11-11','2026-12-25','2027-01-01','2027-03-29'];
@@ -214,8 +212,8 @@ const ATT=['Dépassés','Atteints','Partiellement atteints','Non atteints'];
 const MOB=['Aucune','Interne, même métier','Changement de métier','Mobilité géographique'];
 const ROLES={sal:{l:'Salarié',u:'E002'},man:{l:'Manager',u:'E001'},rh:{l:'Administrateur RH',u:'E010'},sec:{l:'Responsable sécurité',u:'E011'},dir:{l:'Direction',u:'E012'}};
 const TPL={
- 'Avenant télétravail':e=>`Entre la société Cyclife Engineering et ${e.prenom} ${e.nom}, ${e.fonction}, il est convenu ce qui suit. Le salarié peut exercer ses fonctions en télétravail dans la limite de deux jours par semaine, selon les modalités de l'accord d'entreprise. Les autres clauses du contrat de travail restent inchangées.`,
- 'Attestation employeur':e=>`Nous soussignés, Cyclife Engineering, attestons que ${e.prenom} ${e.nom} est employé(e) au sein de notre société depuis le ${fmtD(e.entree)} en qualité de ${e.fonction}, en contrat ${e.contrat}. Attestation délivrée pour servir et valoir ce que de droit.`,
+ 'Avenant télétravail':e=>`Entre la société Exemple SA et ${e.prenom} ${e.nom}, ${e.fonction}, il est convenu ce qui suit. Le salarié peut exercer ses fonctions en télétravail dans la limite de deux jours par semaine, selon les modalités de l'accord d'entreprise. Les autres clauses du contrat de travail restent inchangées.`,
+ 'Attestation employeur':e=>`Nous soussignés, Exemple SA, attestons que ${e.prenom} ${e.nom} est employé(e) au sein de notre société depuis le ${fmtD(e.entree)} en qualité de ${e.fonction}, en contrat ${e.contrat}. Attestation délivrée pour servir et valoir ce que de droit.`,
  'Ordre de mission':e=>`${e.prenom} ${e.nom}, ${e.fonction}, est missionné(e) pour un déplacement professionnel. Les frais engagés seront remboursés selon la politique de frais en vigueur, sur présentation des justificatifs.`
 };
 
@@ -278,7 +276,7 @@ function seedSSR(o){
     {code:'ECHAF',l:'Échafaudages',dom:'TIH',valid:null,apt:true,variant:false,prec:true},
     {code:'CACES',l:'CACES',dom:'TIH',valid:null,apt:true,variant:false,prec:true},
     {code:'ELEC',l:'Habilitation électrique',dom:'TIH',valid:null,apt:false,variant:false,prec:true}],
-    dose:{A:'',B:0.5,N:0.1,P:''},visite:{A:12,B:24,N:48,P:48},alert:60,fieRef:'CENG-SMI-M2-016 Indice 06',fieReview:12,quizMin:80,
+    dose:{A:'',B:0.5,N:0.1,P:''},visite:{A:12,B:24,N:48,P:48},alert:60,fieRef:'REF-FIE-001 Indice 01',fieReview:12,quizMin:80,
     quiz:[{q:'Quelle est l’unité de la dose efficace ?',o:['Le becquerel (Bq)','Le sievert (Sv)','Le gray (Gy)'],a:1},{q:'Quels sont les trois moyens de réduire l’exposition externe ?',o:['Le temps, la distance et l’écran','Le masque, les gants et les surbottes','La ventilation, le confinement et la filtration'],a:0},{q:'Quelle couleur signale une zone surveillée ?',o:['Verte','Jaune','Bleue'],a:2},{q:'Quelle est la limite réglementaire de dose efficace d’un travailleur sur 12 mois consécutifs ?',o:['1 mSv','6 mSv','20 mSv'],a:2},{q:'À quoi sert le dosimètre opérationnel ?',o:['À mesurer la dose en temps réel et à alerter','À mesurer la contamination des mains','À remplacer le dosimètre à lecture différée'],a:0},{q:'Votre dosimètre opérationnel déclenche une alarme. Que faites-vous ?',o:['Je termine ma tâche puis je sors','Je quitte la zone calmement et je préviens le service de radioprotection','J’éteins l’appareil et je continue'],a:1}]};
   const T=(emp,code,date,x)=>{const c=o.ssr.cat.find(y=>y.code===code);return Object.assign({id:uid('TR'),emp,code,date,org:c.internal?'Responsable sécurité':'Organisme agréé',prec:'',variant:c.variant?'Recyclage':'',exp:c.valid?addMonths(date,c.valid):'',status:'valide'},x||{})};
   o.tr=[T('E001','RP1','2024-04-30'),T('E001','SCN1','2024-05-14'),T('E002','RP1','2023-12-31',{variant:'Formation initiale'}),T('E002','SCN1','2024-01-15'),T('E002','HARN','2024-06-10',{prec:'Travail en hauteur, harnais antichute'}),T('E003','RP2','2024-09-01'),T('E003','SCN2','2024-09-15'),T('E003','CSQ','2023-05-10'),T('E003','RPI','2025-10-02',{quiz:{score:100,at:'2025-10-02'}}),T('E004','ELEC','2024-02-10',{prec:'B0 H0V, exécutant non électricien'}),T('E005','RP1','2024-03-01'),T('E005','CACES','2023-06-12',{prec:'R486 nacelles, catégorie B'}),T('E006','PP58','2025-03-01'),T('E007','RP1','2024-05-20'),T('E007','EPVR','2025-12-15',{prec:'Appareil respiratoire isolant (ARI)'}),T('E007','ECHAF','2024-10-01',{prec:'Montage et utilisation d’échafaudages roulants'}),T('E011','RP2','2024-10-01'),T('E011','SCN2','2024-10-08'),T('E002','RPI','2026-11-26',{status:'attente'})];
@@ -396,7 +394,7 @@ function seed(){
     ],
     chg:[{id:'C1',emp:'E003',field:'adresse',lib:'Adresse',old:'21 rue Duguesclin, 69006 Lyon',val:'8 avenue Berthelot, 69007 Lyon',status:'attente',date:'2026-11-25'}],
     news:[
-      {id:'N1',titre:'Séminaire annuel : rendez-vous le jeudi 14 janvier 2027',cat:'Séminaire',aud:'Tous',date:'2026-11-24',pin:true,ack:false,status:'publie',auteur:'E010',img:'',resume:'Une journée pour toutes les équipes de Lyon et d\'Avignon : bilan 2026, projets 2027 et retours d\'expérience chantier.',contenu:'Le séminaire annuel de Cyclife Engineering réunira toutes les équipes le jeudi 14 janvier 2027.\n\nAu programme :\n\n- 9 h : accueil\n- 9 h 30 : bilan 2026 et perspectives, par la direction\n- 11 h : ateliers par pôle\n- 14 h : retours d\'expérience chantier\n- 16 h 30 : clôture et moment convivial\n\nLe lieu et l\'organisation des trajets seront précisés début décembre. Merci de confirmer votre présence auprès des RH avant le 11 décembre.',reads:['E001','E005','E010'],acks:[]},
+      {id:'N1',titre:'Séminaire annuel : rendez-vous le jeudi 14 janvier 2027',cat:'Séminaire',aud:'Tous',date:'2026-11-24',pin:true,ack:false,status:'publie',auteur:'E010',img:'',resume:'Une journée pour toutes les équipes de Lyon et d\'Avignon : bilan 2026, projets 2027 et retours d\'expérience chantier.',contenu:'Le séminaire annuel de Exemple SA réunira toutes les équipes le jeudi 14 janvier 2027.\n\nAu programme :\n\n- 9 h : accueil\n- 9 h 30 : bilan 2026 et perspectives, par la direction\n- 11 h : ateliers par pôle\n- 14 h : retours d\'expérience chantier\n- 16 h 30 : clôture et moment convivial\n\nLe lieu et l\'organisation des trajets seront précisés début décembre. Merci de confirmer votre présence auprès des RH avant le 11 décembre.',reads:['E001','E005','E010'],acks:[]},
       {id:'N2',titre:'Rappel : règles d\'accès aux zones contrôlées',cat:'Sécurité',aud:'Tous',date:'2026-11-20',pin:false,ack:true,status:'publie',auteur:'E010',img:'',resume:'Avant toute intervention sur site, vérifiez votre habilitation et votre suivi dosimétrique.',contenu:'Des écarts ont été relevés lors de récentes interventions. Nous rappelons les règles applicables à tous les salariés amenés à se rendre sur site.\n\n- Vérifier que son habilitation est valide avant le départ\n- Porter les dosimètres prescrits pendant toute la présence en zone\n- Respecter les consignes du site d\'accueil et de son service de radioprotection\n\nLes échéances de vos habilitations sont visibles dans « Mon dossier ». Merci de confirmer la lecture de ce rappel.',reads:['E003','E004','E010'],acks:[{by:'E003',at:'2026-11-20 14:02'},{by:'E004',at:'2026-11-21 08:47'}]},
       {id:'N3',titre:'Entretiens annuels 2026 : la campagne est ouverte',cat:'RH',aud:'Tous',date:'2026-11-02',pin:false,ack:false,status:'publie',auteur:'E010',img:'',resume:'Préparez votre auto-évaluation dans le SIRH. Les entretiens sont à réaliser avant le 15 décembre.',contenu:'La campagne d\'entretiens annuels 2026 est ouverte jusqu\'au 15 décembre.\n\n- Salariés : préparez votre auto-évaluation dans « Mon entretien »\n- Managers : planifiez les entretiens et complétez les comptes rendus\n- Les comptes rendus sont signés électroniquement par les deux parties\n\nVos demandes de formation exprimées pendant l\'entretien alimenteront le plan de développement des compétences 2027.',reads:['E001','E002','E003','E004','E005','E006','E007','E010'],acks:[]},
       {id:'N4',titre:'Agence d\'Avignon : nouveaux horaires d\'accueil',cat:'Info interne',aud:'Avignon',date:'2026-11-10',pin:false,ack:false,status:'publie',auteur:'E010',img:'',resume:'Depuis le 16 novembre, l\'accueil de l\'agence est ouvert de 8 h 30 à 17 h 30.',contenu:'À partir du lundi 16 novembre, l\'accueil de l\'agence d\'Avignon est ouvert du lundi au vendredi de 8 h 30 à 17 h 30.\n\nPour toute visite client en dehors de ces horaires, prévenez l\'accueil la veille.',reads:['E005'],acks:[]},
@@ -613,7 +611,7 @@ V.dossier=()=>{
     <div class="full row end"><button class="btn p">Demander la mise à jour</button></div></form>
     ${mine.map(c=>`<div class="msg wait">${esc(c.lib)} : modification en attente de validation RH.</div>`).join('')}</section>
   <section style="margin-top:0"><h2>Poste et contrat</h2><dl class="kv card">
-    <dt>NNI</dt><dd>${esc(e.mat)}</dd><dt>Fonction</dt><dd>${esc(e.fonction)}</dd><dt>Service, site</dt><dd>${esc(e.service)}, ${esc(e.site)}</dd><dt>Manager</dt><dd>${esc(nm(e.manager))}</dd><dt>Contrat</dt><dd>${esc(e.contrat)} depuis le ${fmtD(e.entree)}${e.finCdd?`, fin le ${fmtD(e.finCdd)}`:''}</dd><dt>Temps de travail</dt><dd>${esc(e.temps)}</dd><dt>Sécurité sociale</dt><dd>${esc(maskNir(e.nir))}</dd><dt>IBAN</dt><dd>${esc(maskIban(e.iban))}</dd><dt>E-mail</dt><dd>${esc(e.email)}</dd></dl></section></div>
+    <dt>Matricule</dt><dd>${esc(e.mat)}</dd><dt>Fonction</dt><dd>${esc(e.fonction)}</dd><dt>Service, site</dt><dd>${esc(e.service)}, ${esc(e.site)}</dd><dt>Manager</dt><dd>${esc(nm(e.manager))}</dd><dt>Contrat</dt><dd>${esc(e.contrat)} depuis le ${fmtD(e.entree)}${e.finCdd?`, fin le ${fmtD(e.finCdd)}`:''}</dd><dt>Temps de travail</dt><dd>${esc(e.temps)}</dd><dt>Sécurité sociale</dt><dd>${esc(maskNir(e.nir))}</dd><dt>IBAN</dt><dd>${esc(maskIban(e.iban))}</dd><dt>E-mail</dt><dd>${esc(e.email)}</dd></dl></section></div>
   <div class="two"><section><h2>Compétences</h2>${tbl(['Compétence','Niveau',''],e.comp.map(([c,n])=>[esc(c),lvl(n),LVL[n]]),{empty:'Aucune compétence renseignée.'})}</section>
   <section><h2>Formations, visites et habilitations</h2>${tbl(['Élément','Échéance',''],habOf(e).map(([h,d])=>[esc(h),fmtD(d),daysTo(d)<0?'<span class="b b-ko">Expirée</span>':daysTo(d)<=60?`<span class="b b-wait">Dans ${daysTo(d)} j</span>`:'<span class="b b-ok">Valide</span>']),{empty:'Aucune habilitation.'})}</section></div>
   <section><h2>Formation</h2>${tbl(['Formation','Organisme','€Coût','Origine','Statut'],fo.map(f=>[esc(f.titre),esc(f.org),eur(f.cout),esc(f.src),badge(f.status)]),{empty:'Aucune demande.'})}
@@ -721,8 +719,8 @@ V.salaries=()=>{
   const q=U.q.toLowerCase(),list=S.emps.filter(e=>(!U.svc||e.service===U.svc)&&(!q||(e.prenom+' '+e.nom+' '+e.fonction+' '+e.mat).toLowerCase().includes(q)));
   const ch=S.chg.filter(c=>c.status==='attente');
   return head('Salariés',`${S.emps.length} salariés · base de référence pour la paie, les temps et les entretiens`,`<button class="btn a" data-a="empEdit">Nouveau salarié</button><label class="btn g filebtn" style="margin:0">Importer un fichier CSV<input type="file" accept=".csv,text/csv" data-ch="impCsv"></label><button class="btn g" data-a="empCsv">${dlLabel()} l'export CSV</button>`)+
-  `<div class="row" style="margin-bottom:12px"><input id="q" type="search" placeholder="Rechercher un nom, une fonction, un NNI" value="${esc(U.q)}" data-in="q" style="max-width:360px" aria-label="Rechercher"><select data-ch="svc" style="max-width:200px" aria-label="Service"><option value="">Tous les services</option>${opts([...new Set(S.emps.map(e=>e.service))],U.svc)}</select><button class="btn s g" data-a="csvTpl">Copier le modèle d'import</button></div>
-  ${tbl(['NNI','Nom','Fonction','Service','Site','Contrat','Manager',''],list.map(e=>[esc(e.mat),`<span class="row" style="flex-wrap:nowrap">${avatar(e)}<b>${esc(e.prenom+' '+e.nom)}</b></span>`,esc(e.fonction),esc(e.service),esc(e.site),esc(e.contrat)+(e.finCdd?`<div class="hint">fin ${fmtD(e.finCdd)}</div>`:''),esc(nm(e.manager)),`<button class="btn s g" data-a="empView" data-id="${e.id}">Fiche</button>`]),{empty:'Aucun salarié ne correspond.'})}
+  `<div class="row" style="margin-bottom:12px"><input id="q" type="search" placeholder="Rechercher un nom, une fonction, un matricule" value="${esc(U.q)}" data-in="q" style="max-width:360px" aria-label="Rechercher"><select data-ch="svc" style="max-width:200px" aria-label="Service"><option value="">Tous les services</option>${opts([...new Set(S.emps.map(e=>e.service))],U.svc)}</select><button class="btn s g" data-a="csvTpl">Copier le modèle d'import</button></div>
+  ${tbl(['Matricule','Nom','Fonction','Service','Site','Contrat','Manager',''],list.map(e=>[esc(e.mat),`<span class="row" style="flex-wrap:nowrap">${avatar(e)}<b>${esc(e.prenom+' '+e.nom)}</b></span>`,esc(e.fonction),esc(e.service),esc(e.site),esc(e.contrat)+(e.finCdd?`<div class="hint">fin ${fmtD(e.finCdd)}</div>`:''),esc(nm(e.manager)),`<button class="btn s g" data-a="empView" data-id="${e.id}">Fiche</button>`]),{empty:'Aucun salarié ne correspond.'})}
   <section><h2>Demandes de modification (${ch.length})</h2>${tbl(['Salarié','Champ','Valeur actuelle','Nouvelle valeur','Demandée le',''],ch.map(c=>[esc(nm(c.emp)),esc(c.lib),esc(c.old),`<b>${esc(c.val)}</b>`,fmtD(c.date),`<div class="row"><button class="btn s p" data-a="chg" data-ok="1" data-id="${c.id}">Approuver</button><button class="btn s g" data-a="chg" data-id="${c.id}">Refuser</button></div>`]),{empty:'Aucune demande.'})}</section>`;
 };
 
@@ -787,7 +785,7 @@ V.monplanning=()=>{
   <section><h2>Extraire mon planning</h2><div class="card form"><div><label for="pdF">Du</label><input id="pdF" type="date" value="${a}"></div><div><label for="pdT">Au</label><input id="pdT" type="date" value="${b}"></div><div class="full hint">Fichier CSV, une ligne par jour : statut, détail, heures saisies, état de validation. Il s'ouvre dans Excel.</div><div class="full row end"><button class="btn a" data-a="planDl">${dlLabel()} mon planning (CSV)</button></div></div></section></div>`;
 };
 V.actus=()=>{const e=me(),l=newsFor(e).filter(n=>!U.newsCat||n.cat===U.newsCat),due=ackDue(e);
-  return head('Actualités','Informations internes de Cyclife Engineering, publiées par les RH.')+(due.length?`<div class="msg ko">${due.length} article(s) demandent votre accusé de lecture.</div>`:'')+
+  return head('Actualités','Informations internes de Exemple SA, publiées par les RH.')+(due.length?`<div class="msg ko">${due.length} article(s) demandent votre accusé de lecture.</div>`:'')+
   `<div class="row" style="margin:6px 0 16px">${['',...Object.keys(CATS)].map(c=>`<button class="btn s ${(U.newsCat||'')===c?'p':'g'}" data-a="newsCat" data-c="${esc(c)}">${c?esc(c):'Toutes'}</button>`).join('')}</div>${l.length?`<div class="ngrid">${l.map(newsCard).join('')}</div>`:'<div class="empty">Aucun article dans cette catégorie.</div>'}`};
 V.rhcom=()=>{const l=S.news.slice().sort((a,b)=>a.date<b.date?1:-1),pop=n=>S.emps.filter(e=>aud(n,e)),pub=l.filter(n=>n.status==='publie'&&n.date<=TODAY);
   const rate=pub.length?pub.reduce((a,n)=>{const p=pop(n);return a+n.reads.filter(id=>p.some(e=>e.id===id)).length/Math.max(1,p.length)},0)/pub.length:0;
@@ -827,7 +825,7 @@ const dlBtns=(x,big)=>{const c=big?'btn g':'btn s g';if(docModel(x))return `<but
 function fieModel(f){const e=emp(f.emp),d=f.data,g=(list,vals)=>({t:'grid',rows:list.map(([k,l])=>[l,+(vals[k]||0)])}),yn=(l,v,extra)=>({t:'opts',label:l,options:[['Oui',!!v],['Non',!v]],extra});
   return {top:['Évaluation prévisionnelle de la dose reçue sur les 12 mois consécutifs à venir (Code du travail, art. R. 4451-52 à 55)','Évaluation des risques professionnels (art. R. 4451-13 à 17)'],ref:S.ssr.fieRef,ver:`Version ${f.v} · évaluée le ${fmtD(f.created)} par ${nm(f.by)}`,legend:'Légende : 0 – jamais ; 1 – quelques heures/an ; 2 – quelques heures/mois ; 3 – quelques heures/semaine ; 4 – quelques heures/jour',blocks:[
   {t:'title',s:'FICHE D’ÉVALUATION INDIVIDUELLE DES RISQUES PROFESSIONNELS'},{t:'h',s:'INFORMATIONS SALARIÉ(E)'},
-  {t:'kv',rows:[['Nom',e.nom.toUpperCase(),'Poste',d.poste],['Prénom',e.prenom,'Contrat',d.contrat],['Date de naissance',fmtD(e.naissance),'NNI',e.mat],['N° sécurité sociale',fmtNir(e.nir),'','']]},
+  {t:'kv',rows:[['Nom',e.nom.toUpperCase(),'Poste',d.poste],['Prénom',e.prenom,'Contrat',d.contrat],['Date de naissance',fmtD(e.naissance),'Matricule',e.mat],['N° sécurité sociale',fmtNir(e.nir),'','']]},
   {t:'opts',label:'Catégorie',options:CATD.map(([k,l])=>[l,d.cat===k])},yn('SIR (suivi individuel renforcé)',d.sir),
   {t:'h',s:'CONTRAINTE DE DOSE'},{t:'p',b:1,s:`Exposition externe individuelle maximale sur 12 mois glissants (hors radon) : ≤ ${fmtDose(d.contrainte)} mSv`},yn('Accès en zone radon (> 300 Bq/m³)',d.radon),
   {t:'note',s:'Le risque radon chez le client est pris en compte dans les analyses de risques et les plans de prévention et, le cas échéant, une estimation de la dose efficace exclusivement liée au radon est réalisée et les mesures nécessaires sont mises en place ; le service de prévention et de santé au travail est prévenu. À défaut, l’estimation de la dose efficace exclusivement liée au radon sur 12 mois consécutifs est inférieure à 6 mSv.'},
@@ -839,17 +837,17 @@ function fieModel(f){const e=emp(f.emp),d=f.data,g=(list,vals)=>({t:'grid',rows:
   {t:'h',s:'3 – AUTRES RISQUES'},g(AUT,d.aut),{t:'h',s:'4 – ÉQUIPEMENTS DE PROTECTION INDIVIDUELLE'},{t:'p',s:EPI_TXT},g(EPI,d.epi),{t:'sub',s:'Commentaires'},{t:'p',s:d.com||'—'},
   {t:'h',s:'5 – VALIDATION'},{t:'sign',cells:[{role:'Salarié(e)',id:f.emp},{role:'Responsable hiérarchique',id:f.mgr}].map(c=>Object.assign(c,{s:(f.signs||[]).find(x=>x.by===c.id)}))}]}}
 function titleModel(t){const e=emp(t.emp),d=S.docs.find(x=>x.id===t.doc),CA=t.k==='CA',rows=t.items.map(i=>[i.label+(i.prec?' – '+i.prec:'')+(i.variant?' ('+i.variant.toLowerCase()+')':''),fmtD(i.date),i.ret?fmtD(i.ret):'Sans échéance']);
-  return {top:[CA?'Carnet d’accès · radioprotection':'Titre individuel d’habilitation','Cyclife Engineering'],ref:'Cyclife Engineering · '+TKL(t.k),ver:`Délivré le ${fmtD(t.date)}${t.status==='remplace'?' · remplacé':''}`,blocks:[
-  {t:'title',s:CA?'CARNET D’ACCÈS':'TITRE INDIVIDUEL D’HABILITATION'},{t:'h',s:'TITULAIRE'},{t:'kv',rows:[['Nom',e.nom.toUpperCase(),'Prénom',e.prenom],['NNI',e.mat,'Fonction',e.fonction],['Date de naissance',fmtD(e.naissance),'Site',e.site]]},
+  return {top:[CA?'Carnet d’accès · radioprotection':'Titre individuel d’habilitation','Exemple SA'],ref:'Exemple SA · '+TKL(t.k),ver:`Délivré le ${fmtD(t.date)}${t.status==='remplace'?' · remplacé':''}`,blocks:[
+  {t:'title',s:CA?'CARNET D’ACCÈS':'TITRE INDIVIDUEL D’HABILITATION'},{t:'h',s:'TITULAIRE'},{t:'kv',rows:[['Nom',e.nom.toUpperCase(),'Prénom',e.prenom],['Matricule',e.mat,'Fonction',e.fonction],['Date de naissance',fmtD(e.naissance),'Site',e.site]]},
   ...(CA?[{t:'h',s:'PROFIL RADIOLOGIQUE'},{t:'kv',rows:[['Catégorie',t.dosi?CATL(t.dosi.cat):'Non renseignée','SIR',t.dosi?(t.dosi.sir?'Oui':'Non'):'—'],['Contrainte de dose',t.dosi?fmtDose(t.dosi.contrainte)+' mSv / 12 mois glissants':'—','','']]}]:[]),
   {t:'h',s:'APTITUDE MÉDICALE'},{t:'kv',rows:[['Dernière visite',t.apt?fmtD(t.apt.visite):'—','Valable jusqu’au',t.apt?fmtD(t.apt.next):'—']]},
   {t:'h',s:CA?'FORMATIONS RADIOPROTECTION ET PRÉREQUIS D’ACCÈS':'FORMATIONS ET HABILITATIONS'},{t:'table',head:['Formation / habilitation','Réalisée le','Valable jusqu’au'],rows},
   {t:'p',b:1,s:t.until?`Document valable jusqu’au ${fmtD(t.until)} (échéance la plus proche, aptitude médicale comprise).`:'Aucune échéance renseignée sur les éléments repris.'},
   ...(t.excluded&&t.excluded.length?[{t:'note',s:'Non repris car échus à la date de délivrance : '+t.excluded.map(i=>i.label+(i.prec?' – '+i.prec:'')).join(', ')+'.'}]:[]),
   ...(t.obs?[{t:'sub',s:'Observations'},{t:'p',s:t.obs}]:[]),{t:'p',s:TITLE_TXT},{t:'h',s:'SIGNATURES'},{t:'sign',cells:[{role:'Pour l’employeur',id:t.by},{role:'Le titulaire',id:t.emp}].map(c=>Object.assign(c,{s:d?d.signs.find(x=>x.by===c.id):null}))}]}}
-function slipModel(p){const e=emp(p.emp);return {top:['Bulletin de paie','Document de démonstration'],ref:'Bulletin fictif : les montants réels sont calculés par le logiciel de paie.',ver:'Publié le '+fmtD(p.pub),blocks:[{t:'title',s:'BULLETIN DE PAIE · '+fmtM(p.month).toUpperCase()},{t:'kv',rows:[['Salarié',e.prenom+' '+e.nom,'NNI',e.mat],['Fonction',e.fonction,'Établissement',e.site]]},{t:'table',head:['Rubrique','Montant'],rows:p.lines.map(l=>[l[0],eur(l[1])]),foot:['Net à payer',eur(p.net)]}]}}
-function genModel(x){return {top:[x.cat,'Cyclife Engineering'],ref:'Cyclife Engineering',ver:fmtD(x.date),blocks:[{t:'title',s:x.nom.toUpperCase()},{t:'p',s:docBody(x)},...(x.req.length?[{t:'sign',cells:x.req.map(id=>({role:id===x.emp?'Le salarié':'Pour l’employeur',id,s:x.signs.find(y=>y.by===id)}))}]:[])]}}
-function modelHTML(m){const bx=v=>`<span class="cbx${v?' on':''}"></span>`;return `<div class="fdoc"><div class="ftop"><b>Cyclife Engineering</b><div>${(m.top||[]).map(esc).join('<br>')}</div></div>${m.blocks.map(b=>{switch(b.t){
+function slipModel(p){const e=emp(p.emp);return {top:['Bulletin de paie','Document de démonstration'],ref:'Bulletin fictif : les montants réels sont calculés par le logiciel de paie.',ver:'Publié le '+fmtD(p.pub),blocks:[{t:'title',s:'BULLETIN DE PAIE · '+fmtM(p.month).toUpperCase()},{t:'kv',rows:[['Salarié',e.prenom+' '+e.nom,'Matricule',e.mat],['Fonction',e.fonction,'Établissement',e.site]]},{t:'table',head:['Rubrique','Montant'],rows:p.lines.map(l=>[l[0],eur(l[1])]),foot:['Net à payer',eur(p.net)]}]}}
+function genModel(x){return {top:[x.cat,'Exemple SA'],ref:'Exemple SA',ver:fmtD(x.date),blocks:[{t:'title',s:x.nom.toUpperCase()},{t:'p',s:docBody(x)},...(x.req.length?[{t:'sign',cells:x.req.map(id=>({role:id===x.emp?'Le salarié':'Pour l’employeur',id,s:x.signs.find(y=>y.by===id)}))}]:[])]}}
+function modelHTML(m){const bx=v=>`<span class="cbx${v?' on':''}"></span>`;return `<div class="fdoc"><div class="ftop"><b>Exemple SA</b><div>${(m.top||[]).map(esc).join('<br>')}</div></div>${m.blocks.map(b=>{switch(b.t){
   case 'title':return `<h2 class="ftitle">${esc(b.s)}</h2>`;case 'h':return `<div class="fh">${esc(b.s)}</div>`;case 'sub':return `<div class="fsub">${esc(b.s)}</div>`;
   case 'p':return `<p${b.b?' style="font-weight:700"':''}>${esc(b.s).replace(/\n/g,'<br>')}</p>`;case 'note':return `<p class="fnote">${esc(b.s)}</p>`;
   case 'kv':return `<table class="fkv">${b.rows.map(r=>`<tr>${r.map((c,i)=>i%2?`<td>${esc(c)}</td>`:`<th>${c?esc(c)+' :':''}</th>`).join('')}</tr>`).join('')}</table>`;
@@ -865,8 +863,8 @@ function modelDocx(m){
   const para=(r,o={})=>`<w:p><w:pPr>${o.shd?`<w:shd w:val="clear" w:color="auto" w:fill="${o.shd}"/>`:''}<w:spacing w:before="${o.bf??40}" w:after="${o.af??40}"/>${o.jc?`<w:jc w:val="${o.jc}"/>`:''}</w:pPr>${r}</w:p>`;
   const cell=(c,w,o={})=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.span?`<w:gridSpan w:val="${o.span}"/>`:''}${o.shd?`<w:shd w:val="clear" w:color="auto" w:fill="${o.shd}"/>`:''}<w:vAlign w:val="center"/></w:tcPr>${c||para('')}</w:tc>`;
   const tbl=(ws,rows,bd)=>`<w:tbl><w:tblPr><w:tblW w:w="${ws.reduce((a,b)=>a+b,0)}" w:type="dxa"/><w:tblLayout w:type="fixed"/>${bd?'<w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(x=>`<w:${x} w:val="single" w:sz="4" w:space="0" w:color="BFC5CC"/>`).join('')+'</w:tblBorders>':''}<w:tblCellMar><w:left w:w="70" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${ws.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${rows.map(r=>`<w:tr><w:trPr><w:cantSplit/></w:trPr>${r}</w:tr>`).join('')}</w:tbl>`+para('',{bf:0,af:60});
-  const W=9906,N='001173';
-  let x=tbl([W/2,W/2],[cell(para(run('Cyclife Engineering',{b:1,sz:24,c:'001173'})),W/2)+cell((m.top||[]).map(l=>para(run(l,{sz:14,c:'555555'}),{jc:'right',bf:0,af:0})).join(''),W/2)]);
+  const W=9906,N='0E5E6F';
+  let x=tbl([W/2,W/2],[cell(para(run('Exemple SA',{b:1,sz:24,c:'0E5E6F'})),W/2)+cell((m.top||[]).map(l=>para(run(l,{sz:14,c:'555555'}),{jc:'right',bf:0,af:0})).join(''),W/2)]);
   m.blocks.forEach(b=>{switch(b.t){
     case 'title':x+=para(run(b.s,{b:1,sz:26}),{jc:'center',bf:160,af:160});break;
     case 'h':x+=para(run(' '+b.s,{b:1,c:'FFFFFF',sz:17}),{shd:N,bf:200,af:80});break;
@@ -891,10 +889,10 @@ let PDFP=null;
 function pdfLib(){if(window.PDFLib)return Promise.resolve(window.PDFLib);if(PDFP)return PDFP;PDFP=new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js';sc.onload=()=>window.PDFLib?ok(window.PDFLib):ko();sc.onerror=()=>{PDFP=null;ko()};document.head.appendChild(sc)});return PDFP}
 const SAN=t=>String(t??'').replace(/≤/g,'<=').replace(/≥/g,'>=').replace(/→/g,'->').replace(/β/g,'bêta').replace(/γ/g,'gamma').replace(/α/g,'alpha').replace(/[\u00a0\u202f]/g,' ').replace(/[^\x20-\x7e\xa0-\xff’‘“”–—•€œŒ…]/g,'');
 async function modelPdf(m){const L=await pdfLib(),doc=await L.PDFDocument.create(),F=await doc.embedFont(L.StandardFonts.Helvetica),B=await doc.embedFont(L.StandardFonts.HelveticaBold),I=await doc.embedFont(L.StandardFonts.HelveticaOblique);
-  const W=595.28,H=841.89,M=40,CW=W-2*M,navy=L.rgb(0,.067,.451),grey=L.rgb(.75,.77,.8),ink=L.rgb(.07,.08,.09),mute=L.rgb(.35,.38,.42),white=L.rgb(1,1,1);let pg,y;
+  const W=595.28,H=841.89,M=40,CW=W-2*M,navy=L.rgb(.055,.369,.435),grey=L.rgb(.75,.77,.8),ink=L.rgb(.07,.08,.09),mute=L.rgb(.35,.38,.42),white=L.rgb(1,1,1);let pg,y;
   const wrap=(t,f,sz,w)=>{const out=[];SAN(t).split('\n').forEach(par=>{let line='';par.split(' ').forEach(wd=>{const tr=line?line+' '+wd:wd;if(f.widthOfTextAtSize(tr,sz)>w&&line){out.push(line);line=wd}else line=tr});out.push(line)});return out};
   const tx=(t,x,yy,o={})=>pg.drawText(SAN(t),{x,y:yy,size:o.sz||9,font:o.f||F,color:o.c||ink});
-  const np=()=>{pg=doc.addPage([W,H]);y=H-M;pg.drawRectangle({x:0,y:H-6,width:W,height:6,color:L.rgb(1,.337,.047)});tx('Cyclife Engineering',M,y-10,{f:B,sz:12,c:navy});let ty=y-2;(m.top||[]).forEach(l=>{wrap(l,F,7.5,CW*0.62).forEach(s=>{tx(s,W-M-F.widthOfTextAtSize(s,7.5),ty-6,{sz:7.5,c:mute});ty-=9})});y=Math.min(y-20,ty-6);pg.drawLine({start:{x:M,y},end:{x:W-M,y},thickness:.5,color:grey});y-=12};
+  const np=()=>{pg=doc.addPage([W,H]);y=H-M;pg.drawRectangle({x:0,y:H-6,width:W,height:6,color:L.rgb(.965,.682,.176)});tx('Exemple SA',M,y-10,{f:B,sz:12,c:navy});let ty=y-2;(m.top||[]).forEach(l=>{wrap(l,F,7.5,CW*0.62).forEach(s=>{tx(s,W-M-F.widthOfTextAtSize(s,7.5),ty-6,{sz:7.5,c:mute});ty-=9})});y=Math.min(y-20,ty-6);pg.drawLine({start:{x:M,y},end:{x:W-M,y},thickness:.5,color:grey});y-=12};
   const need=h=>{if(y-h<M+28)np()};
   const cb=(x,yy,on)=>{pg.drawRectangle({x,y:yy,width:8,height:8,borderColor:ink,borderWidth:.7});if(on){pg.drawLine({start:{x:x+1.6,y:yy+1.6},end:{x:x+6.4,y:yy+6.4},thickness:1,color:ink});pg.drawLine({start:{x:x+1.6,y:yy+6.4},end:{x:x+6.4,y:yy+1.6},thickness:1,color:ink})}};
   np();
@@ -945,7 +943,7 @@ V.fie=()=>{const F=U.fieF||'',rows=S.emps.map(e=>({e,s:fieState(e),l:fieOf(e.id)
     return [`<span class="row" style="flex-wrap:nowrap">${avatar(e,28)}<b>${esc(e.prenom+' '+e.nom)}</b></span>`,esc(e.fonction),dz?esc(CATL(dz.cat)):'—',dz?fmtDose(dz.contrainte):'—',sh?'v'+sh.v:'—',badge(s)+(cur&&cur.comment?'<div class="hint">Correction demandée</div>':''),doc?doc.req.map(id=>`${doc.signs.some(x=>x.by===id)?'✓':'○'} ${esc(nm(id))}`).join('<br>'):sig?`Signée le ${fmtD(sig.signedAt)}`:'—',sig?fmtD(addMonths(sig.signedAt,S.ssr.fieReview)):'—',
     `<div class="row">${!l.length?`<button class="btn s a" data-a="fieEdit" data-emp="${e.id}">Créer</button>`:''}${cur&&cur.status==='brouillon'?`<button class="btn s g" data-a="fieEdit" data-emp="${e.id}" data-id="${cur.id}">Modifier</button><button class="btn s a" data-a="fieSend" data-id="${cur.id}">Envoyer</button>`:''}${doc?`<button class="btn s g" data-a="docView" data-id="${doc.id}">Voir</button><button class="btn s g" data-a="remind" data-e="${curSigner(doc)}">Relancer</button>`:''}${!cur&&sig?`<button class="btn s ${s==='a_revoir'?'a':'g'}" data-a="fieEdit" data-emp="${e.id}">Mettre à jour</button><button class="btn s g" data-a="docView" data-id="${sig.doc}">Voir</button>`:''}${l.length?`<button class="btn s g" data-a="fieHist" data-emp="${e.id}">Versions (${l.length})</button>`:''}</div>`]}),{empty:'Aucun salarié dans ce filtre.'})};
 V.secemp=()=>head('Salariés · vue sécurité','Accès limité à ce qui sert la prévention : identité, poste, profil dosimétrique, formations, dates de visite, titres et fiches d’exposition. Pas de rémunération, de coordonnées personnelles ni d’entretiens.')+
-  tbl(['NNI','Salarié','Poste','Service','Catégorie','#Contrainte (mSv)','Fiche d’exposition','Prochaine échéance',''],S.emps.map(e=>{const z=dosiOf(e),nx=nextDue(e);return [esc(e.mat),`<span class="row" style="flex-wrap:nowrap">${avatar(e,28)}<b>${esc(e.prenom+' '+e.nom)}</b></span>`,esc(e.fonction),esc(e.service),z?esc(CATL(z.cat)):'—',z?fmtDose(z.contrainte):'—',badge(fieState(e)),nx?`${fmtD(nx[1])}<div class="hint">${esc(nx[0])}</div>`:'—',`<button class="btn s g" data-a="secView" data-id="${e.id}">Fiche sécurité</button>`]}));
+  tbl(['Matricule','Salarié','Poste','Service','Catégorie','#Contrainte (mSv)','Fiche d’exposition','Prochaine échéance',''],S.emps.map(e=>{const z=dosiOf(e),nx=nextDue(e);return [esc(e.mat),`<span class="row" style="flex-wrap:nowrap">${avatar(e,28)}<b>${esc(e.prenom+' '+e.nom)}</b></span>`,esc(e.fonction),esc(e.service),z?esc(CATL(z.cat)):'—',z?fmtDose(z.contrainte):'—',badge(fieState(e)),nx?`${fmtD(nx[1])}<div class="hint">${esc(nx[0])}</div>`:'—',`<button class="btn s g" data-a="secView" data-id="${e.id}">Fiche sécurité</button>`]}));
 
 /* ---------- Indicateurs RH ---------- */
 // Historique janvier → novembre : données fictives générées pour la démonstration
@@ -1000,7 +998,7 @@ V.rhind=()=>{
    <div class="card kpi"><div class="l">Salariés formés en 2026</div><div class="v">${fr1(D.formes/D.eff*100)} %</div><div class="d">${D.formes} sur ${D.eff} · habilitations à jour : ${fr1(D.concernes?D.ajour/D.concernes*100:0)} %</div></div>
    <div class="card kpi"><div class="l">Budgets consommés</div><div class="v">${fr1(tc/tb*100)} %</div><div class="d">${eur(tc)} sur ${eur(tb)} (réalisé + engagé)</div></div>
    <div class="card kpi"><div class="l">Heures travaillées (cumul)</div><div class="v">${Math.round(last.cum).toLocaleString('fr-FR')} h</div><div class="d">${fr1(last.cum/last.cumT*100)} % des heures attendues · ${fmtM(last.mois)} : ${Math.round(last.h).toLocaleString('fr-FR')} h</div></div>
-   <div class="card kpi ik-${niv}"><div class="l">Absentéisme</div><div class="v">${fr1(D.ps,2)} j<small> / salarié</small></div><div class="d">Cible Cyclife ${fr1(D.cible)} j/an · ${stat(niv,lib)}</div></div>
+   <div class="card kpi ik-${niv}"><div class="l">Absentéisme</div><div class="v">${fr1(D.ps,2)} j<small> / salarié</small></div><div class="d">Cible entreprise ${fr1(D.cible)} j/an · ${stat(niv,lib)}</div></div>
   </div>
   <section class="card isec"><div class="ititle"><h2>Absentéisme</h2><span class="hint">Jours ouvrés d’absence validés · types comptés : Arrêt maladie</span></div>
    <div class="ifig"><div><span>Jours d’absence</span><b>${fr1(D.ca)} j</b></div><div><span>Par salarié (cumul)</span><b>${fr1(D.ps,2)} j</b></div><div><span>Trajectoire cible à date</span><b>${fr1(D.cibDate,2)} j</b></div><div><span>Projection fin d’année</span><b>${fr1(D.proj)} j</b></div><div><span>Taux d’absentéisme</span><b>${fr1(D.taux,2)} %</b></div></div>
@@ -1093,7 +1091,7 @@ const A={
   lvCancel:d=>{const l=S.lv.find(x=>x.id===d.id);l.status=l.status==='attente'?'annulee':'annulation';render();toast(l.status==='annulee'?'Demande annulée':'Annulation envoyée au manager')},
   exSub:()=>{const e=me(),b=S.ex.filter(x=>x.emp===e.id&&x.status==='brouillon');b.forEach(x=>x.status='soumise');render();toast(`${b.length} frais soumis à ${boss(e)}`)},
   exDel:d=>{S.ex=S.ex.filter(x=>x.id!==d.id);render()},
-  slip:d=>{const p=S.pay.find(x=>x.id===d.id),e=emp(p.emp);openModal('Bulletin de paie',`<div class="slip"><div class="sh"><div><b>Cyclife Engineering</b><div class="hint">Établissement de ${esc(e.site)}</div></div><div style="text-align:right"><b>${esc(e.prenom+' '+e.nom)}</b><div class="hint">${esc(e.mat)} · ${esc(e.fonction)}</div><div class="hint">Période : ${fmtM(p.month)}</div></div></div>${tbl(['Rubrique','€Montant'],p.lines.map(l=>[esc(l[0]),eur(l[1])]),{cls:'',foot:['Net à payer',eur(p.net)]})}<p class="hint" style="margin-top:10px">Bulletin fictif de démonstration. Les montants réels sont calculés par le logiciel de paie.</p></div><div class="row end" style="margin-top:14px"><span class="hint">Téléchargement PDF disponible dans la version cible.</span><button class="btn p" data-a="close">Fermer</button></div>`,true)},
+  slip:d=>{const p=S.pay.find(x=>x.id===d.id),e=emp(p.emp);openModal('Bulletin de paie',`<div class="slip"><div class="sh"><div><b>Exemple SA</b><div class="hint">Établissement de ${esc(e.site)}</div></div><div style="text-align:right"><b>${esc(e.prenom+' '+e.nom)}</b><div class="hint">${esc(e.mat)} · ${esc(e.fonction)}</div><div class="hint">Période : ${fmtM(p.month)}</div></div></div>${tbl(['Rubrique','€Montant'],p.lines.map(l=>[esc(l[0]),eur(l[1])]),{cls:'',foot:['Net à payer',eur(p.net)]})}<p class="hint" style="margin-top:10px">Bulletin fictif de démonstration. Les montants réels sont calculés par le logiciel de paie.</p></div><div class="row end" style="margin-top:14px"><span class="hint">Téléchargement PDF disponible dans la version cible.</span><button class="btn p" data-a="close">Fermer</button></div>`,true)},
   docView:d=>{const x=docById(d.id);if(!x)return;const m=docModel(x),my=curSigner(x)===me().id,img=x.file&&x.file.data&&/^data:image/.test(x.file.data);
     openModal(esc(x.nom),`${m?`<div class="fwrap">${modelHTML(m)}</div>`:`<div class="doc"><p class="hint">${esc(x.cat)} · ${fmtD(x.date)} · ${esc(nm(x.emp))}</p><h2 style="margin:8px 0 12px">${esc(x.nom)}</h2>${img?`<img src="${esc(x.file.data)}" alt="" style="max-width:100%;border-radius:8px">`:''}${x.file?`<p>Fichier : <b>${esc(x.file.name)}</b>${x.file.data?'':' <span class="hint">(fichier de démonstration non conservé)</span>'}</p>`:''}${x.apt&&U.role!=='sec'?(()=>{const a=S.apt.find(y=>y.id===x.apt);return a?`<p>Visite du ${fmtD(a.visite)} · aptitude valable jusqu’au ${fmtD(a.next)}${a.concl?' · '+esc(a.concl):''}</p>`:''})():''}${x.mention&&x.req.length?`<p><i>${esc(x.mention)}</i></p>`:''}${x.req.map(id=>{const s=x.signs.find(y=>y.by===id);return `<p>${s?'✓ Signé électroniquement par':'○ En attente de signature :'} <b>${esc(nm(id))}</b>${s?` le ${fmtD(s.at.slice(0,10))} à ${esc(s.at.slice(11))}`:''}</p>`}).join('')}</div>`}
     <div class="row end" style="margin-top:14px">${dlBtns(x,true)}${my&&x.fie?`<button class="btn g" data-a="fieFix" data-id="${x.id}">Demander une correction</button>`:''}${my?`<button class="btn a" data-a="docSign" data-id="${x.id}">Signer</button>`:''}</div>`,true)},
@@ -1123,7 +1121,7 @@ const A={
   fieHist:d=>{const e=emp(d.emp),l=fieOf(e.id);openModal(`Historique des fiches · ${esc(e.prenom+' '+e.nom)}`,tbl(['Version','Évaluée le','Catégorie','#Contrainte (mSv)','Statut','Signée le',''],l.map(f=>[`v${f.v}`,fmtD(f.created),esc(CATL(f.data.cat)),fmtDose(f.data.contrainte),badge(f.status),f.signedAt?fmtD(f.signedAt):'—',`<div class="row">${f.doc?`<button class="btn s g" data-a="docView" data-id="${f.doc}">Voir</button>`:`<button class="btn s g" data-a="docView" data-id="fie:${f.id}">Aperçu</button>`}<button class="btn s g" data-a="dl" data-id="${f.doc||'fie:'+f.id}" data-f="pdf">PDF</button><button class="btn s g" data-a="dl" data-id="${f.doc||'fie:'+f.id}" data-f="docx">Word</button></div>`]),{cls:''}),true)},
   secView:d=>{const e=emp(d.id),z=dosiOf(e),a=lastApt(e),kv=r=>`<dl class="kv">${r.map(([k,v])=>`<dt>${k}</dt><dd>${v||'—'}</dd>`).join('')}</dl>`;
     openModal('Fiche sécurité',`<div class="row" style="gap:16px;margin-bottom:16px">${avatar(e,72)}<div style="flex:1"><h2>${esc(e.prenom+' '+e.nom)}</h2><p class="hint" style="margin:4px 0 0">${esc(e.fonction)} · ${esc(e.service)}, ${esc(e.site)}</p></div><button class="btn a" data-a="fieEdit" data-emp="${e.id}">${fieOf(e.id).length?'Mettre à jour la fiche d’exposition':'Créer la fiche d’exposition'}</button></div>
-    <div class="two"><div class="card"><h3 style="margin-bottom:10px">Identité et poste</h3>${kv([['NNI',esc(e.mat)],['Date de naissance',fmtD(e.naissance)],['N° de sécurité sociale',esc(fmtNir(e.nir))+'<div class="hint">Nécessaire à l’enregistrement dosimétrique</div>'],['Contrat',esc(e.contrat)],['Manager',e.manager?esc(nm(e.manager)):'']])}</div>
+    <div class="two"><div class="card"><h3 style="margin-bottom:10px">Identité et poste</h3>${kv([['Matricule',esc(e.mat)],['Date de naissance',fmtD(e.naissance)],['N° de sécurité sociale',esc(fmtNir(e.nir))+'<div class="hint">Nécessaire à l’enregistrement dosimétrique</div>'],['Contrat',esc(e.contrat)],['Manager',e.manager?esc(nm(e.manager)):'']])}</div>
     <div class="card"><h3 style="margin-bottom:10px">Profil dosimétrique</h3>${kv([['Catégorie',z?esc(CATL(z.cat)):'Aucune fiche signée'],['Contrainte de dose',z?fmtDose(z.contrainte)+' mSv sur 12 mois glissants':''],['Suivi individuel renforcé',z?(z.sir?'Oui':'Non'):''],['Accès zone radon',z?(z.radon?'Oui':'Non'):''],['Aptitude médicale valable jusqu’au',a?fmtD(a.next):'']])}</div></div>
     <section><div class="row" style="justify-content:space-between;margin-bottom:10px"><h3>Formations réglementaires</h3><button class="btn s g" data-a="trImport" data-e="${e.id}">Importer une attestation</button></div>${trTable(trOf(e),false)}</section>
     <section><div class="row" style="justify-content:space-between;margin-bottom:10px"><h3>TIH et carnet d’accès</h3><button class="btn s g" data-a="titleEdit" data-e="${e.id}">Générer</button></div>${titleTable(S.titles.filter(t=>t.emp===e.id&&t.status==='actif'),false,true)}</section>
@@ -1146,7 +1144,7 @@ const A={
   empCsv:()=>saveFile('salaries.csv',csv([['nni','prenom','nom','fonction','service','site','contrat','entree','temps','manager','email'],...S.emps.map(e=>[e.mat,e.prenom,e.nom,e.fonction,e.service,e.site,e.contrat,e.entree,e.temps,emp(e.manager)?emp(e.manager).mat:'',e.email])]),'L\'export des salariés'),
   csvTpl:()=>copyText('nni;prenom;nom;fonction;service;site;contrat;entree;temps;email\nCR300LY;Camille;Roux;Ingénieure études;Études;Lyon;CDI;2027-01-04;Forfait jours;camille.roux@exemple.fr','Le modèle d\'import'),
   empView:d=>{const e=emp(d.id),kv=a=>`<dl class="kv">${a.map(([k,v])=>`<dt>${k}</dt><dd>${v||'—'}</dd>`).join('')}</dl>`;U.photoTmp=undefined;
-    openModal('Fiche salarié',`<div class="row" style="gap:16px;margin-bottom:18px">${avatar(e,88)}<div style="flex:1"><h2>${esc((e.civilite?e.civilite+' ':'')+e.prenom+' '+e.nom)}</h2><p class="hint" style="margin:4px 0 0">${esc(e.fonction)} · ${esc(e.service)}, ${esc(e.site)} · NNI ${esc(e.mat)}</p></div><button class="btn a" data-a="empEdit" data-id="${e.id}">Modifier la fiche</button></div>
+    openModal('Fiche salarié',`<div class="row" style="gap:16px;margin-bottom:18px">${avatar(e,88)}<div style="flex:1"><h2>${esc((e.civilite?e.civilite+' ':'')+e.prenom+' '+e.nom)}</h2><p class="hint" style="margin:4px 0 0">${esc(e.fonction)} · ${esc(e.service)}, ${esc(e.site)} · Matricule ${esc(e.mat)}</p></div><button class="btn a" data-a="empEdit" data-id="${e.id}">Modifier la fiche</button></div>
     <div class="two"><div class="card"><h3 style="margin-bottom:10px">Informations personnelles</h3>${kv([['Date de naissance',fmtD(e.naissance)],['Nationalité',esc(e.nationalite)],['Adresse',esc(e.adresse)],['Téléphone personnel',esc(e.tel)],['E-mail personnel',esc(e.emailPerso)],['Contact d\'urgence',esc(e.urgence)]])}</div>
     <div class="card"><h3 style="margin-bottom:10px">Informations professionnelles</h3>${kv([['Fonction',esc(e.fonction)],['Service, site',esc(e.service+', '+e.site)],['Manager',e.manager?esc(nm(e.manager)):''],['Contrat',esc(e.contrat)+(e.finCdd?` jusqu'au ${fmtD(e.finCdd)}`:'')],['Entrée',fmtD(e.entree)],['Temps de travail',esc(e.temps)],['Salaire brut annuel',e.salaire?eur(e.salaire):''],['E-mail professionnel',esc(e.email)]])}</div>
     <div class="card"><h3 style="margin-bottom:10px">Banque et sécurité sociale</h3>${kv([['IBAN',e.iban?esc(fmtIban(e.iban))+(ibanOk(e.iban)?' <span class="b b-ok">Clé valide</span>':' <span class="b b-ko">À vérifier</span>'):''],['BIC',esc(e.bic)],['N° de sécurité sociale',e.nir?esc(fmtNir(e.nir))+(nirOk(e.nir)?' <span class="b b-ok">Clé valide</span>':' <span class="b b-ko">À vérifier</span>'):'']])}<p class="hint" style="margin-top:10px">Visible uniquement par les RH. Le salarié ne voit que les 4 derniers chiffres. Chaque consultation est journalisée.</p></div>
@@ -1159,7 +1157,7 @@ const A={
     <div class="full row" style="gap:12px"><div id="phBox">${avatar(e,88)}</div><label class="btn s g filebtn" style="margin:0">Changer la photo<input type="file" accept="image/*" data-ch="photo" aria-label="Photo"></label><button type="button" class="btn s g" data-a="phDel">Retirer</button><span class="hint">JPG ou PNG, recadrée en carré.</span></div>
     ${fs('Informations personnelles')}<div><label for="f_civ">Civilité</label><select id="f_civ" name="civilite">${opts(['Mme','M.'],e.civilite)}</select></div>${inp('prenom','Prénom',{req:1})}${inp('nom','Nom',{req:1})}${inp('naissance','Date de naissance',{t:'date'})}${inp('nationalite','Nationalité')}${inp('tel','Téléphone personnel',{t:'tel'})}${inp('emailPerso','E-mail personnel',{t:'email'})}${inp('adresse','Adresse',{full:1})}${inp('urgence','Contact d\'urgence',{full:1})}
     ${fs('Banque et sécurité sociale')}${inp('iban','IBAN',{v:fmtIban(e.iban),ph:'FR76 …'})}${inp('bic','BIC')}${inp('nir','N° de sécurité sociale (avec la clé)',{v:fmtNir(e.nir)})}
-    ${fs('Informations professionnelles')}${inp('mat','NNI',{req:1})}${inp('fonction','Fonction',{req:1})}${inp('service','Service',{req:1})}${inp('site','Site',{req:1})}
+    ${fs('Informations professionnelles')}${inp('mat','Matricule',{req:1})}${inp('fonction','Fonction',{req:1})}${inp('service','Service',{req:1})}${inp('site','Site',{req:1})}
     <div><label for="f_mg">Manager</label><select id="f_mg" name="manager"><option value="">Aucun</option>${opts(S.emps.filter(x=>x.id!==e.id).map(x=>[x.id,x.prenom+' '+x.nom]),e.manager)}</select></div><div><label for="f_c">Contrat</label><select id="f_c" name="contrat">${opts(['CDI','CDD','Alternance','Stage'],e.contrat)}</select></div>${inp('entree','Date d\'entrée',{t:'date',req:1})}${inp('finCdd','Fin de CDD',{t:'date'})}<div><label for="f_t">Temps de travail</label><select id="f_t" name="temps">${opts([['Forfait jours','Forfait jours ('+CV().forfait+' j/an)'],['Horaire','Horaire ('+num(CV().hj)+' h/jour)']],e.temps)}</select></div>${inp('salaire','Salaire brut annuel (€)',{t:'number'})}${inp('email','E-mail professionnel',{t:'email',full:1})}
     ${fs('Compétences et habilitations')}<div class="full"><label for="f_cp">Compétences (une par ligne : compétence ; niveau de 1 à 4)</label><textarea id="f_cp" name="comp">${esc(e.comp.map(c=>c.join(' ; ')).join('\n'))}</textarea></div><div class="full hint">Les formations, aptitudes et titres se gèrent dans « Formations et habilitations ».</div>
     <div class="full row end"><button type="button" class="btn" data-a="${d.id?'empView':'close'}" data-id="${esc(e.id)}">Annuler</button><button class="btn a">Enregistrer</button></div></form>`,true)},
@@ -1206,9 +1204,9 @@ const CH={
     const sep=lines[0].includes(';')?';':',',h=lines[0].split(sep).map(x=>x.trim().toLowerCase()).map(x=>x==='matricule'?'nni':x);
     const need=['nni','prenom','nom'];const miss=need.filter(k=>!h.includes(k));
     if(miss.length){openModal('Import impossible',`<div class="msg ko">Colonnes manquantes : ${esc(miss.join(', '))}.</div><p class="hint">Colonnes attendues : nni;prenom;nom;fonction;service;site;contrat;entree;temps;email</p>`);return}
-    U.imp=lines.slice(1).map((l,i)=>{const c=l.split(sep).map(x=>x.trim()),g=k=>c[h.indexOf(k)]||'';const v={mat:g('nni'),prenom:g('prenom'),nom:g('nom'),fonction:g('fonction'),service:g('service')||'À affecter',site:g('site'),contrat:g('contrat')||'CDI',entree:g('entree')||TODAY,temps:g('temps')||'Forfait jours',email:g('email')};const err=!v.prenom||!v.nom?'Prénom ou nom manquant':S.emps.some(e=>e.mat===v.mat)?'NNI déjà présent':!/^\d{4}-\d{2}-\d{2}$/.test(v.entree)?'Date d\'entrée invalide (AAAA-MM-JJ)':'';return {i:i+2,v,err}});
+    U.imp=lines.slice(1).map((l,i)=>{const c=l.split(sep).map(x=>x.trim()),g=k=>c[h.indexOf(k)]||'';const v={mat:g('nni'),prenom:g('prenom'),nom:g('nom'),fonction:g('fonction'),service:g('service')||'À affecter',site:g('site'),contrat:g('contrat')||'CDI',entree:g('entree')||TODAY,temps:g('temps')||'Forfait jours',email:g('email')};const err=!v.prenom||!v.nom?'Prénom ou nom manquant':S.emps.some(e=>e.mat===v.mat)?'Matricule déjà présent':!/^\d{4}-\d{2}-\d{2}$/.test(v.entree)?'Date d\'entrée invalide (AAAA-MM-JJ)':'';return {i:i+2,v,err}});
     const ok=U.imp.filter(r=>!r.err).length;
-    openModal('Aperçu de l\'import',`<p>${U.imp.length} ligne(s) lue(s), <b>${ok} valide(s)</b>.</p>${tbl(['Ligne','NNI','Nom','Fonction','Contrôle'],U.imp.map(r=>[r.i,esc(r.v.mat),esc(r.v.prenom+' '+r.v.nom),esc(r.v.fonction),r.err?`<span class="b b-ko">${esc(r.err)}</span>`:'<span class="b b-ok">OK</span>']))}<div class="row end" style="margin-top:14px"><button class="btn" data-a="close">Annuler</button><button class="btn a" data-a="doImport"${ok?'':' disabled'}>Importer ${ok} salarié(s)</button></div>`,true);
+    openModal('Aperçu de l\'import',`<p>${U.imp.length} ligne(s) lue(s), <b>${ok} valide(s)</b>.</p>${tbl(['Ligne','Matricule','Nom','Fonction','Contrôle'],U.imp.map(r=>[r.i,esc(r.v.mat),esc(r.v.prenom+' '+r.v.nom),esc(r.v.fonction),r.err?`<span class="b b-ko">${esc(r.err)}</span>`:'<span class="b b-ok">OK</span>']))}<div class="row end" style="margin-top:14px"><button class="btn" data-a="close">Annuler</button><button class="btn a" data-a="doImport"${ok?'':' disabled'}>Importer ${ok} salarié(s)</button></div>`,true);
   });el.value=''}
 };
 
@@ -1256,16 +1254,16 @@ const FORMS={
   revm:(f,el)=>{const r=S.rev.find(x=>x.id===el.dataset.id),notes={};Object.keys(r.self.auto).forEach((c,i)=>notes[c]=+f['n'+i]);
     sign(`Vous signez le compte rendu d'entretien de ${nm(r.emp)}.`,()=>{r.m={att:f.att,notes,obj:f.obj.trim(),com:f.com.trim()};r.status='mgr_ok';r.signM=TODAY;if(f.fo&&r.self.form&&!S.form.some(x=>x.emp===r.emp&&x.titre===r.self.form))S.form.push({id:uid('F'),emp:r.emp,titre:r.self.form,org:'À définir',cout:0,obj:'Issue de l\'entretien annuel 2026',status:'favorable',src:'Entretien 2026',date:TODAY});toast(`Compte rendu envoyé à ${nm(r.emp)} pour signature`)})},
   emp:(f,el)=>{const id=el.dataset.id,old=id?emp(id):null,m=[];
-    [['prenom','Prénom'],['nom','Nom'],['mat','NNI'],['fonction','Fonction'],['service','Service'],['site','Site'],['entree','Date d\'entrée']].forEach(([k,l])=>{if(!(f[k]||'').trim())m.push('Champ obligatoire : '+l)});
+    [['prenom','Prénom'],['nom','Nom'],['mat','Matricule'],['fonction','Fonction'],['service','Service'],['site','Site'],['entree','Date d\'entrée']].forEach(([k,l])=>{if(!(f[k]||'').trim())m.push('Champ obligatoire : '+l)});
     const iban=(f.iban||'').replace(/\s/g,'').toUpperCase(),nir=(f.nir||'').replace(/\s/g,'').toUpperCase();
     if(iban&&!ibanOk(iban))m.push('IBAN invalide : format ou clé de contrôle incorrects.');
     if(nir&&!nirOk(nir))m.push('N° de sécurité sociale invalide : 15 caractères attendus et clé de contrôle correcte.');
     if(nir&&nirOk(nir)&&f.naissance&&nir.slice(1,5)!==f.naissance.slice(2,4)+f.naissance.slice(5,7))m.push('Le n° de sécurité sociale ne correspond pas à l\'année et au mois de naissance.');
-    if(S.emps.some(x=>x.mat===(f.mat||'').trim()&&x!==old))m.push('Ce NNI existe déjà.');
+    if(S.emps.some(x=>x.mat===(f.mat||'').trim()&&x!==old))m.push('Ce matricule existe déjà.');
     if(m.length){$('#empErr').innerHTML=m.map(x=>`<div class="msg ko">${esc(x)}</div>`).join('');$('#ov').scrollTo(0,0);return}
     const v={civilite:f.civilite,prenom:f.prenom.trim(),nom:f.nom.trim(),naissance:f.naissance,nationalite:f.nationalite.trim(),tel:f.tel.trim(),emailPerso:f.emailPerso.trim(),adresse:f.adresse.trim(),urgence:f.urgence.trim(),iban,bic:f.bic.trim().toUpperCase(),nir,mat:f.mat.trim(),fonction:f.fonction.trim(),service:f.service.trim(),site:f.site.trim(),manager:f.manager||null,contrat:f.contrat,entree:f.entree,finCdd:f.finCdd||'',temps:f.temps,salaire:+f.salaire||0,email:f.email.trim(),
       comp:f.comp.split('\n').map(l=>l.split(';').map(x=>x.trim())).filter(x=>x[0]).map(([c,n])=>[c,Math.min(4,Math.max(1,+n||1))]),};
-    const LBL={civilite:'Civilité',prenom:'Prénom',nom:'Nom',naissance:'Date de naissance',nationalite:'Nationalité',tel:'Téléphone',emailPerso:'E-mail personnel',adresse:'Adresse',urgence:'Contact d\'urgence',iban:'IBAN',bic:'BIC',nir:'N° de sécurité sociale',mat:'NNI',fonction:'Fonction',service:'Service',site:'Site',manager:'Manager',contrat:'Contrat',entree:'Date d\'entrée',finCdd:'Fin de CDD',temps:'Temps de travail',salaire:'Salaire',email:'E-mail professionnel',comp:'Compétences'};
+    const LBL={civilite:'Civilité',prenom:'Prénom',nom:'Nom',naissance:'Date de naissance',nationalite:'Nationalité',tel:'Téléphone',emailPerso:'E-mail personnel',adresse:'Adresse',urgence:'Contact d\'urgence',iban:'IBAN',bic:'BIC',nir:'N° de sécurité sociale',mat:'Matricule',fonction:'Fonction',service:'Service',site:'Site',manager:'Manager',contrat:'Contrat',entree:'Date d\'entrée',finCdd:'Fin de CDD',temps:'Temps de travail',salaire:'Salaire',email:'E-mail professionnel',comp:'Compétences'};
     let e=old;if(!e){e={id:uid('E'),cpN1:0,cpAcq:0,rttAn:10,cv:0,abo:0,photo:'',audit:[]};S.emps.push(e)}
     const ch=Object.keys(LBL).filter(k=>JSON.stringify(e[k]??'')!==JSON.stringify(v[k]??'')).map(k=>LBL[k]);
     if(U.photoTmp!==undefined&&U.photoTmp!==(e.photo||'')){v.photo=U.photoTmp;ch.push('Photo')}

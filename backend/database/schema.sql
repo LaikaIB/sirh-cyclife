@@ -1,5 +1,5 @@
 -- =====================================================================
---  SIRH Cyclife Engineering : schéma PostgreSQL
+--  SIRH Exemple SA : schéma PostgreSQL
 --  Le script peut être relancé, mais IL EFFACE LES DONNÉES EXISTANTES.
 -- =====================================================================
 
@@ -27,7 +27,7 @@ CREATE TABLE sites (
 -- ------------------------------------------------------------------ SALARIÉS
 CREATE TABLE employes (
   id SERIAL PRIMARY KEY,
-  nni VARCHAR(20) NOT NULL UNIQUE,
+  matricule VARCHAR(20) NOT NULL UNIQUE,
   password VARCHAR(255),                      -- hash bcrypt ; NULL = pas encore de compte
   role VARCHAR(20) NOT NULL DEFAULT 'salarie' REFERENCES roles(code),
   -- identité et coordonnées

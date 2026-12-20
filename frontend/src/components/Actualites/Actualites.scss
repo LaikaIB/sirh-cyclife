@@ -12,16 +12,16 @@
     gap: 0.4rem;
     padding: 1rem;
     border: 1px solid variables.$line;
-    border-top: 6px solid variables.$light-blue;
+    border-top: 6px solid variables.$secondary;
     border-radius: variables.$radius;
     background: #fff;
     text-align: left;
     cursor: pointer;
     &--secu {
-      border-top-color: variables.$dark-orange;
+      border-top-color: variables.$accent;
     }
     &:hover {
-      border-color: variables.$dark-blue;
+      border-color: variables.$primary;
     }
     .cat {
       color: variables.$mute;
@@ -37,7 +37,7 @@
     height: 9px;
     margin-right: 6px;
     border-radius: 50%;
-    background: variables.$dark-orange;
+    background: variables.$accent;
   }
   .article {
     max-width: 720px;

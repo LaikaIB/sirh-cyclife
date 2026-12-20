@@ -8,7 +8,7 @@ import { messageErreur } from '../../utils/format';
 import './Connexion.scss';
 
 const Connexion = () => {
-  const [form, setForm] = useState({ nni: '', password: '' });
+  const [form, setForm] = useState({ matricule: '', password: '' });
   const [erreur, setErreur] = useState('');
   const [envoi, setEnvoi] = useState(false);
 
@@ -40,15 +40,15 @@ const Connexion = () => {
       <div className="connexion-card">
         <div className="brand">
           <span className="brand-dot" />
-          Cyclife Engineering · SIRH
+          Exemple SA · SIRH
         </div>
         <h1>Se connecter</h1>
         <form onSubmit={handleSubmit}>
-          <label htmlFor="nni">NNI</label>
+          <label htmlFor="matricule">Matricule</label>
           <input
-            id="nni"
-            name="nni"
-            value={form.nni}
+            id="matricule"
+            name="matricule"
+            value={form.matricule}
             onChange={handleChange}
             autoComplete="username"
             required

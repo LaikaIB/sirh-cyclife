@@ -16,7 +16,7 @@ const etat = async (req, res) => {
   try {
     const revision = Number(await lireParametre('revision_fie_mois', 12));
     const rows = (await db.query(
-      `SELECT e.id AS employe_id, e.nni, e.prenom, e.nom, e.fonction,
+      `SELECT e.id AS employe_id, e.matricule, e.prenom, e.nom, e.fonction,
               cur.id AS fiche_en_cours_id, cur.statut AS statut_en_cours, cur.version AS version_en_cours, cur.correction_demandee,
               sig.id AS fiche_signee_id, sig.version AS version_signee, sig.categorie, sig.contrainte_dose, sig.date_signature,
               (SELECT COUNT(*) FROM fiches_exposition x WHERE x.employe_id = e.id)::int AS nb_versions
@@ -54,7 +54,7 @@ const historique = async (req, res) => {
 const get = async (req, res) => {
   try {
     const f = (await db.query(
-      `SELECT f.*, e.nni, e.prenom, e.nom, e.date_naissance, e.nir, e.contrat AS contrat_actuel,
+      `SELECT f.*, e.matricule, e.prenom, e.nom, e.date_naissance, e.nir, e.contrat AS contrat_actuel,
               ev.prenom || ' ' || ev.nom AS evaluateur, m.prenom || ' ' || m.nom AS manager
          FROM fiches_exposition f JOIN employes e ON e.id = f.employe_id
          LEFT JOIN employes ev ON ev.id = f.evaluateur_id LEFT JOIN employes m ON m.id = f.manager_id

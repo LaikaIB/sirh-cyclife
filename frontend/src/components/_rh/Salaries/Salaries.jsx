@@ -12,7 +12,7 @@ const Salaries = () => {
 
   const q = recherche.trim().toLowerCase();
   const liste = salaries.filter(
-    (e) => !q || `${e.prenom} ${e.nom} ${e.nni} ${e.fonction || ''}`.toLowerCase().includes(q)
+    (e) => !q || `${e.prenom} ${e.nom} ${e.matricule} ${e.fonction || ''}`.toLowerCase().includes(q)
   );
 
   if (loading && !salaries.length) return <p>Chargement…</p>;
@@ -33,7 +33,7 @@ const Salaries = () => {
       <input
         className="recherche"
         type="search"
-        placeholder="Rechercher un nom, un NNI, une fonction"
+        placeholder="Rechercher un nom, un matricule, une fonction"
         value={recherche}
         onChange={(e) => setRecherche(e.target.value)}
         aria-label="Rechercher"
@@ -43,7 +43,7 @@ const Salaries = () => {
         <table className="table">
           <thead>
             <tr>
-              <th>NNI</th>
+              <th>Matricule</th>
               <th>Nom</th>
               <th>Fonction</th>
               <th>Service</th>
@@ -56,7 +56,7 @@ const Salaries = () => {
           <tbody>
             {liste.map((e) => (
               <tr key={e.id}>
-                <td>{e.nni}</td>
+                <td>{e.matricule}</td>
                 <td>
                   <b>
                     {e.prenom} {e.nom}

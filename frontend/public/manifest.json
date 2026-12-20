@@ -1,6 +1,6 @@
 {
-  "short_name": "SIRH Cyclife",
-  "name": "SIRH Cyclife Engineering",
+  "short_name": "SIRH",
+  "name": "SIRH Exemple SA",
   "icons": [
     {
       "src": "favicon.svg",
@@ -10,6 +10,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#001173",
+  "theme_color": "#0e5e6f",
   "background_color": "#ffffff"
 }

@@ -67,7 +67,7 @@ const Layout = () => {
       <header className="topbar">
         <div className="brand">
           <span className="brand-dot" />
-          Cyclife Engineering <span className="brand-sub">· SIRH</span>
+          Exemple SA <span className="brand-sub">· SIRH</span>
         </div>
         <div className="user">
           <span>

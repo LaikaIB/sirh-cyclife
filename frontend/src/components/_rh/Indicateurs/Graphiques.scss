@@ -5,7 +5,7 @@
   margin: 0;
   figcaption {
     font-weight: 700;
-    color: v.$dark-blue;
+    color: v.$primary;
     margin-bottom: 0.4rem;
   }
   &__zone {
@@ -37,29 +37,29 @@
   }
   &__barre {
     path {
-      fill: v.$dark-blue;
+      fill: v.$primary;
     }
     &:hover path {
-      fill: v.$light-blue;
+      fill: v.$secondary;
     }
   }
   &__repere {
-    stroke: v.$dark-orange;
+    stroke: v.$accent;
     stroke-width: 2;
     stroke-dasharray: 4 3;
   }
   &__ligne {
     fill: none;
-    stroke: v.$dark-blue;
+    stroke: v.$primary;
     stroke-width: 2;
     stroke-linejoin: round;
     &--reference {
-      stroke: v.$dark-orange;
+      stroke: v.$accent;
       stroke-dasharray: 6 4;
     }
   }
   &__point {
-    fill: v.$dark-blue;
+    fill: v.$primary;
     stroke: v.$bg;
     stroke-width: 2;
     &--alerte {
@@ -104,14 +104,14 @@
     &--barre {
       height: 10px;
       border-radius: 2px;
-      background: v.$dark-blue;
+      background: v.$primary;
     }
     &--ligne {
-      border-top: 2px solid v.$dark-blue;
+      border-top: 2px solid v.$primary;
     }
     &--repere,
     &--reference {
-      border-top: 2px dashed v.$dark-orange;
+      border-top: 2px dashed v.$accent;
     }
   }
 }
@@ -125,17 +125,17 @@
   border-radius: 6px;
   background: v.$panel;
   &__realise {
-    background: v.$dark-blue;
+    background: v.$primary;
     border-radius: 6px 0 0 6px;
   }
   &__engage {
-    background: v.$light-blue;
+    background: v.$secondary;
   }
   &__repere {
     position: absolute;
     top: -4px;
     bottom: -4px;
     width: 2px;
-    background: v.$dark-orange;
+    background: v.$accent;
   }
 }

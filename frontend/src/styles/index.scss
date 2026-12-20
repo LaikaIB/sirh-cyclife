@@ -13,7 +13,7 @@ body {
 h1,
 h2,
 h3 {
-  color: v.$dark-blue;
+  color: v.$primary;
   line-height: 1.15;
 }
 
@@ -26,7 +26,7 @@ h1 {
     height: 4px;
     margin-top: 10px;
     border-radius: 2px;
-    background: v.$dark-orange;
+    background: v.$accent;
   }
 }
 
@@ -36,7 +36,7 @@ h2 {
 }
 
 a {
-  color: v.$dark-blue;
+  color: v.$primary;
 }
 
 // ---------------------------------------------------------------- Boutons
@@ -46,10 +46,10 @@ a {
   gap: 0.4rem;
   min-height: 42px;
   padding: 0.5rem 1rem;
-  border: 1px solid v.$dark-blue;
+  border: 1px solid v.$primary;
   border-radius: 8px;
   background: v.$bg;
-  color: v.$dark-blue;
+  color: v.$primary;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
@@ -58,13 +58,13 @@ a {
     cursor: not-allowed;
   }
   &--primary {
-    background: v.$dark-blue;
+    background: v.$primary;
     color: #fff;
   }
   &--action {
-    background: v.$dark-orange;
-    border-color: v.$dark-orange;
-    color: v.$dark-blue;
+    background: v.$accent;
+    border-color: v.$accent;
+    color: v.$primary;
   }
   &--small {
     min-height: 32px;
@@ -77,7 +77,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid v.$light-blue;
+  outline: 2px solid v.$secondary;
   outline-offset: 2px;
 }
 
@@ -140,7 +140,7 @@ input[type='radio'] {
     margin: 0.4rem 0;
     font-size: 1.8rem;
     font-weight: 700;
-    color: v.$dark-blue;
+    color: v.$primary;
   }
 }
 
@@ -160,7 +160,7 @@ input[type='radio'] {
   }
   th {
     background: v.$panel;
-    color: v.$dark-blue;
+    color: v.$primary;
     font-size: 0.8rem;
     border-bottom: 2px solid #c5d1e6;
   }
@@ -253,6 +253,6 @@ section + section {
     font-size: 1.6rem;
     line-height: 1;
     cursor: pointer;
-    color: v.$dark-blue;
+    color: v.$primary;
   }
 }

@@ -99,7 +99,7 @@ const FichesExposition = () => {
                   <b>
                     {l.prenom} {l.nom}
                   </b>
-                  <div className="hint">{l.nni}</div>
+                  <div className="hint">{l.matricule}</div>
                 </td>
                 <td>{l.fonction}</td>
                 <td>{l.categorie ? CATEGORIES_DOSI[l.categorie] : '—'}</td>

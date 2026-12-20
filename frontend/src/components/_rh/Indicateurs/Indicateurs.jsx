@@ -143,7 +143,7 @@ const Indicateurs = () => {
             {fr(absenteisme.par_salarie, 2)} j<small> / salarié</small>
           </p>
           <p className="hint">
-            Cible Cyclife {fr(absenteisme.cible)} j/an ·{' '}
+            Cible entreprise {fr(absenteisme.cible)} j/an ·{' '}
             <Statut niveau={absenteisme.niveau}>{libelleStatut[absenteisme.niveau]}</Statut>
           </p>
         </div>

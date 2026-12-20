@@ -18,7 +18,7 @@ const db = new Pool(
         port: parseInt(process.env.DB_PORT || '5432', 10),
         user: process.env.DB_USER || 'postgres',
         password: process.env.DB_PASSWORD,
-        database: process.env.DB_NAME || 'bd_sirh_cyclife',
+        database: process.env.DB_NAME || 'bd_sirh',
         ssl,
       }
 );

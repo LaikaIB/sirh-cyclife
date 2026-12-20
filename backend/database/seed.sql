@@ -32,7 +32,7 @@ INSERT INTO parametres_ssr (cle, valeur) VALUES
   ('contraintes_dose', '{"A": null, "B": 0.5, "N": 0.1, "P": null}'),
   ('alerte_jours', '60'),
   ('revision_fie_mois', '12'),
-  ('reference_fie', '"CENG-SMI-M2-016 Indice 06"');
+  ('reference_fie', '"REF-FIE-001 Indice 01"');
 
 -- Convention d'entreprise et indicateurs RH (modifiables par les RH)
 INSERT INTO parametres_rh (cle, valeur) VALUES
@@ -41,7 +41,7 @@ INSERT INTO parametres_rh (cle, valeur) VALUES
   ('tt_max_semaine', '2'),                   -- télétravail : 2 j/semaine, au-delà validation par la Direction
   ('repas_plafond_midi', '25'),              -- déjeuner remboursé jusqu'à 25 €
   ('repas_plafond_soir', '35'),              -- dîner remboursé jusqu'à 35 € ; au-delà, validation par la Direction
-  ('cible_absenteisme_jours', '4'),          -- cible Cyclife : 4 jours d'absence par salarié et par an
+  ('cible_absenteisme_jours', '4'),          -- cible de l'entreprise : 4 jours d'absence par salarié et par an
   ('types_absenteisme', '["MAL"]');          -- types d'absence comptés dans l'absentéisme
 
 -- Projets / affaires de démonstration
