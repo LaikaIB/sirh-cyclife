@@ -118,4 +118,4 @@ Le temps de travail d'un salarié est `Forfait jours` (cadres) ou `Horaire`.
 - **Données sensibles** : chiffrer IBAN et NIR au repos ; réaliser l'AIPD et informer le CSE avant le déploiement.
 
 ## Maquette
-`docs/index.html` est la maquette interactive (sans serveur). Avec GitHub Pages réglé sur la branche `main` et le dossier `/docs`, elle est en ligne à l'adresse https://laikaib.github.io/sirh-cyclife/.
+`docs/index.html` est la maquette interactive (sans serveur). Avec GitHub Pages réglé sur la branche `main` et le dossier `/docs`, elle est en ligne à l'adresse https://laikaib.github.io/sirh-template/.
